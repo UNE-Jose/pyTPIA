@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="276" viewBox="0 0 1280 276" role="img" aria-label="Estado del trabajo: modelo del dominio, estados de entidades, actores y casos de uso y priorización hechos; glosario en curso; detallar, prototipar y estructurar pendientes">
+  <rect x="1" y="1" width="1278" height="274" rx="18" fill="#0F1620" stroke="#2A3443" stroke-width="1.5"/>
+  <g font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <text x="56" y="46" font-size="14" font-weight="700" letter-spacing="2.0" fill="#8DB4EA">DISCIPLINA DE REQUISITOS · ESTADO DEL PROYECTO</text>
+    <rect x="916" y="26" width="308" height="28" rx="14" fill="#18212D" stroke="#2A3443"/>
+    <text x="1070" y="45" font-size="13" font-weight="600" text-anchor="middle" fill="#C9D1DC">4 hechas · 1 en curso · 3 pendientes</text>
+    <line x1="56" y1="72" x2="1224" y2="72" stroke="#2A3443"/>
+
+    <!-- Multi-segment track -->
+    <line x1="716.6" y1="124" x2="1176.0" y2="124" stroke="#2A3443" stroke-width="3" stroke-dasharray="6 5"/>
+    <line x1="257.1" y1="124" x2="410.3" y2="124" stroke="#F1C77A" stroke-width="3.5" stroke-opacity="0.65"/>
+    <line x1="410.3" y1="124" x2="563.4" y2="124" stroke="#9AD3A3" stroke-width="3.5" stroke-opacity="0.7"/>
+    <line x1="563.4" y1="124" x2="716.6" y2="124" stroke="#9AD3A3" stroke-width="3.5" stroke-opacity="0.7"/>
+    <line x1="104.0" y1="124" x2="257.1" y2="124" stroke="#9AD3A3" stroke-width="3.5" stroke-opacity="0.7"/>
+
+    <!-- 1. Modelo del dominio -->
+    <circle cx="104.0" cy="124" r="18" fill="#173323" stroke="#9AD3A3" stroke-width="2.5"/>
+    <path d="M97.0 124 l5 5 l9 -10" fill="none" stroke="#9AD3A3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="104.0" y="164" font-size="14" font-weight="700" text-anchor="middle" fill="#E6EAF0">Modelo del</text>
+    <text x="104.0" y="182" font-size="14" font-weight="700" text-anchor="middle" fill="#E6EAF0">dominio</text>
+    <rect x="64.0" y="196" width="80" height="22" rx="11" fill="#173323"/>
+    <text x="104.0" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#9AD3A3">hecho</text>
+    <text x="104.0" y="240" font-size="12" text-anchor="middle" fill="#93A0B3">v2 · 3 bloques</text>
+
+    <!-- 2. Estados de entidades -->
+    <circle cx="257.1" cy="124" r="18" fill="#173323" stroke="#9AD3A3" stroke-width="2.5"/>
+    <path d="M250.1 124 l5 5 l9 -10" fill="none" stroke="#9AD3A3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="257.1" y="164" font-size="14" font-weight="700" text-anchor="middle" fill="#E6EAF0">Estados de</text>
+    <text x="257.1" y="182" font-size="14" font-weight="700" text-anchor="middle" fill="#E6EAF0">entidades</text>
+    <rect x="217.1" y="196" width="80" height="22" rx="11" fill="#173323"/>
+    <text x="257.1" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#9AD3A3">hecho</text>
+    <text x="257.1" y="240" font-size="12" text-anchor="middle" fill="#93A0B3">Plan · Actividad</text>
+
+    <!-- 3. Glosario -->
+    <circle cx="410.3" cy="124" r="18" fill="#3A2C16" stroke="#F1C77A" stroke-width="2.5"/>
+    <circle cx="410.3" cy="124" r="6" fill="#F1C77A"/>
+    <text x="410.3" y="173" font-size="14" font-weight="700" text-anchor="middle" fill="#E6EAF0">Glosario</text>
+    <rect x="368.3" y="196" width="84" height="22" rx="11" fill="#3A2C16"/>
+    <text x="410.3" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#F1C77A">en curso</text>
+    <text x="410.3" y="240" font-size="12" text-anchor="middle" fill="#93A0B3">Propuesta inicial</text>
+
+    <!-- 4. Actores y casos de uso -->
+    <circle cx="563.4" cy="124" r="18" fill="#173323" stroke="#9AD3A3" stroke-width="2.5"/>
+    <path d="M556.4 124 l5 5 l9 -10" fill="none" stroke="#9AD3A3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="563.4" y="164" font-size="14" font-weight="700" text-anchor="middle" fill="#E6EAF0">Actores y</text>
+    <text x="563.4" y="182" font-size="14" font-weight="700" text-anchor="middle" fill="#E6EAF0">casos de uso</text>
+    <rect x="523.4" y="196" width="80" height="22" rx="11" fill="#173323"/>
+    <text x="563.4" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#9AD3A3">hecho</text>
+    <text x="563.4" y="240" font-size="12" text-anchor="middle" fill="#93A0B3">38 CdU · contexto</text>
+
+    <!-- 5. Priorizar -->
+    <circle cx="716.6" cy="124" r="18" fill="#173323" stroke="#9AD3A3" stroke-width="2.5"/>
+    <path d="M709.6 124 l5 5 l9 -10" fill="none" stroke="#9AD3A3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="716.6" y="173" font-size="14" font-weight="700" text-anchor="middle" fill="#E6EAF0">Priorizar</text>
+    <rect x="676.6" y="196" width="80" height="22" rx="11" fill="#173323"/>
+    <text x="716.6" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#9AD3A3">hecho</text>
+    <text x="716.6" y="240" font-size="12" text-anchor="middle" fill="#93A0B3">Lotes L0–L3</text>
+
+    <!-- 6. Detallar -->
+    <circle cx="869.7" cy="124" r="15" fill="#0F1620" stroke="#5A6577" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <text x="869.7" y="173" font-size="14" font-weight="600" text-anchor="middle" fill="#93A0B3">Detallar</text>
+    <rect x="825.7" y="196" width="88" height="22" rx="11" fill="#18212D"/>
+    <text x="869.7" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#6F7C8E">pendiente</text>
+    <text x="869.7" y="240" font-size="12" text-anchor="middle" fill="#5A6577">Empezar por L0</text>
+
+    <!-- 7. Prototipar -->
+    <circle cx="1022.9" cy="124" r="15" fill="#0F1620" stroke="#5A6577" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <text x="1022.9" y="173" font-size="14" font-weight="600" text-anchor="middle" fill="#93A0B3">Prototipar</text>
+    <rect x="978.9" y="196" width="88" height="22" rx="11" fill="#18212D"/>
+    <text x="1022.9" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#6F7C8E">pendiente</text>
+    <text x="1022.9" y="240" font-size="12" text-anchor="middle" fill="#5A6577">wireframes Salt</text>
+
+    <!-- 8. Estructurar -->
+    <circle cx="1176.0" cy="124" r="15" fill="#0F1620" stroke="#5A6577" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <text x="1176.0" y="173" font-size="14" font-weight="600" text-anchor="middle" fill="#93A0B3">Estructurar</text>
+    <rect x="1132.0" y="196" width="88" height="22" rx="11" fill="#18212D"/>
+    <text x="1176.0" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#6F7C8E">pendiente</text>
+    <text x="1176.0" y="240" font-size="12" text-anchor="middle" fill="#5A6577">include / extend</text>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-label="Planificador de planes · pyTPIA">
+  <rect x="1" y="1" width="1278" height="378" rx="18" fill="#0F1620" stroke="#2A3443" stroke-width="1.5"/>
+  <g font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif">
+    <!-- Left column -->
+    <text x="56" y="68" font-size="14" font-weight="700" letter-spacing="2.0" fill="#8DB4EA">PROYECTO CON INTELIGENCIA ARTIFICIAL · PYTPIA</text>
+    <text x="54" y="134" font-size="56" font-weight="700" fill="#E6EAF0">Planificador</text>
+    <text x="54" y="196" font-size="56" font-weight="700" fill="#E6EAF0">de planes</text>
+    <text x="56" y="240" font-size="19" fill="#93A0B3">Quedadas entre amigos organizadas con IA y equidad grupal.</text>
+
+    <!-- Status pills -->
+    <rect x="56" y="266" width="104" height="28" rx="14" fill="#17304F" stroke="#9CC1F0" stroke-opacity="0.35"/>
+    <text x="108" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#9CC1F0">Modelo v2</text>
+
+    <rect x="170" y="266" width="146" height="28" rx="14" fill="#173323" stroke="#9AD3A3" stroke-opacity="0.35"/>
+    <text x="243" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#9AD3A3">38 casos de uso</text>
+
+    <rect x="326" y="266" width="116" height="28" rx="14" fill="#3A2C16" stroke="#F1C77A" stroke-opacity="0.35"/>
+    <text x="384" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#F1C77A">5 bloques CdU</text>
+
+    <rect x="452" y="266" width="136" height="28" rx="14" fill="#222C39" stroke="#C9D1DC" stroke-opacity="0.35"/>
+    <text x="520" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#C9D1DC">Contexto Usuario</text>
+
+    <text x="56" y="334" font-size="14" fill="#93A0B3">UNEATLANTICO · Curso 2026–2027 · Estructura basada en SDR / pyCelda</text>
+
+    <!-- Right recommendation card -->
+    <rect x="680" y="28" width="544" height="324" rx="14" fill="#18212D" stroke="#2A3443" stroke-width="1.2"/>
+    <text x="708" y="62" font-size="17" font-weight="700" fill="#E6EAF0">Semana</text>
+    <text x="778" y="62" font-size="14" fill="#93A0B3">· recomendación IA</text>
+    <rect x="1076" y="43" width="120" height="26" rx="13" fill="#17304F"/>
+    <text x="1136" y="60" font-size="12" font-weight="600" text-anchor="middle" fill="#9CC1F0">Grupo Amigos</text>
+    <line x1="708" y1="78" x2="1196" y2="78" stroke="#2A3443"/>
+
+    <text x="708" y="118" font-size="14" font-weight="700" fill="#9AD3A3">1º</text>
+    <rect x="742" y="92" width="454" height="44" rx="8" fill="#173323" stroke="#9AD3A3" stroke-opacity="0.35"/>
+    <text x="756" y="112" font-size="14" font-weight="600" fill="#9AD3A3">Cena y bolos · Viernes 21:00</text>
+    <text x="756" y="128" font-size="11.5" fill="#9AD3A3" opacity="0.88">6/6 disponibles · ~18 € · 1,4 km distancia media</text>
+    <text x="1182" y="118" font-size="12" font-weight="600" text-anchor="end" fill="#9AD3A3">Recomendado</text>
+
+    <text x="708" y="174" font-size="14" font-weight="700" fill="#F1C77A">2º</text>
+    <rect x="742" y="148" width="454" height="44" rx="8" fill="#3A2C16" stroke="#F1C77A" stroke-opacity="0.35"/>
+    <text x="756" y="168" font-size="14" font-weight="600" fill="#F1C77A">Ruta de senderismo · Sábado 10:00</text>
+    <text x="756" y="184" font-size="11.5" fill="#F1C77A" opacity="0.88">5/6 disponibles · ~8 € · 14 km distancia media</text>
+    <text x="1182" y="174" font-size="12" font-weight="600" text-anchor="end" fill="#F1C77A">Alternativa</text>
+
+    <text x="708" y="230" font-size="14" font-weight="700" fill="#93A0B3">3º</text>
+    <rect x="742" y="204" width="454" height="44" rx="8" fill="#222C39" stroke="#C9D1DC" stroke-opacity="0.35"/>
+    <text x="756" y="224" font-size="14" font-weight="600" fill="#C9D1DC">Cine y tapas · Domingo 19:00</text>
+    <text x="756" y="240" font-size="11.5" fill="#93A0B3">4/6 disponibles · ~22 € · 2,1 km distancia media</text>
+    <text x="1182" y="230" font-size="12" font-weight="600" text-anchor="end" fill="#C9D1DC">Propuesto</text>
+
+    <rect x="708" y="264" width="488" height="68" rx="10" fill="#0F1620" stroke="#2A3443"/>
+    <text x="724" y="286" font-size="12.5" font-weight="700" fill="#8DB4EA">Motivo IA (equidad 1:1 para todos los miembros)</text>
+    <text x="724" y="306" font-size="12" fill="#C9D1DC">Asisten 6/6 personas, encaja en el presupuesto máximo y reduce desplazamientos.</text>
+    <text x="724" y="322" font-size="11" fill="#93A0B3">Prioridad aplicada: Disponibilidad &gt; Distancia &gt; Precio &gt; Preferencias</text>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+@startuml diagramaDeClases
+title Diagrama de clases · v2
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+hide circle
+left to right direction
+
+' =========================================================
+'  PERFIL Y TIEMPO
+' =========================================================
+package "Perfil y Tiempo" as P_Perfil {
+
+  class Usuario
+
+  class Calendario
+
+  class "Día" as Dia
+}
+
+' =========================================================
+'  GRUPOS Y PLANES
+' =========================================================
+package "Grupos y Planes" as P_Grupos {
+
+  class Grupo
+
+  class Plan
+
+  class Actividad
+}
+
+' =========================================================
+'  INTELIGENCIA Y VALORACIÓN
+' =========================================================
+package "Inteligencia y Valoración" as P_IA {
+
+  class "Valoración" as Valoracion
+
+  class "Recomendación" as Recomendacion
+}
+
+' =========================================================
+'  RELACIONES
+' =========================================================
+
+' --- Perfil y Tiempo ---
+Usuario -- Calendario : tiene
+Calendario -- Dia : tiene
+
+' --- Grupos y Planes ---
+Usuario -- Grupo : pertenece
+Grupo -- Plan : tiene
+Dia -- Plan : contiene
+Plan -- Actividad : contiene
+
+' --- Inteligencia y Valoración ---
+Usuario -- Valoracion : emite
+Plan -- Valoracion : recibe
+Actividad -- Valoracion : recibe
+Grupo -- Recomendacion : obtiene
+Recomendacion --> Plan : sugiere
+Recomendacion --> Dia : propone
+Recomendacion --> Actividad : incluye
+
+@enduml

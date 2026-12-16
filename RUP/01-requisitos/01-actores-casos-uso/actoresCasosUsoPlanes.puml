@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+actor Usuario as U
+actor Tiempo as T
+rectangle "Planes" {
+    usecase "consultarPlanes()" as UC1
+    usecase "crearPlan()" as UC2
+    usecase "consultarPlan()" as UC3
+    usecase "editarPlan()" as UC4
+    usecase "eliminarPlan()" as UC5
+    usecase "unirsePlan()" as UC6
+    usecase "salirsePlan()" as UC7
+    usecase "recomendarPlan()" as UC8
+    usecase "confirmarPlan()" as UC9
+    usecase "finalizarPlan()" as UC10
+    usecase "valorarPlan()" as UC11
+}
+' Relaciones del Usuario
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+U --> UC11
+' Relaciones del Tiempo
+T --> UC8
+T --> UC10
+@enduml

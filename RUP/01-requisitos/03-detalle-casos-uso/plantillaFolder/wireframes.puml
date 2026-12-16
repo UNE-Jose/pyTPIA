@@ -1,0 +1,51 @@
+@startsalt <nombreCasoUso>-wireframe
+' =========================================================
+' PLANTILLA DE WIREFRAMES SALT (estilo SDR / pyCelda)
+' =========================================================
+' Reglas clave (ver ../README.md):
+' 1. Escribe primero `especificacion.puml`: no dibujes botones, campos ni mensajes
+'    que no existan en la especificación (ni "Cancelar" si no está modelado).
+' 2. Un bloque `@startsalt <nombreCasoUso>-wireframe[-variante] ... @endsalt` por pantalla.
+'    Al exportar a SVG en `images/RUP/01-requisitos/03-detalle-casos-uso/<nombreCasoUso>/`,
+'    genera un `.svg` por cada bloque (`wireframe.svg`, `wireframe-error.svg`, etc.).
+' 3. Para listados de varias filas usa tablas Salt `{#` con cabecera en negrita
+'    (`<b>Columna | <b>Columna | .` para columnas de botones).
+' 4. Usa datos realistas del dominio (Grupo Amigos UNE, Cena y bolos del viernes,
+'    presupuesto máximo, ubicación habitual y explicaciones de recomendación IA).
+
+{
+    {<b>pyTPIA · Planificador</b> | [Inicio] | [Grupos] | [Calendario] | [Planes] | [Perfil] | [Cerrar sesión]}
+    ====
+    <b><Título de la pantalla></b>
+    ====
+    {
+        <b><Campo obligatorio> (*):</b> | "<Valor de ejemplo realista>                    "
+        <b><Selector>:</b>                 | ^<Opción 1>^
+    }
+    <b><Campo descriptivo>:</b>
+    "<Descripción breve en una línea>                                                "
+    <i>(*) Campo obligatorio</i>
+    --
+    {[<Acción principal>] | [<Cancelar>]}
+}
+@endsalt
+
+' =========================================================
+' EJEMPLO OPCIONAL · Segunda variante (error / confirmación / recomendación)
+' Descomenta y adapta si `especificacion.puml` tiene más de una salida visual:
+' =========================================================
+' @startsalt <nombreCasoUso>-wireframe-error
+' {
+'     {<b>pyTPIA · Planificador</b> | [Inicio] | [Grupos] | [Calendario] | [Planes] | [Perfil] | [Cerrar sesión]}
+'     ====
+'     <b><Título de la pantalla></b>
+'     ====
+'     <color:red><b>Error: <mensaje presentado por el sistema en especificacion.puml></b></color>
+'     ====
+'     {
+'         <b><Campo obligatorio> (*):</b> | "<Valor introducido>                             "
+'     }
+'     --
+'     {[<Reintentar / Guardar>]}
+' }
+' @endsalt

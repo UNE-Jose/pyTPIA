@@ -1,0 +1,19 @@
+@startuml diagramaestadosactividad
+title DIAGRAMA ESTADOS - ACTIVIDAD
+
+state "PROPUESTA" as Propuesta
+state "SELECCIONADA" as Seleccionada
+state "REALIZADA" as Realizada
+state "DESCARTADA" as Descartada
+
+[*] --> Propuesta : crearActividad()
+[*] --> Propuesta : recomendarActividad()
+Propuesta --> Seleccionada : seleccionarActividad()
+Seleccionada --> Propuesta : editarActividad()
+Seleccionada --> Realizada : finalizarPlan()
+Propuesta --> Descartada : eliminarActividad()
+Seleccionada --> Descartada : eliminarActividad()
+Realizada --> Realizada : valorarActividad()
+Realizada --> [*]
+Descartada --> [*]
+@enduml

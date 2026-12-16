@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+actor UsuarioNoRegistrado as NR
+actor Usuario as U
+rectangle "Perfil" {
+    usecase "registrarUsuario()" as UC1
+    usecase "iniciarSesion()" as UC2
+    usecase "cerrarSesion()" as UC3
+    usecase "abrirInicio()" as UC4
+    usecase "abrirPerfil()" as UC5
+    usecase "actualizarPerfil()" as UC6
+    usecase "eliminarPerfil()" as UC7
+}
+' Relaciones del UsuarioNoRegistrado
+NR --> UC1
+NR --> UC2
+' Relaciones del Usuario
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+@enduml

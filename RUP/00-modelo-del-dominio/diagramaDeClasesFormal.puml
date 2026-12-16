@@ -1,0 +1,122 @@
+@startuml diagramaDeClasesFormal
+title Diagrama de clases formal · v2 (con atributos)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty methods
+hide circle
+left to right direction
+
+' =========================================================
+'  PERFIL Y TIEMPO
+' =========================================================
+package "Perfil y Tiempo" as P_Perfil {
+
+  class Usuario {
+    nombre
+    correo
+    ubicacionHabitual
+    presupuestoMaximo
+    preferencias
+  }
+
+  class Calendario {
+    nombre
+    zonaHoraria
+  }
+
+  class "Día" as Dia {
+    fecha
+    horaInicioDisponible
+    horaFinDisponible
+    disponible : sí, no
+  }
+}
+
+' =========================================================
+'  GRUPOS Y PLANES
+' =========================================================
+package "Grupos y Planes" as P_Grupos {
+
+  class Grupo {
+    nombre
+    descripcion
+    codigoInvitacion
+    ordenPrioridad : disponibilidad, distancia, precio, preferencias
+  }
+
+  class Plan {
+    nombre
+    descripcion
+    ubicacion
+    costeAproximado
+    horaInicio
+    horaFin
+    origen : miembro, ia
+    estado : propuesto, recomendado, confirmado, en_curso, realizado, descartado
+  }
+
+  class Actividad {
+    nombre
+    categoria
+    ubicacion
+    costeAproximado
+    duracionEstimada
+    origen : miembro, ia
+    estado : propuesta, seleccionada, realizada, descartada
+  }
+}
+
+' =========================================================
+'  INTELIGENCIA Y VALORACIÓN
+' =========================================================
+package "Inteligencia y Valoración" as P_IA {
+
+  class "Valoración" as Valoracion {
+    tipo : preferencia_previa, valoracion_posterior
+    puntuacion
+    comentario
+    fecha
+  }
+
+  class "Recomendación" as Recomendacion {
+    tipo : mejor_plan, nuevo_plan
+    puntuacionGlobal
+    puntuacionDisponibilidad
+    puntuacionDistancia
+    puntuacionPrecio
+    puntuacionPreferencias
+    explicacion
+    fechaGeneracion
+  }
+}
+
+' =========================================================
+'  RELACIONES
+' =========================================================
+
+' --- Perfil y Tiempo ---
+Usuario -- Calendario : tiene
+Calendario -- Dia : tiene
+
+' --- Grupos y Planes ---
+Usuario -- Grupo : pertenece
+Grupo -- Plan : tiene
+Dia -- Plan : contiene
+Plan -- Actividad : contiene
+
+' --- Inteligencia y Valoración ---
+Usuario -- Valoracion : emite
+Plan -- Valoracion : recibe
+Actividad -- Valoracion : recibe
+Grupo -- Recomendacion : obtiene
+Recomendacion --> Plan : sugiere
+Recomendacion --> Dia : propone
+Recomendacion --> Actividad : incluye
+
+note left of Valoracion
+  <b>preferencia_previa</b> antes del plan;
+  <b>valoracion_posterior</b> solo si
+  Plan.estado = realizado
+end note
+
+@enduml

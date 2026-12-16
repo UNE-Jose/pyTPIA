@@ -1,0 +1,83 @@
+@startuml <nombreCasoUso>
+
+' =========================================================
+' PLANTILLA DE ESPECIFICACIÓN DE CASO DE USO (estilo SDR / pyCelda)
+' =========================================================
+' Reglas clave (ver ../README.md):
+' 1. Usa los nombres exactos de estado de `diagramaContextoUsuario.puml`.
+' 2. Declara cada estado de salida con sufijo `_SALIDA` para evitar cruces de flechas,
+'    pero muestra entre comillas el nombre real del estado en el diagrama de contexto.
+' 3. Colores obligatorios:
+'    - #green : camino de éxito
+'    - #red   : fallo de precondición o regla de negocio (<<choice>>)
+'    - #blue  : cancelación explícita del actor (solo si hay confirmación intermedia)
+' 4. Vocabulario cerrado en `note on link`:
+'    - Actor  : introduce | solicita introducir | solicita | selecciona
+'    - Sistema: permite introducir | permite solicitar | presenta / muestra / visualiza | presenta selección de
+'    (Prohibido: "decide", "piensa", "guarda en BD", "detecta", "pulsa botón").
+' 5. Si el caso es `crearX()` con patrón C->U hacia `X_ABIERTO`, añade en la salida verde:
+'    note on link
+'    editarX()
+'    end note
+
+skinparam linetype polyline
+
+state <ESTADO_ORIGEN>
+state <ESTADO_DESTINO>_SALIDA as "<ESTADO_DESTINO>"
+' Descomenta si el fallo o cancelación vuelve a un estado distinto:
+' state <ESTADO_FALLO>_SALIDA as "<ESTADO_FALLO>"
+
+<ESTADO_ORIGEN> -[#green]-> <nombreCasoUso>
+note on link
+<b><Actor></b> solicita <acción del caso de uso>
+end note
+
+state <nombreCasoUso> as "<nombreCasoUso>()" {
+
+    state " " as SolicitandoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta <solicitud o datos iniciales>
+    <b>Sistema</b> permite introducir <dato 1>
+    <b>Sistema</b> permite solicitar <acción>
+    end note
+
+    SolicitandoDatos -[#green]-> c
+    note on link
+    <b><Actor></b> introduce <dato 1>
+    <b><Actor></b> solicita <acción>
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [<condición válida / regla de negocio cumplida>]
+    <b>Sistema</b> presenta <resultado confirmado>
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [<condición inválida / precondición bloqueante>]
+    <b>Sistema</b> presenta mensaje de <motivo de bloqueo o error>
+    end note
+
+    ' Solo si el caso de uso incluye una pantalla explícita de confirmación:
+    ' SolicitandoDatos -[#blue]-> [*]
+    ' note on link
+    ' <b><Actor></b> solicita cancelar <acción>
+    ' end note
+}
+
+<nombreCasoUso> -[#green]-> <ESTADO_DESTINO>_SALIDA
+note on link
+<postcondición de éxito (o editarX() si aplica C->U)>
+end note
+
+' Cambia a <ESTADO_FALLO>_SALIDA si el fallo vuelve a un estado distinto del éxito:
+<nombreCasoUso> -[#red]-> <ESTADO_DESTINO>_SALIDA
+note on link
+<postcondición de fallo, sin cambios>
+end note
+
+@enduml

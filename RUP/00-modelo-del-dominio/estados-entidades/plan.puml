@@ -1,0 +1,25 @@
+@startuml diagramaestadosplan
+title DIAGRAMA ESTADOS - PLAN
+
+state "PROPUESTO" as Propuesto
+state "RECOMENDADO" as Recomendado
+state "CONFIRMADO" as Confirmado
+state "EN CURSO" as EnCurso
+state "REALIZADO" as Realizado
+state "DESCARTADO" as Descartado
+
+[*] --> Propuesto : crearPlan()
+Propuesto --> Propuesto : editarPlan()
+Propuesto --> Recomendado : recomendarPlan()
+Propuesto --> Confirmado : confirmarPlan()
+Recomendado --> Confirmado : confirmarPlan()
+Confirmado --> EnCurso : editarDia()
+EnCurso --> Realizado : finalizarPlan()
+Confirmado --> Realizado : finalizarPlan()
+Realizado --> Realizado : valorarPlan()
+Propuesto --> Descartado : eliminarPlan() / editarDia()
+Recomendado --> Descartado : eliminarPlan() / editarDia()
+Confirmado --> Descartado : eliminarPlan()
+Realizado --> [*]
+Descartado --> [*]
+@enduml

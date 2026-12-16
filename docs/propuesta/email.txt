@@ -1,0 +1,31 @@
+Alejandro, José Luis y yo hemos estado pensando en una posible aplicación para desarrollar en clase utilizando inteligencia artificial y queríamos comentarle nuestra idea para ver qué le parece.
+
+
+Nuestra propuesta consiste en crear un planificador inteligente de planes entre amigos, cuyo objetivo sería facilitar la organización de las quedadas y encontrar el plan que mejor se adapte al conjunto del grupo.
+
+
+La idea es que todos los miembros tengan acceso a la aplicación y que, por ejemplo, cada lunes puedan proponer planes para realizar durante la semana, indicando el nombre del plan, dónde se realizaría y cuánto costaría aproximadamente. Además, cada persona indicaría su ubicación habitual, su disponibilidad de días y horarios, su presupuesto máximo y sus preferencias sobre los planes propuestos.
+
+
+Una vez recogidos todos los datos, mediante inteligencia artificial se analizarían las distintas propuestas teniendo en cuenta los siguientes aspectos:
+
+
+Disponibilidad: buscar el día y la hora en los que pueda asistir el mayor número de personas.
+Distancia: calcular la distancia desde la ubicación de cada miembro hasta el lugar de cada plan.
+Precio: comprobar qué planes se ajustan mejor al presupuesto de cada persona.
+Preferencias: tener en cuenta los gustos de todos los miembros.
+
+
+Habría que establecer un orden de prioridad entre estos aspectos, ya que, por ejemplo, podría ser preferible realizar un plan algo más lejano al que puedan asistir seis personas que uno más cercano al que únicamente puedan asistir tres.
+
+
+Con toda esta información, la aplicación recomendaría el plan, el día y la hora más adecuados, explicando los motivos de su elección y dando la misma importancia a todos los miembros del grupo.
+
+
+Por otro lado, también hemos pensado en incluir un apartado de recomendaciones. Después de cada quedada, los asistentes podrían valorar el plan realizado, de forma que la inteligencia artificial fuese aprendiendo de los gustos del grupo y, con el tiempo, pudiese recomendar nuevos planes sin necesidad de que los propios miembros los propusieran.
+
+
+En definitiva, la aplicación tendría dos funciones principales: elegir el mejor plan entre los propuestos por los miembros y recomendar nuevos planes a partir de sus gustos y experiencias anteriores.
+
+
+Todavía no tenemos claro qué algoritmos de inteligencia artificial serían los más adecuados ni cómo establecer las prioridades entre los distintos aspectos, pero nos gustaría saber qué le parece nuestra propuesta y si considera que sería viable desarrollarla en clase.
