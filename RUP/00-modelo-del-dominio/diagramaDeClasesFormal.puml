@@ -2,21 +2,29 @@
 title Diagrama de clases formal · v2 (con atributos)
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 75
 hide empty methods
 hide circle
-left to right direction
+top to bottom direction
+
+<style>
+package {
+  Padding 24
+}
+</style>
 
 ' =========================================================
 '  PERFIL Y TIEMPO
 ' =========================================================
 package "Perfil y Tiempo" as P_Perfil {
 
-  class Usuario {
-    nombre
-    correo
-    ubicacionHabitual
-    presupuestoMaximo
-    preferencias
+  class "Día" as Dia {
+    fecha
+    horaInicioDisponible
+    horaFinDisponible
+    disponible : sí, no
   }
 
   class Calendario {
@@ -24,11 +32,12 @@ package "Perfil y Tiempo" as P_Perfil {
     zonaHoraria
   }
 
-  class "Día" as Dia {
-    fecha
-    horaInicioDisponible
-    horaFinDisponible
-    disponible : sí, no
+  class Usuario {
+    nombre
+    correo
+    ubicacionHabitual
+    presupuestoMaximo
+    preferencias
   }
 }
 
@@ -41,7 +50,7 @@ package "Grupos y Planes" as P_Grupos {
     nombre
     descripcion
     codigoInvitacion
-    ordenPrioridad : disponibilidad, distancia, precio, preferencias
+    ordenPrioridad : disponibilidad,\n  distancia, precio, preferencias
   }
 
   class Plan {
@@ -52,7 +61,7 @@ package "Grupos y Planes" as P_Grupos {
     horaInicio
     horaFin
     origen : miembro, ia
-    estado : propuesto, recomendado, confirmado, en_curso, realizado, descartado
+    estado : propuesto, recomendado,\n  confirmado, en_curso, realizado,\n  descartado, archivado
   }
 
   class Actividad {
@@ -62,7 +71,7 @@ package "Grupos y Planes" as P_Grupos {
     costeAproximado
     duracionEstimada
     origen : miembro, ia
-    estado : propuesta, seleccionada, realizada, descartada
+    estado : propuesta, asignada,\n  realizada, descartada
   }
 }
 
@@ -70,13 +79,6 @@ package "Grupos y Planes" as P_Grupos {
 '  INTELIGENCIA Y VALORACIÓN
 ' =========================================================
 package "Inteligencia y Valoración" as P_IA {
-
-  class "Valoración" as Valoracion {
-    tipo : preferencia_previa, valoracion_posterior
-    puntuacion
-    comentario
-    fecha
-  }
 
   class "Recomendación" as Recomendacion {
     tipo : mejor_plan, nuevo_plan
@@ -88,6 +90,13 @@ package "Inteligencia y Valoración" as P_IA {
     explicacion
     fechaGeneracion
   }
+
+  class "Valoración" as Valoracion {
+    tipo : preferencia_previa,\n  valoracion_posterior
+    puntuacion
+    comentario
+    fecha
+  }
 }
 
 ' =========================================================
@@ -95,25 +104,30 @@ package "Inteligencia y Valoración" as P_IA {
 ' =========================================================
 
 ' --- Perfil y Tiempo ---
-Usuario -- Calendario : tiene
-Calendario -- Dia : tiene
+Dia -r- Calendario : tiene
+Calendario -r- Usuario : tiene
 
 ' --- Grupos y Planes ---
-Usuario -- Grupo : pertenece
-Grupo -- Plan : tiene
-Dia -- Plan : contiene
-Plan -- Actividad : contiene
+Grupo -d- Plan : tiene
+Plan -d- Actividad : contiene
 
 ' --- Inteligencia y Valoración ---
-Usuario -- Valoracion : emite
-Plan -- Valoracion : recibe
-Actividad -- Valoracion : recibe
-Grupo -- Recomendacion : obtiene
-Recomendacion --> Plan : sugiere
-Recomendacion --> Dia : propone
-Recomendacion --> Actividad : incluye
+Recomendacion -d[hidden]- Valoracion
 
-note left of Valoracion
+' --- Conexiones entre paquetes ---
+Dia -d- Plan : contiene
+Usuario -d- Grupo : pertenece
+
+Grupo -r- Recomendacion : obtiene
+Recomendacion -u-> Dia : propone
+Recomendacion -l-> Plan : sugiere
+Recomendacion -l-> Actividad : incluye
+
+Usuario -d- Valoracion : emite
+Plan -r- Valoracion : recibe
+Actividad -r- Valoracion : recibe
+
+note bottom of Valoracion
   <b>preferencia_previa</b> antes del plan;
   <b>valoracion_posterior</b> solo si
   Plan.estado = realizado

@@ -68,8 +68,8 @@ Entidades del dominio cuyo ciclo de vida evoluciona desde la propuesta hasta su 
 
 | Entidad | Estados modelados |
 |-|-|
-| **`Plan`** | `PROPUESTO` · `RECOMENDADO` · `CONFIRMADO` · `EN CURSO` · `REALIZADO` · `DESCARTADO` |
-| **`Actividad`** | `PROPUESTA` · `SELECCIONADA` · `REALIZADA` · `DESCARTADA` |
+| **`Plan`** | `PLAN PENDIENTE` (`PROPUESTO` · `RECOMENDADO` · `CONFIRMADO`) · `EN CURSO` · `REALIZADO` · `DESCARTADO` · `ARCHIVADO` |
+| **`Actividad`** | `ACTIVIDAD ACTIVA` (`PROPUESTA` · `ASIGNADA`) · `REALIZADA` · `DESCARTADA` |
 
 ## Decisiones y evolución
 
@@ -79,6 +79,7 @@ Entidades del dominio cuyo ciclo de vida evoluciona desde la propuesta hasta su 
 - **Normalización de `Actividades` → `Actividad` (`D-02`)**: se adopta el nombre en singular siguiendo el estándar UML y los casos de uso del boceto (`crearActividad()`, `editarActividad()`).
 - **Incorporación de `Valoración` y `Recomendación` (`D-01`)**: añade soporte explícito al análisis multicriterio (disponibilidad, distancia, precio, preferencias), la equidad grupal, la explicación de motivos y el aprendizaje histórico descritos en [`docs/propuesta/email.txt`](../../docs/propuesta/email.txt).
 - **Disponibilidad modelada en `Día`**: cada miembro gestiona su disponibilidad de días y horarios a través de `Calendario` → `Día` (`horaInicioDisponible`, `horaFinDisponible`, `disponible`), mientras que `Plan` se ubica en un `Día` dentro del `Grupo`.
+- **Ciclo de vida de `Plan` y `Actividad`**: `Plan` solo admite `eliminarPlan()` mientras está en `PLAN PENDIENTE` (`PROPUESTO`, `RECOMENDADO` o `CONFIRMADO`), nunca cuando está `EN CURSO` ni `REALIZADO`; los planes vencidos sin confirmar pasan a `DESCARTADO` y los planes cerrados o realizados se conservan como `ARCHIVADO` sin borrarse. En `Actividad`, la selección asigna la actividad al plan (`PROPUESTA` → `ASIGNADA`), manteniendo `editarActividad()` dentro de su estado actual.
 
 <details>
 <summary><b>Historial de versiones y bocetos previos</b> (v1 → v2)</summary>

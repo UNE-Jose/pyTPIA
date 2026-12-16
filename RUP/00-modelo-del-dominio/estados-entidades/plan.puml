@@ -1,25 +1,38 @@
 @startuml diagramaestadosplan
 title DIAGRAMA ESTADOS - PLAN
+skinparam linetype polyline
+skinparam nodesep 65
+skinparam ranksep 55
 
-state "PROPUESTO" as Propuesto
-state "RECOMENDADO" as Recomendado
-state "CONFIRMADO" as Confirmado
+state "PLAN PENDIENTE" as Pendiente {
+  state "PROPUESTO" as Propuesto
+  state "RECOMENDADO" as Recomendado
+  state "CONFIRMADO" as Confirmado
+
+  [*] --> Propuesto : crearPlan()
+  Propuesto -l-> Propuesto : editarPlan()
+  Propuesto --> Recomendado : recomendarPlan()
+  Propuesto --> Confirmado : confirmarPlan()
+  Recomendado --> Confirmado : confirmarPlan()
+}
+
 state "EN CURSO" as EnCurso
 state "REALIZADO" as Realizado
 state "DESCARTADO" as Descartado
+state "ARCHIVADO" as Archivado
 
-[*] --> Propuesto : crearPlan()
-Propuesto --> Propuesto : editarPlan()
-Propuesto --> Recomendado : recomendarPlan()
-Propuesto --> Confirmado : confirmarPlan()
-Recomendado --> Confirmado : confirmarPlan()
-Confirmado --> EnCurso : editarDia()
+Pendiente -r-> [*] : eliminarPlan()
+Propuesto -r-> Descartado : Tiempo: editarDia()\n[fecha vencida]
+Recomendado --> Descartado : Tiempo: editarDia()\n[fecha vencida]
+Confirmado --> EnCurso : Tiempo: editarDia()\n[llega fecha y hora]
 EnCurso --> Realizado : finalizarPlan()
-Confirmado --> Realizado : finalizarPlan()
-Realizado --> Realizado : valorarPlan()
-Propuesto --> Descartado : eliminarPlan() / editarDia()
-Recomendado --> Descartado : eliminarPlan() / editarDia()
-Confirmado --> Descartado : eliminarPlan()
-Realizado --> [*]
-Descartado --> [*]
+Realizado -l-> Realizado : valorarPlan()
+Realizado --> Archivado : Tiempo: editarDia()\n[cierre de ciclo]
+Descartado --> Archivado : Tiempo: editarDia()\n[cierre de ciclo]
+Archivado --> [*]
+
+note left of Pendiente
+  Solo se permite eliminarPlan()
+  si no está EN CURSO ni REALIZADO.
+end note
 @enduml

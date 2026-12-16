@@ -1,18 +1,24 @@
 @startuml diagramaestadosactividad
 title DIAGRAMA ESTADOS - ACTIVIDAD
+skinparam linetype polyline
+skinparam nodesep 65
+skinparam ranksep 60
 
-state "PROPUESTA" as Propuesta
-state "SELECCIONADA" as Seleccionada
+state "ACTIVIDAD ACTIVA" as Activa {
+  state "PROPUESTA" as Propuesta
+  state "ASIGNADA" as Asignada
+
+  [*] --> Propuesta : crearActividad() /\nrecomendarActividad()
+  Propuesta --> Propuesta : editarActividad()
+  Propuesta --> Asignada : seleccionarActividad()\n[asignada al plan]
+  Asignada --> Asignada : editarActividad()
+}
+
 state "REALIZADA" as Realizada
 state "DESCARTADA" as Descartada
 
-[*] --> Propuesta : crearActividad()
-[*] --> Propuesta : recomendarActividad()
-Propuesta --> Seleccionada : seleccionarActividad()
-Seleccionada --> Propuesta : editarActividad()
-Seleccionada --> Realizada : finalizarPlan()
-Propuesta --> Descartada : eliminarActividad()
-Seleccionada --> Descartada : eliminarActividad()
+Asignada --> Realizada : finalizarPlan()
+Activa --> Descartada : eliminarActividad() /\n[plan descartado]
 Realizada --> Realizada : valorarActividad()
 Realizada --> [*]
 Descartada --> [*]
