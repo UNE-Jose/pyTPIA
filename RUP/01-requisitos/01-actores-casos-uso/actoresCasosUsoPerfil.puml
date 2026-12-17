@@ -1,28 +1,35 @@
-@startuml
+@startuml actoresCasosUsoPerfil
+
+!theme plain
 left to right direction
+skinparam linetype polyline
+
 actor UsuarioNoRegistrado as NR
 actor Usuario as U
-rectangle "Perfil" {
-    usecase "registrarUsuario()" as UC1
-    usecase "caracterizarUsuario()" as UC8
-    usecase "iniciarSesion()" as UC2
-    usecase "cerrarSesion()" as UC3
-    usecase "abrirInicio()" as UC4
-    usecase "abrirPerfil()" as UC5
-    usecase "actualizarPerfil()" as UC6
-    usecase "resetearIntereses()" as UC9
-    usecase "eliminarPerfil()" as UC7
+
+package "Perfil" {
+  usecase registrarUsuario as "registrarUsuario()"
+  usecase caracterizarUsuario as "caracterizarUsuario()"
+  usecase iniciarSesion as "iniciarSesion()"
+  usecase cerrarSesion as "cerrarSesion()"
+  usecase abrirInicio as "abrirInicio()"
+  usecase abrirPerfil as "abrirPerfil()"
+  usecase actualizarPerfil as "actualizarPerfil()"
+  usecase resetearIntereses as "resetearIntereses()"
+  usecase eliminarPerfil as "eliminarPerfil()"
 }
-' Relaciones del UsuarioNoRegistrado
-NR --> UC1
-NR --> UC2
-UC8 .> UC1 : <<extend>>
-' Relaciones del Usuario
-U --> UC8
-U --> UC3
-U --> UC4
-U --> UC5
-U --> UC6
-U --> UC9
-U --> UC7
+
+NR -- registrarUsuario
+NR -- iniciarSesion
+registrarUsuario ..> caracterizarUsuario : <sub><<extend>></sub>
+
+
+U -- cerrarSesion
+U -- abrirInicio
+U -- abrirPerfil
+U -- actualizarPerfil
+U -- resetearIntereses
+U -- eliminarPerfil
+resetearIntereses ..> caracterizarUsuario : <sub><<include>></sub>
+
 @enduml

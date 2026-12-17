@@ -1,39 +1,54 @@
-@startuml
+@startuml actoresCasosUsoPlanes
+
+!theme plain
 left to right direction
+skinparam linetype polyline
+
 actor Usuario as U
+actor Promotor as P
 actor Tiempo as T
-rectangle "Planes" {
-    usecase "consultarPlanes()" as UC1
-    usecase "crearPlan()" as UC2
-    usecase "consultarPlan()" as UC3
-    usecase "editarPlan()" as UC4
-    usecase "eliminarPlan()" as UC5
-    usecase "unirsePlan()" as UC6
-    usecase "salirsePlan()" as UC7
-    usecase "confirmarAsistencia()" as UC12
-    usecase "recomendarPlan()" as UC8
-    usecase "confirmarPlan()" as UC9
-    usecase "cancelarPlan()" as UC13
-    usecase "posponerPlan()" as UC14
-    usecase "finalizarPlan()" as UC10
-    usecase "valorarPlan()" as UC11
+
+P -u-|> U
+
+package "Planes" {
+  usecase consultarPlanes as "consultarPlanes()"
+  usecase crearPlan as "crearPlan()"
+  usecase consultarPlan as "consultarPlan()"
+  usecase unirsePlan as "unirsePlan()"
+  usecase salirsePlan as "salirsePlan()"
+  usecase confirmarAsistencia as "confirmarAsistencia()"
+  usecase indicarPreferenciaPlan as "indicarPreferenciaPlan()"
+  usecase valorarPlan as "valorarPlan()"
+  usecase editarPlan as "editarPlan()"
+  usecase designarPromotor as "designarPromotor()"
+  usecase eliminarPlan as "eliminarPlan()"
+  usecase recomendarPlan as "recomendarPlan()"
+  usecase confirmarPlan as "confirmarPlan()"
+  usecase cancelarPlan as "cancelarPlan()"
+  usecase posponerPlan as "posponerPlan()"
+  usecase finalizarPlan as "finalizarPlan()"
 }
-' Relaciones del Usuario
-U --> UC1
-U --> UC2
-U --> UC3
-U --> UC4
-U --> UC5
-U --> UC6
-U --> UC7
-U --> UC12
-U --> UC8
-U --> UC9
-U --> UC13
-U --> UC14
-U --> UC11
-' Relaciones del Tiempo
-T --> UC8
-T --> UC9
-T --> UC10
+
+U -- consultarPlanes
+U -- crearPlan
+U -- consultarPlan
+U -- unirsePlan
+U -- salirsePlan
+U -- confirmarAsistencia
+U -- indicarPreferenciaPlan
+U -- valorarPlan
+
+P -- editarPlan
+P -- designarPromotor
+P -- eliminarPlan
+P -- recomendarPlan
+P -- confirmarPlan
+P -- cancelarPlan
+P -- posponerPlan
+
+recomendarPlan -- T
+confirmarPlan -- T
+cancelarPlan -- T
+finalizarPlan -- T
+
 @enduml

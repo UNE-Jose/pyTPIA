@@ -1,25 +1,44 @@
-@startuml
+@startuml actoresCasosUsoGrupos
+
+!theme plain
 left to right direction
+skinparam linetype polyline
+
 actor Usuario as U
-rectangle "Grupos" {
-    usecase "verGrupos()" as UC1
-    usecase "crearGrupo()" as UC2
-    usecase "verGrupo()" as UC3
-    usecase "actualizarGrupo()" as UC4
-    usecase "eliminarGrupo()" as UC5
-    usecase "invitarGrupo()" as UC6
-    usecase "unirseGrupo()" as UC7
-    usecase "solicitarUnirseGrupo()" as UC9
-    usecase "salirGrupo()" as UC8
+actor AdminGrupo as AG
+actor DuenoGrupo as DG
+
+AG -u-|> U
+DG -u-|> AG
+
+package "Grupos" {
+  usecase verGrupos as "verGrupos()"
+  usecase crearGrupo as "crearGrupo()"
+  usecase verGrupo as "verGrupo()"
+  usecase unirseGrupo as "unirseGrupo()"
+  usecase solicitarUnirseGrupo as "solicitarUnirseGrupo()"
+  usecase salirGrupo as "salirGrupo()"
+  usecase actualizarGrupo as "actualizarGrupo()"
+  usecase invitarGrupo as "invitarGrupo()"
+  usecase responderSolicitudGrupo as "responderSolicitudGrupo()"
+  usecase eliminarGrupo as "eliminarGrupo()"
+  usecase asignarAdministrador as "asignarAdministrador()"
+  usecase retirarAdministrador as "retirarAdministrador()"
 }
-' Relaciones del Usuario
-U --> UC1
-U --> UC2
-U --> UC3
-U --> UC4
-U --> UC5
-U --> UC6
-U --> UC7
-U --> UC9
-U --> UC8
+
+U -- verGrupos
+U -- crearGrupo
+U -- verGrupo
+U -- unirseGrupo
+U -- solicitarUnirseGrupo
+U -- salirGrupo
+
+AG -- actualizarGrupo
+AG -- invitarGrupo
+AG -- responderSolicitudGrupo
+
+DG -- eliminarGrupo
+DG -- asignarAdministrador
+DG -- retirarAdministrador
+
 @enduml

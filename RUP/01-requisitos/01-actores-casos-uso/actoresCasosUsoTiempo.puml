@@ -1,14 +1,19 @@
-@startuml
+@startuml actoresCasosUsoTiempo
+
+!theme plain
 left to right direction
+skinparam linetype polyline
+
 actor Usuario as U
 actor Tiempo as T
-rectangle "Tiempo" {
-    usecase "verCalendario()" as UC1
-    usecase "actualizarCalendario()" as UC2
+
+package "Tiempo" {
+  usecase verCalendario as "verCalendario()"
+  usecase actualizarCalendario as "actualizarCalendario()"
 }
-' Relaciones del Usuario
-U --> UC1
-U --> UC2
-' Relaciones del Tiempo
-T --> UC2
+
+U -- verCalendario
+U -- actualizarCalendario
+T -- actualizarCalendario
+
 @enduml
