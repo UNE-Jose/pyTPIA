@@ -31,13 +31,12 @@ Primera revisión técnica de los artefactos RUP iniciales de **pyTPIA** (modelo
 
 <div align="center">
 
-| Participante | Rol | Asiste | Observaciones |
-|-|-|:-:|-|
-| Alejandro de la Peña | Equipo | ⏳ | Citado en tercera persona en `[03:49]` (*«Alejandro había pensado algo similar…»*); presencia sin confirmar en el audio |
-| José Luis de la Asunción | Equipo | ⏳ | Su nombre no se pronuncia en el audio; pendiente confirmar si corresponde al ponente principal |
-| Daniel Cotarelo | Equipo / Sala | ☑ | El ponente señala su presencia en la sala en `[14:37]` (*«este chico de aquí, Cotarelo»*) y cita su propuesta de estacionalidad en `[08:16]` |
-| Tercer integrante *(«yo» en `email.txt`)* | Equipo | ⏳ | Pendiente confirmar su nombre oficial en [`README.md`](../../README.md) (y si coincide con alguno de los asistentes) |
-| Revisor *(por confirmar nombre)* | Revisor | ☑ | Interlocutor externo que revisa los diagramas y orienta las decisiones de modelado |
+| Participante | Rol | Asiste | 
+|-|-|:-:|
+| Alejandro de la Peña | Equipo | ☒ |
+| José Luis de la Asunción | Equipo | ☑ 
+| Daniel Cotarelo | Equipo / Sala | ☑ | 
+| Revisor | Revisor | ☑ | 
 
 </div>
 
