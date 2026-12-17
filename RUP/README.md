@@ -15,7 +15,7 @@
 Página concentradora de los artefactos de ingeniería del proyecto **pyTPIA**, organizados siguiendo la estructura RUP de `26-27-IdSw1-SDR` y `pyCelda`: cada fuente `.puml` vive aquí junto a su ficha `README.md`, y su imagen `.svg` exportada se refleja en [`images/RUP/`](../images/RUP/).
 
 > [!NOTE]
-> El repositorio cubre actualmente la **disciplina de requisitos** (modelo del dominio, estados de entidades, actores y casos de uso, diagrama de contexto y priorización) derivada de [`docs/propuesta/`](../docs/propuesta/README.md) y [`bocetoInicial.jpeg`](../images/pizarras/bocetoInicial.jpeg), dejando preparada la estructura para detallar casos de uso y avanzar hacia Análisis, Diseño y Desarrollo del motor de IA.
+> El repositorio cubre actualmente la **disciplina de requisitos** (modelo del dominio v3, estados de entidades, actores y casos de uso, diagrama de contexto y priorización) derivada de [`docs/propuesta/`](../docs/propuesta/README.md), [`bocetoInicial.jpeg`](../images/pizarras/bocetoInicial.jpeg) y [`Revision01`](../docs/sesiones/revision01.md), dejando preparada la estructura para detallar los **41 casos de uso** y avanzar hacia Análisis, Diseño y Desarrollo del motor de IA.
 
 ## Artefactos concentradores
 
@@ -23,7 +23,7 @@ Página concentradora de los artefactos de ingeniería del proyecto **pyTPIA**, 
 
 | Modelo del dominio | Actores y casos de uso | Contexto | Priorización | Detalle y prototipado | Fases posteriores |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| [Modelo del dominio (v2)](00-modelo-del-dominio/README.md) | [Perfil](01-requisitos/01-actores-casos-uso/README.md#bloque-perfil) | [Diagrama de contexto (`Usuario`)](01-requisitos/01-actores-casos-uso/README.md#diagrama-de-contexto) | [Priorización de casos de uso](01-requisitos/02-priorizar-casos-uso/README.md) | [Guía de detalle](01-requisitos/03-detalle-casos-uso/README.md) | Análisis *(pendiente)* |
+| [Modelo del dominio (v3)](00-modelo-del-dominio/README.md) | [Perfil](01-requisitos/01-actores-casos-uso/README.md#bloque-perfil) | [Diagrama de contexto (`Usuario`)](01-requisitos/01-actores-casos-uso/README.md#diagrama-de-contexto) | [Priorización de casos de uso](01-requisitos/02-priorizar-casos-uso/README.md) | [Guía de detalle](01-requisitos/03-detalle-casos-uso/README.md) | Análisis *(pendiente)* |
 | [Estados de Plan](00-modelo-del-dominio/estados-entidades/plan.puml) | [Grupos](01-requisitos/01-actores-casos-uso/README.md#bloque-grupos) | — | — | — | Diseño *(pendiente)* |
 | [Estados de Actividad](00-modelo-del-dominio/estados-entidades/actividad.puml) | [Tiempo](01-requisitos/01-actores-casos-uso/README.md#bloque-tiempo) | — | — | — | Desarrollo *(pendiente)* |
 | — | [Planes](01-requisitos/01-actores-casos-uso/README.md#bloque-planes) | — | — | — | — |
@@ -37,10 +37,10 @@ Página concentradora de los artefactos de ingeniería del proyecto **pyTPIA**, 
 
 | Carpeta | Disciplina / actividad | Estado | Contenido |
 |-|-|:-:|-|
-| [`00-modelo-del-dominio/`](00-modelo-del-dominio/README.md) | Modelo del dominio y estados de entidades | ✅ | `diagramaDeClases.puml` y `diagramaDeClasesFormal.puml` (v2) y máquinas de estados de `Plan` y `Actividad` |
-| [`01-requisitos/01-actores-casos-uso/`](01-requisitos/01-actores-casos-uso/README.md) | Actores, casos de uso y diagrama de contexto | ✅ | 5 diagramas de casos de uso (38 CdU) y `diagramaContextoUsuario.puml` |
-| [`01-requisitos/02-priorizar-casos-uso/`](01-requisitos/02-priorizar-casos-uso/README.md) | Priorización de casos de uso | ✅ | Lotes `L0`–`L3` para los 38 casos de uso según relevancia y dependencias |
-| [`01-requisitos/03-detalle-casos-uso/`](01-requisitos/03-detalle-casos-uso/README.md) | Detalle y prototipado de casos de uso | ⏳ | Pendiente de iniciar (`plantillaFolder/` preparada para los 38 CdU) |
+| [`00-modelo-del-dominio/`](00-modelo-del-dominio/README.md) | Modelo del dominio y estados de entidades | ✅ | `diagramaDeClases.puml` y `diagramaDeClasesFormal.puml` (v3, sin `Día`) y máquinas de estados de `Plan` y `Actividad` |
+| [`01-requisitos/01-actores-casos-uso/`](01-requisitos/01-actores-casos-uso/README.md) | Actores, casos de uso y diagrama de contexto | ✅ | 5 diagramas de casos de uso (41 CdU) y `diagramaContextoUsuario.puml` |
+| [`01-requisitos/02-priorizar-casos-uso/`](01-requisitos/02-priorizar-casos-uso/README.md) | Priorización de casos de uso | ✅ | Lotes `L0`–`L3` para los 41 casos de uso según relevancia y dependencias |
+| [`01-requisitos/03-detalle-casos-uso/`](01-requisitos/03-detalle-casos-uso/README.md) | Detalle y prototipado de casos de uso | ⏳ | Pendiente de iniciar (`plantillaFolder/` preparada para los 41 CdU) |
 
 </div>
 
@@ -49,22 +49,24 @@ Página concentradora de los artefactos de ingeniería del proyecto **pyTPIA**, 
 
 ## Trazabilidad por caso de uso
 
-Inventario de los **38 casos de uso** recogidos en los diagramas de [`01-actores-casos-uso/`](01-requisitos/01-actores-casos-uso/README.md).
+Inventario de los **41 casos de uso** recogidos en los diagramas de [`01-actores-casos-uso/`](01-requisitos/01-actores-casos-uso/README.md).
 
 `✅` incluido en el artefacto · `🟡` en curso · `⏳` pendiente de elaborar · `—` no aplica en esta etapa.
 
 <details open>
-<summary><b>Matriz completa por bloque</b> (38 casos de uso)</summary>
+<summary><b>Matriz completa por bloque</b> (41 casos de uso)</summary>
 <br>
 
 | Bloque | Caso de uso | Actor principal | Actores y CdU | Contexto | Detalle | Análisis / Diseño |
 |-|-|-|:-:|:-:|:-:|:-:|
 | **Perfil** | `registrarUsuario()` | `UsuarioNoRegistrado` | ✅ | — | ⏳ | — |
+| **Perfil** | `caracterizarUsuario()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Perfil** | `iniciarSesion()` | `UsuarioNoRegistrado` | ✅ | ✅ | ⏳ | — |
 | **Perfil** | `cerrarSesion()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Perfil** | `abrirInicio()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Perfil** | `abrirPerfil()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Perfil** | `actualizarPerfil()` | `Usuario` | ✅ | ✅ | ⏳ | — |
+| **Perfil** | `resetearIntereses()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Perfil** | `eliminarPerfil()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Grupos** | `verGrupos()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Grupos** | `crearGrupo()` | `Usuario` | ✅ | ✅ | ⏳ | — |
@@ -73,12 +75,10 @@ Inventario de los **38 casos de uso** recogidos en los diagramas de [`01-actores
 | **Grupos** | `eliminarGrupo()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Grupos** | `invitarGrupo()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Grupos** | `unirseGrupo()` | `Usuario` | ✅ | ✅ | ⏳ | — |
+| **Grupos** | `solicitarUnirseGrupo()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Grupos** | `salirGrupo()` | `Usuario` | ✅ | ✅ | ⏳ | — |
-| **Tiempo** | `crearCalendario()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Tiempo** | `verCalendario()` | `Usuario` | ✅ | ✅ | ⏳ | — |
-| **Tiempo** | `actualizarCalendario()` | `Usuario` | ✅ | ✅ | ⏳ | — |
-| **Tiempo** | `seleccionarDia()` | `Usuario` | ✅ | ✅ | ⏳ | — |
-| **Tiempo** | `editarDia()` | `Tiempo` | ✅ | — | ⏳ | — |
+| **Tiempo** | `actualizarCalendario()` | `Usuario`, `Tiempo` | ✅ | ✅ | ⏳ | — |
 | **Planes** | `consultarPlanes()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Planes** | `crearPlan()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Planes** | `consultarPlan()` | `Usuario` | ✅ | ✅ | ⏳ | — |
@@ -86,8 +86,11 @@ Inventario de los **38 casos de uso** recogidos en los diagramas de [`01-actores
 | **Planes** | `eliminarPlan()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Planes** | `unirsePlan()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Planes** | `salirsePlan()` | `Usuario` | ✅ | ✅ | ⏳ | — |
+| **Planes** | `confirmarAsistencia()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Planes** | `recomendarPlan()` | `Usuario`, `Tiempo` | ✅ | ✅ | ⏳ | — |
-| **Planes** | `confirmarPlan()` | `Usuario` | ✅ | ✅ | ⏳ | — |
+| **Planes** | `confirmarPlan()` | `Usuario`, `Tiempo` | ✅ | ✅ | ⏳ | — |
+| **Planes** | `cancelarPlan()` | `Usuario` | ✅ | ✅ | ⏳ | — |
+| **Planes** | `posponerPlan()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Planes** | `finalizarPlan()` | `Tiempo` | ✅ | — | ⏳ | — |
 | **Planes** | `valorarPlan()` | `Usuario` | ✅ | ✅ | ⏳ | — |
 | **Actividades** | `consultarActividades()` | `Usuario` | ✅ | ✅ | ⏳ | — |

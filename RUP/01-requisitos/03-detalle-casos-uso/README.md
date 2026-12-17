@@ -12,10 +12,10 @@
 
 </div>
 
-Convenciones, estructura de carpetas y reglas de especificación y prototipado preparadas para detallar los **38 casos de uso** siguiendo la referencia de `26-27-IdSw1-SDR` y `pyCelda` (estado: `⏳` pendiente de iniciar por el lote `L0`).
+Convenciones, estructura de carpetas y reglas de especificación y prototipado preparadas para detallar los **41 casos de uso** siguiendo la referencia de `26-27-IdSw1-SDR` y `pyCelda` (estado: `⏳` pendiente de iniciar por el lote `L0`).
 
 > [!NOTE]
-> **Siguiente fase (`L0`).** Una vez validada la priorización con el profesor/cliente, cada caso de uso se detallará dentro de su carpeta `<nombreCasoUso>/` a partir de [`plantillaFolder/`](plantillaFolder/README.md), empezando por el lote piloto `L0`.
+> **Siguiente fase (`L0`).** Una vez estabilizados los artefactos tras [`Revision01`](../../../docs/sesiones/revision01.md), cada caso de uso se detallará dentro de su carpeta `<nombreCasoUso>/` a partir de [`plantillaFolder/`](plantillaFolder/README.md), empezando por el lote piloto `L0`.
 
 ## Catálogo de casos de uso
 
@@ -32,26 +32,29 @@ Convenciones, estructura de carpetas y reglas de especificación y prototipado p
 | `L1` | `abrirPerfil()` | `Usuario` | ⏳ | — |
 | `L1` | `verGrupos()` | `Usuario` | ⏳ | — |
 | `L1` | `unirseGrupo()` | `Usuario` | ⏳ | — |
-| `L1` | `crearCalendario()` | `Usuario` | ⏳ | — |
 | `L1` | `verCalendario()` | `Usuario` | ⏳ | — |
+| `L1` | `actualizarCalendario()` | `Usuario`, `Tiempo` | ⏳ | — |
 | `L1` | `consultarPlanes()` | `Usuario` | ⏳ | — |
-| `L1` | `editarDia()` | `Tiempo` | ⏳ | — |
 | `L2` | `cerrarSesion()` | `Usuario` | ⏳ | — |
+| `L2` | `caracterizarUsuario()` | `Usuario` | ⏳ | — |
 | `L2` | `actualizarPerfil()` | `Usuario` | ⏳ | — |
+| `L2` | `resetearIntereses()` | `Usuario` | ⏳ | — |
 | `L2` | `eliminarPerfil()` | `Usuario` | ⏳ | — |
 | `L2` | `verGrupo()` | `Usuario` | ⏳ | — |
 | `L2` | `actualizarGrupo()` | `Usuario` | ⏳ | — |
 | `L2` | `eliminarGrupo()` | `Usuario` | ⏳ | — |
 | `L2` | `invitarGrupo()` | `Usuario` | ⏳ | — |
+| `L2` | `solicitarUnirseGrupo()` | `Usuario` | ⏳ | — |
 | `L2` | `salirGrupo()` | `Usuario` | ⏳ | — |
-| `L2` | `actualizarCalendario()` | `Usuario` | ⏳ | — |
-| `L2` | `seleccionarDia()` | `Usuario` | ⏳ | — |
 | `L2` | `consultarPlan()` | `Usuario` | ⏳ | — |
 | `L2` | `editarPlan()` | `Usuario` | ⏳ | — |
 | `L2` | `eliminarPlan()` | `Usuario` | ⏳ | — |
 | `L2` | `unirsePlan()` | `Usuario` | ⏳ | — |
 | `L2` | `salirsePlan()` | `Usuario` | ⏳ | — |
-| `L2` | `confirmarPlan()` | `Usuario` | ⏳ | — |
+| `L2` | `confirmarAsistencia()` | `Usuario` | ⏳ | — |
+| `L2` | `confirmarPlan()` | `Usuario`, `Tiempo` | ⏳ | — |
+| `L2` | `cancelarPlan()` | `Usuario` | ⏳ | — |
+| `L2` | `posponerPlan()` | `Usuario` | ⏳ | — |
 | `L2` | `finalizarPlan()` | `Tiempo` | ⏳ | — |
 | `L2` | `valorarPlan()` | `Usuario` | ⏳ | — |
 | `L2` | `consultarActividades()` | `Usuario` | ⏳ | — |
@@ -64,7 +67,7 @@ Convenciones, estructura de carpetas y reglas de especificación y prototipado p
 
 </div>
 
-**Leyenda:** ✅ completado (especificación y wireframes) · 🟡 en curso (falta el wireframe o la ficha) · ⏳ pendiente (sin empezar). Estado actual: **0 completados**, **0 en curso** y **38 pendientes**.
+**Leyenda:** ✅ completado (especificación y wireframes) · 🟡 en curso (falta el wireframe o la ficha) · ⏳ pendiente (sin empezar). Estado actual: **0 completados**, **0 en curso** y **41 pendientes**.
 
 ## Estructura por caso de uso
 

@@ -12,23 +12,23 @@
 
 </div>
 
-Catálogo de actores, casos de uso agrupados por bloque funcional (**38 casos de uso**) y diagrama de contexto del actor `Usuario`.
+Catálogo de actores, casos de uso agrupados por bloque funcional (**41 casos de uso**) y diagrama de contexto del actor `Usuario` actualizados tras [`Revision01`](../../../docs/sesiones/revision01.md).
 
 ## Actores
 
 | Actor | Quién es y qué hace |
 |-|-|
-| **`UsuarioNoRegistrado`** | Persona antes de iniciar sesión o crear cuenta: puede registrarse (`registrarUsuario()`) e iniciar sesión (`iniciarSesion()`). |
-| **`Usuario`** | Miembro registrado del sistema: gestiona su perfil y disponibilidad, crea o participa en grupos, propone y consulta planes y actividades, ejecuta o solicita recomendaciones de IA y valora quedadas realizadas. |
-| **`Tiempo`** | Actor temporal que dispara acciones automáticas por el paso del tiempo, sin intervención manual (`editarDia()`, `recomendarPlan()`, `finalizarPlan()`). |
+| **`UsuarioNoRegistrado`** | Persona antes de iniciar sesión o crear cuenta: puede registrarse (`registrarUsuario()`, extensible mediante `caracterizarUsuario()`) e iniciar sesión (`iniciarSesion()`). |
+| **`Usuario`** | Miembro registrado del sistema: gestiona su perfil e intereses, su calendario, descubre o participa en grupos (longitud 0 y 1), propone y gestiona planes y actividades, confirma asistencia, ejecuta o recibe recomendaciones de IA y valora quedadas realizadas. |
+| **`Tiempo`** | Actor temporal que dispara acciones automáticas por el paso del tiempo, sin intervención manual (`actualizarCalendario()`, `recomendarPlan()`, `confirmarPlan()`, `finalizarPlan()`). |
 
 ## Diagramas de casos de uso
 
-Organizados en cinco bloques funcionales (`Perfil`, `Grupos`, `Tiempo`, `Planes` y `Actividades`), alineados con el [modelo del dominio](../../00-modelo-del-dominio/README.md) y con las seis agrupaciones del boceto original.
+Organizados en cinco bloques funcionales (`Perfil`, `Grupos`, `Tiempo`, `Planes` y `Actividades`), alineados con el [modelo del dominio v3](../../00-modelo-del-dominio/README.md).
 
 ### Bloque Perfil
 
-7 casos de uso: registro, inicio y cierre de sesión, acceso al inicio y gestión del perfil personal (incluidas ubicación habitual, presupuesto máximo y preferencias).
+9 casos de uso: registro, caracterización inicial (*cold start*), inicio y cierre de sesión, acceso al inicio y gestión del perfil personal e intereses (`resetearIntereses()`).
 
 <div align="center">
 
@@ -40,7 +40,7 @@ Organizados en cinco bloques funcionales (`Perfil`, `Grupos`, `Tiempo`, `Planes`
 
 ### Bloque Grupos
 
-8 casos de uso: consulta, creación, edición, borrado, invitación, unión y salida de grupos de amigos.
+9 casos de uso: consulta de grupos propios (longitud 0) y de amigos (longitud 1), creación, edición, borrado, invitación, unión por código/enlace, solicitud de unión (`solicitarUnirseGrupo()`) y salida.
 
 <div align="center">
 
@@ -52,7 +52,7 @@ Organizados en cinco bloques funcionales (`Perfil`, `Grupos`, `Tiempo`, `Planes`
 
 ### Bloque Tiempo
 
-5 casos de uso: gestión de `Calendario` y `Día` (disponibilidad horaria del usuario y actualización temporal automática).
+2 casos de uso: consulta y actualización de `Calendario` (fechas ocupadas, registro automático de planes y evolución temporal tras eliminar `Día` y `crearCalendario()` en `Revision01`).
 
 <div align="center">
 
@@ -64,7 +64,7 @@ Organizados en cinco bloques funcionales (`Perfil`, `Grupos`, `Tiempo`, `Planes`
 
 ### Bloque Planes
 
-11 casos de uso: propuesta semanal de planes, consulta, edición, adhesión, recomendación multicriterio con IA, confirmación, finalización y valoración posterior.
+14 casos de uso: propuesta semanal de planes, consulta, edición (incluidos copromotores y mínimo de asistentes), adhesión, confirmación de asistencia (`confirmarAsistencia()`), recomendación multicriterio con IA, confirmación del plan (`confirmarPlan()`), cancelación (`cancelarPlan()`), posposición (`posponerPlan()`), finalización y valoración posterior.
 
 <div align="center">
 
@@ -76,7 +76,7 @@ Organizados en cinco bloques funcionales (`Perfil`, `Grupos`, `Tiempo`, `Planes`
 
 ### Bloque Actividades
 
-7 casos de uso: gestión de las actividades incluidas en un plan, valoración posterior y recomendación automática de nuevas actividades por la IA.
+7 casos de uso: gestión de las actividades incluidas en un plan (con estacionalidad), valoración posterior contextualizada al `Plan` y recomendación automática de nuevas actividades por la IA.
 
 <div align="center">
 
@@ -100,16 +100,17 @@ Modela los estados de disponibilidad de casos de uso para el actor autenticado (
 
 </div>
 
-Estados: `SESION_CERRADA` · `SESION_INICIADA` · `PERFIL_ABIERTO` · `GRUPOS_ABIERTO` · `GRUPO_ABIERTO` · `CALENDARIO_ABIERTO` · `DIA_ABIERTO` · `PLANES_ABIERTO` · `PLAN_ABIERTO` · `ACTIVIDADES_ABIERTO` · `ACTIVIDAD_ABIERTO`.
+Estados: `SESION_CERRADA` · `SESION_INICIADA` · `PERFIL_ABIERTO` · `GRUPOS_ABIERTO` · `GRUPO_ABIERTO` · `CALENDARIO_ABIERTO` · `PLAN_ABIERTO` · `ACTIVIDADES_ABIERTO` · `ACTIVIDAD_ABIERTO`.
 
 ## Nomenclatura y criterios
 
-- **Convención `verboEntidad()`**: cada caso de uso se nombra en camelCase con paréntesis respetando los nombres del boceto original (`crearPlan()`, `invitarGrupo()`, `seleccionarDia()`, `valorarActividad()`) y del [modelo del dominio](../../00-modelo-del-dominio/diagramaDeClasesFormal.puml).
-- **Consolidación del boceto original (`D-03`, `D-04`)**: se conservan los **28 casos de uso** del boceto inicial, agrupando `Calendario` y `Día` en el bloque `Tiempo`, y añadiendo **10 casos de uso** necesarios para completar la navegación en el diagrama de contexto (`cerrarSesion()`, `abrirInicio()`, `abrirPerfil()`, `verGrupos()`, `consultarPlanes()`, `consultarActividades()`) y el flujo de inteligencia artificial de [`email.txt`](../../../docs/propuesta/email.txt) (`recomendarPlan()`, `confirmarPlan()`, `finalizarPlan()`, `recomendarActividad()`).
-- **El motor de IA no es un actor (`D-05`)**: la IA forma parte del sistema y ejecuta su lógica dentro de `recomendarPlan()` y `recomendarActividad()`, disparados por `Usuario` o por `Tiempo` (al cerrarse la ventana semanal de propuestas).
+- **Convención `verboEntidad()`**: cada caso de uso se nombra en camelCase con paréntesis respetando el boceto original, el [modelo del dominio v3](../../00-modelo-del-dominio/diagramaDeClasesFormal.puml) y los acuerdos de [`Revision01`](../../../docs/sesiones/revision01.md).
+- **Evolución desde el boceto original (`D-03`, `D-04`, `D-06`–`D-11`)**: de los 38 casos iniciales se suprimen 3 (`crearCalendario()`, `seleccionarDia()`, `editarDia()`) al absorber `Calendario` la función de `Día`, y se incorporan 6 casos identificados en `Revision01` (`caracterizarUsuario()`, `resetearIntereses()`, `solicitarUnirseGrupo()`, `confirmarAsistencia()`, `cancelarPlan()`, `posponerPlan()`), alcanzando los **41 casos de uso**.
+- **Simplificación de estados del contexto (`D-07`, `D-08`)**: se eliminan `DIA_ABIERTO` (tras retirar `Día`) y `PLANES_ABIERTO` (al integrarse la lista de planes del grupo en `GRUPO_ABIERTO` y los planes unidos en `SESION_INICIADA`), se corrige `ACTIVIDAD_ABIERTO` retirando `seleccionarActividad()` y se conserva `ACTIVIDADES_ABIERTO` + `ACTIVIDAD_ABIERTO` conforme a la indicación docente de Masías.
+- **El motor de IA no es un actor (`D-05`)**: la IA forma parte del sistema y ejecuta su lógica dentro de `caracterizarUsuario()`, `recomendarPlan()` y `recomendarActividad()`.
 
 > [!NOTE]
-> **Coherencia entre diagramas:** todos los casos de uso del diagrama de contexto pertenecen a los diagramas de casos de uso, y todos los casos de uso de `Usuario` aparecen en `diagramaContextoUsuario.puml` (junto con `iniciarSesion()` desde `SESION_CERRADA`). Quedan fuera del diagrama de contexto el registro (`registrarUsuario()` de `UsuarioNoRegistrado`) y las acciones puramente automáticas del actor `Tiempo` (`editarDia()`, `finalizarPlan()`).
+> **Coherencia entre diagramas:** todos los casos de uso del diagrama de contexto pertenecen a los diagramas de casos de uso, y todos los casos de uso de `Usuario` aparecen en `diagramaContextoUsuario.puml` (junto con `iniciarSesion()` desde `SESION_CERRADA`). Quedan fuera del diagrama de contexto el registro inicial (`registrarUsuario()` de `UsuarioNoRegistrado`) y las acciones puramente automáticas del actor `Tiempo` (`finalizarPlan()`).
 
 <details>
 <summary><b>Boceto original previo a PlantUML</b></summary>

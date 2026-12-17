@@ -10,8 +10,6 @@ state PERFIL_ABIERTO
 state GRUPOS_ABIERTO
 state GRUPO_ABIERTO
 state CALENDARIO_ABIERTO
-state DIA_ABIERTO
-state PLANES_ABIERTO
 state PLAN_ABIERTO
 state ACTIVIDADES_ABIERTO
 state ACTIVIDAD_ABIERTO
@@ -22,49 +20,39 @@ state ACTIVIDAD_ABIERTO
 SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
 SESION_CERRADA --> SESION_INICIADA : iniciarSesion()
 SESION_INICIADA --> SESION_CERRADA : cerrarSesion()
+SESION_INICIADA --> SESION_INICIADA : caracterizarUsuario()\nconsultarPlanes()
 
 ' === Flujo de perfil ===
 SESION_INICIADA --> PERFIL_ABIERTO : abrirPerfil()
 PERFIL_ABIERTO --> SESION_INICIADA : abrirInicio()
-PERFIL_ABIERTO --> PERFIL_ABIERTO : actualizarPerfil()
+PERFIL_ABIERTO --> PERFIL_ABIERTO : actualizarPerfil()\nresetearIntereses()\ncaracterizarUsuario()
 PERFIL_ABIERTO --> SESION_CERRADA : eliminarPerfil()
 
 ' === Flujo de grupos ===
 SESION_INICIADA --> GRUPOS_ABIERTO : verGrupos()
 GRUPOS_ABIERTO --> SESION_INICIADA : abrirInicio()
-GRUPOS_ABIERTO --> GRUPOS_ABIERTO : unirseGrupo()\neliminarGrupo()
+GRUPOS_ABIERTO --> GRUPOS_ABIERTO : unirseGrupo()\nsolicitarUnirseGrupo()\neliminarGrupo()
 
 GRUPOS_ABIERTO --> GRUPO_ABIERTO : crearGrupo()\nverGrupo()\nunirseGrupo()
 GRUPO_ABIERTO --> GRUPOS_ABIERTO : verGrupos()\neliminarGrupo()\nsalirGrupo()
-GRUPO_ABIERTO --> GRUPO_ABIERTO : actualizarGrupo()\ninvitarGrupo()
+GRUPO_ABIERTO --> GRUPO_ABIERTO : actualizarGrupo()\ninvitarGrupo()\nconsultarPlanes()
 
-' === Flujo de calendario y dias ===
+' === Flujo de calendario ===
 SESION_INICIADA --> CALENDARIO_ABIERTO : verCalendario()
 CALENDARIO_ABIERTO --> SESION_INICIADA : abrirInicio()
-CALENDARIO_ABIERTO --> CALENDARIO_ABIERTO : crearCalendario()\nactualizarCalendario()
-
-CALENDARIO_ABIERTO --> DIA_ABIERTO : seleccionarDia()
-DIA_ABIERTO --> CALENDARIO_ABIERTO : verCalendario()
-DIA_ABIERTO --> DIA_ABIERTO : seleccionarDia()
+CALENDARIO_ABIERTO --> CALENDARIO_ABIERTO : actualizarCalendario()
 
 ' === Flujo de planes ===
-SESION_INICIADA --> PLANES_ABIERTO : consultarPlanes()
-PLANES_ABIERTO --> SESION_INICIADA : abrirInicio()
 SESION_INICIADA --> PLAN_ABIERTO : consultarPlan()
+PLAN_ABIERTO --> SESION_INICIADA : abrirInicio()
 
-GRUPO_ABIERTO --> PLANES_ABIERTO : consultarPlanes()
-PLANES_ABIERTO --> GRUPO_ABIERTO : verGrupo()
 GRUPO_ABIERTO --> PLAN_ABIERTO : crearPlan()\nconsultarPlan()\nrecomendarPlan()
+PLAN_ABIERTO --> GRUPO_ABIERTO : verGrupo()\neliminarPlan()
 
-PLANES_ABIERTO --> PLANES_ABIERTO : eliminarPlan()\nrecomendarPlan()
-PLANES_ABIERTO --> PLAN_ABIERTO : crearPlan()\nconsultarPlan()\nrecomendarPlan()
-PLAN_ABIERTO --> PLANES_ABIERTO : consultarPlanes()\neliminarPlan()
-PLAN_ABIERTO --> GRUPO_ABIERTO : verGrupo()
+CALENDARIO_ABIERTO --> PLAN_ABIERTO : consultarPlan()
+PLAN_ABIERTO --> CALENDARIO_ABIERTO : verCalendario()
 
-DIA_ABIERTO --> PLAN_ABIERTO : consultarPlan()
-PLAN_ABIERTO --> DIA_ABIERTO : seleccionarDia()
-
-PLAN_ABIERTO --> PLAN_ABIERTO : editarPlan()\nunirsePlan()\nsalirsePlan()\nconfirmarPlan()\nvalorarPlan()
+PLAN_ABIERTO --> PLAN_ABIERTO : editarPlan()\nunirsePlan()\nsalirsePlan()\nconfirmarAsistencia()\nconfirmarPlan()\ncancelarPlan()\nposponerPlan()\nvalorarPlan()
 
 ' === Flujo de actividades ===
 PLAN_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()
@@ -74,6 +62,6 @@ PLAN_ABIERTO --> ACTIVIDAD_ABIERTO : crearActividad()\nrecomendarActividad()
 ACTIVIDADES_ABIERTO --> ACTIVIDADES_ABIERTO : eliminarActividad()\nrecomendarActividad()
 ACTIVIDADES_ABIERTO --> ACTIVIDAD_ABIERTO : crearActividad()\nseleccionarActividad()\nrecomendarActividad()
 ACTIVIDAD_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()\neliminarActividad()
-ACTIVIDAD_ABIERTO --> ACTIVIDAD_ABIERTO : editarActividad()\nseleccionarActividad()\nvalorarActividad()
+ACTIVIDAD_ABIERTO --> ACTIVIDAD_ABIERTO : editarActividad()\nvalorarActividad()
 
 @enduml

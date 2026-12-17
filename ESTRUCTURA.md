@@ -40,9 +40,9 @@ pyTPIA/
 ├── .gitattributes                                # Configuración de GitHub Linguist (*.md y *.puml)
 │
 ├── RUP/                                          # Artefactos de ingeniería organizados por disciplina RUP
-│   ├── README.md                                 # Concentrador de fases y matriz de trazabilidad (38 CdU)
+│   ├── README.md                                 # Concentrador de fases y matriz de trazabilidad (41 CdU)
 │   ├── 00-modelo-del-dominio/                    # Modelado del dominio
-│   │   ├── README.md                             # Explicación del modelo v2, estados y decisiones
+│   │   ├── README.md                             # Explicación del modelo v3, estados y decisiones
 │   │   ├── diagramaDeClases.puml                 # Diagrama de clases (sin atributos)
 │   │   ├── diagramaDeClasesFormal.puml           # Diagrama de clases formal (con atributos)
 │   │   └── estados-entidades/                    # Máquinas de estados de entidades vivas
@@ -53,14 +53,14 @@ pyTPIA/
 │       │   ├── README.md                         # Catálogo, diagrama de contexto y criterios
 │       │   ├── actoresCasosUsoPerfil.puml        # Casos de uso del bloque Perfil
 │       │   ├── actoresCasosUsoGrupos.puml        # Casos de uso del bloque Grupos
-│       │   ├── actoresCasosUsoTiempo.puml        # Casos de uso del bloque Tiempo (Calendario y Día)
+│       │   ├── actoresCasosUsoTiempo.puml        # Casos de uso del bloque Tiempo (Calendario)
 │       │   ├── actoresCasosUsoPlanes.puml        # Casos de uso del bloque Planes
 │       │   ├── actoresCasosUsoActividades.puml   # Casos de uso del bloque Actividades
 │       │   └── diagramaContextoUsuario.puml      # Diagrama de contexto del actor Usuario
 │       ├── 02-priorizar-casos-uso/               # Priorización por lotes (L0–L3)
-│       │   └── README.md                         # Criterios y clasificación de los 38 CdU
+│       │   └── README.md                         # Criterios y clasificación de los 41 CdU
 │       └── 03-detalle-casos-uso/                 # Detalle y prototipado (pendiente de iniciar)
-│           ├── README.md                         # Convenciones y catálogo preparado de los 38 CdU
+│           ├── README.md                         # Convenciones y catálogo preparado de los 41 CdU
 │           └── plantillaFolder/                  # Plantilla base (README.md, especificacion.puml, wireframes.puml)
 │
 ├── docs/                                         # Documentación de apoyo fuera de RUP
@@ -119,10 +119,10 @@ Sigue directamente la numeración y jerarquía adoptada en `SDR` y `pyCelda`:
 
 | Carpeta | Contenido y reglas |
 |-|-|
-| [`RUP/README.md`](RUP/README.md) | **Índice concentrador**: reúne el estado de cada fase RUP y la matriz completa de trazabilidad de los **38 casos de uso** identificados. |
+| [`RUP/README.md`](RUP/README.md) | **Índice concentrador**: reúne el estado de cada fase RUP y la matriz completa de trazabilidad de los **41 casos de uso** identificados. |
 | [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) | Contiene el modelo del dominio vigente en dos diagramas con las mismas clases y relaciones: `diagramaDeClases.puml` (sin atributos) y `diagramaDeClasesFormal.puml` (con atributos), sin sufijos de versión en el nombre del archivo para no romper enlaces al iterar, y `estados-entidades/` con las máquinas de estados (`plan.puml`, `actividad.puml`). |
 | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) | Contiene los diagramas de actores y casos de uso (`actoresCasosUso<Bloque>.puml`) y el diagrama de contexto del actor autenticado (`diagramaContextoUsuario.puml`). El diagrama de contexto fija en qué estado está disponible cada transición y con qué nombre exacto de caso de uso. |
-| [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Contiene la priorización de los 38 casos de uso por lotes (`L0`–`L3`) atendiendo a relevancia funcional y dependencias estructurales. |
+| [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Contiene la priorización de los 41 casos de uso por lotes (`L0`–`L3`) atendiendo a relevancia funcional y dependencias estructurales. |
 | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) | Alojará una carpeta por cada caso de uso detallado (`<nombreCasoUso>/`), con exactamente tres ficheros por caso: `especificacion.puml`, `wireframes.puml` y `README.md`. Incluye `plantillaFolder/`. |
 
 <details>

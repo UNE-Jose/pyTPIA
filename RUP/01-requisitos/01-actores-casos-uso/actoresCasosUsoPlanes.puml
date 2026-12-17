@@ -10,8 +10,11 @@ rectangle "Planes" {
     usecase "eliminarPlan()" as UC5
     usecase "unirsePlan()" as UC6
     usecase "salirsePlan()" as UC7
+    usecase "confirmarAsistencia()" as UC12
     usecase "recomendarPlan()" as UC8
     usecase "confirmarPlan()" as UC9
+    usecase "cancelarPlan()" as UC13
+    usecase "posponerPlan()" as UC14
     usecase "finalizarPlan()" as UC10
     usecase "valorarPlan()" as UC11
 }
@@ -23,10 +26,14 @@ U --> UC4
 U --> UC5
 U --> UC6
 U --> UC7
+U --> UC12
 U --> UC8
 U --> UC9
+U --> UC13
+U --> UC14
 U --> UC11
 ' Relaciones del Tiempo
 T --> UC8
+T --> UC9
 T --> UC10
 @enduml

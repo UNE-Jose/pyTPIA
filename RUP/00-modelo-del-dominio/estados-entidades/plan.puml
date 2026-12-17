@@ -9,30 +9,44 @@ state "PLAN PENDIENTE" as Pendiente {
   state "RECOMENDADO" as Recomendado
   state "CONFIRMADO" as Confirmado
 
-  [*] --> Propuesto : crearPlan()
-  Propuesto -l-> Propuesto : editarPlan()
+  [*] --> Propuesto : crearPlan()\n[registra en Calendario]
+  Propuesto -l-> Propuesto : editarPlan() /\nconfirmarAsistencia()
   Propuesto --> Recomendado : recomendarPlan()
-  Propuesto --> Confirmado : confirmarPlan()
-  Recomendado --> Confirmado : confirmarPlan()
+  Recomendado -r-> Recomendado : confirmarAsistencia()
+  Propuesto --> Confirmado : confirmarPlan()\n[>= minimoAsistentes]
+  Recomendado --> Confirmado : confirmarPlan()\n[>= minimoAsistentes]
+  Confirmado -l-> Confirmado : confirmarAsistencia() /\nsalirsePlan() [cumple mínimo]
 }
 
+state "SIN PLANIFICAR" as SinPlanificar
 state "EN CURSO" as EnCurso
 state "REALIZADO" as Realizado
 state "DESCARTADO" as Descartado
 state "ARCHIVADO" as Archivado
 
-Pendiente -r-> [*] : eliminarPlan()
-Propuesto -r-> Descartado : Tiempo: editarDia()\n[fecha vencida]
-Recomendado --> Descartado : Tiempo: editarDia()\n[fecha vencida]
-Confirmado --> EnCurso : Tiempo: editarDia()\n[llega fecha y hora]
-EnCurso --> Realizado : finalizarPlan()
+Propuesto -r-> [*] : eliminarPlan()\n[sin tracción]
+Recomendado -r-> [*] : eliminarPlan()\n[sin tracción]
+Pendiente --> SinPlanificar : cancelarPlan()\n[sale de Calendario]
+Confirmado --> SinPlanificar : posponerPlan()\n[alerta < minimoAsistentes]
+SinPlanificar --> Propuesto : editarPlan()\n[reprograma en Calendario]
+SinPlanificar --> [*] : eliminarPlan()
+SinPlanificar --> Archivado : Tiempo: actualizarCalendario()\n[cierre de ciclo]
+
+Propuesto -r-> Descartado : Tiempo: actualizarCalendario()\n[fecha vencida]
+Recomendado --> Descartado : Tiempo: actualizarCalendario()\n[fecha vencida]
+Confirmado --> EnCurso : Tiempo: actualizarCalendario()\n[llega fecha y hora]
+EnCurso --> Realizado : finalizarPlan()\n[notifica valoración]
 Realizado -l-> Realizado : valorarPlan()
-Realizado --> Archivado : Tiempo: editarDia()\n[cierre de ciclo]
-Descartado --> Archivado : Tiempo: editarDia()\n[cierre de ciclo]
+Realizado --> Archivado : Tiempo: actualizarCalendario()\n[cierre de ciclo]
+Descartado --> Archivado : Tiempo: actualizarCalendario()\n[cierre de ciclo]
 Archivado --> [*]
 
 note left of Pendiente
-  Solo se permite eliminarPlan()
-  si no está EN CURSO ni REALIZADO.
+  <b>eliminarPlan()</b> solo en propuestas
+  sin tracción o en SIN PLANIFICAR;
+  nunca desde CONFIRMADO, EN CURSO
+  ni REALIZADO (RN-08).
+  Si una baja rompe el mínimo,
+  salta alarma para posponerPlan() (RN-09).
 end note
 @enduml

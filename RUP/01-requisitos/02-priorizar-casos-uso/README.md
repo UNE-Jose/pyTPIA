@@ -12,7 +12,7 @@
 
 </div>
 
-Clasificación vigente de los **38 casos de uso** del planificador inteligente de planes (estado: `✅` consolidado para revisión, pendiente de validación con el profesor/cliente). Los casos se organizan en cuatro lotes (`L0`–`L3`) para guiar el trabajo posterior de especificación y prototipado según su relevancia y dependencias.
+Clasificación vigente de los **41 casos de uso** del planificador inteligente de planes (estado: `✅` actualizada tras [`Revision01`](../../../docs/sesiones/revision01.md)). Los casos se organizan en cuatro lotes (`L0`–`L3`) para guiar el trabajo posterior de especificación y prototipado según su relevancia y dependencias.
 
 ## Criterios de priorización
 
@@ -25,30 +25,34 @@ A partir de los [actores y casos de uso](../01-actores-casos-uso/README.md) y de
 | **`L2`** | Casos de uso que dependen de funcionalidades del lote `L1`. |
 | **`L3`** | Casos de uso que dependen de funcionalidades del lote `L2` (gestión detallada y recomendación IA de actividades sobre un plan). |
 
-El lote `L0` actúa como muestra piloto, no como requisito previo de `L1`. Por ejemplo, `crearGrupo()`, `crearPlan()` y `recomendarPlan()` permiten validar desde el inicio la propuesta grupal y la recomendación multicriterio de IA, mientras que `abrirInicio()` valida el acceso al panel principal del usuario. Los lotes `L1`–`L3` reflejan el orden de dependencias estructurales del dominio.
+El lote `L0` actúa como muestra piloto, no como requisito previo de `L1`. Por ejemplo, `crearGrupo()`, `crearPlan()` y `recomendarPlan()` permiten validar desde el inicio la propuesta grupal y la recomendación multicriterio de IA, mientras que `abrirInicio()` valida el acceso al panel principal del usuario (incluida la vista de planes unidos). Los lotes `L1`–`L3` reflejan el orden de dependencias estructurales del dominio.
 
 ## Priorización por lotes
 
-La siguiente tabla recoge la clasificación de los **38 casos de uso** alineada con el catálogo de [`01-actores-casos-uso/`](../01-actores-casos-uso/README.md).
+La siguiente tabla recoge la clasificación de los **41 casos de uso** alineada con el catálogo actualizado de [`01-actores-casos-uso/`](../01-actores-casos-uso/README.md).
 
 | **`L0`** · Lote piloto | **`L1`** · Casos raíz | **`L2`** · Dependen de `L1` | **`L3`** · Dependen de `L2` |
 |-|-|-|-|
 | `abrirInicio()` | `registrarUsuario()` | `cerrarSesion()` | `crearActividad()` |
-| `crearGrupo()` | `iniciarSesion()` | `actualizarPerfil()` | `seleccionarActividad()` |
-| `crearPlan()` | `abrirPerfil()` | `eliminarPerfil()` | `editarActividad()` |
-| `recomendarPlan()` | `verGrupos()` | `verGrupo()` | `eliminarActividad()` |
-| | `unirseGrupo()` | `actualizarGrupo()` | `valorarActividad()` |
-| | `crearCalendario()` | `eliminarGrupo()` | `recomendarActividad()` |
-| | `verCalendario()` | `invitarGrupo()` | |
-| | `consultarPlanes()` | `salirGrupo()` | |
-| | `editarDia()` | `actualizarCalendario()` | |
-| | | `seleccionarDia()` | |
+| `crearGrupo()` | `iniciarSesion()` | `caracterizarUsuario()` | `seleccionarActividad()` |
+| `crearPlan()` | `abrirPerfil()` | `actualizarPerfil()` | `editarActividad()` |
+| `recomendarPlan()` | `verGrupos()` | `resetearIntereses()` | `eliminarActividad()` |
+| | `unirseGrupo()` | `eliminarPerfil()` | `valorarActividad()` |
+| | `verCalendario()` | `verGrupo()` | `recomendarActividad()` |
+| | `actualizarCalendario()` | `actualizarGrupo()` | |
+| | `consultarPlanes()` | `eliminarGrupo()` | |
+| | | `invitarGrupo()` | |
+| | | `solicitarUnirseGrupo()` | |
+| | | `salirGrupo()` | |
 | | | `consultarPlan()` | |
 | | | `editarPlan()` | |
 | | | `eliminarPlan()` | |
 | | | `unirsePlan()` | |
 | | | `salirsePlan()` | |
+| | | `confirmarAsistencia()` | |
 | | | `confirmarPlan()` | |
+| | | `cancelarPlan()` | |
+| | | `posponerPlan()` | |
 | | | `finalizarPlan()` | |
 | | | `valorarPlan()` | |
 | | | `consultarActividades()` | |
@@ -56,10 +60,10 @@ La siguiente tabla recoge la clasificación de los **38 casos de uso** alineada 
 | Lote | Casos de uso |
 |:-:|-:|
 | `L0` | 4 |
-| `L1` | 9 |
-| `L2` | 19 |
+| `L1` | 8 |
+| `L2` | 23 |
 | `L3` | 6 |
-| **Total** | **38** |
+| **Total** | **41** |
 
 ---
 

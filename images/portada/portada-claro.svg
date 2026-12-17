@@ -9,10 +9,10 @@
 
     <!-- Status pills -->
     <rect x="56" y="266" width="104" height="28" rx="14" fill="#DCEAF9" stroke="#1F4E8C" stroke-opacity="0.35"/>
-    <text x="108" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#1F4E8C">Modelo v2</text>
+    <text x="108" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#1F4E8C">Modelo v3</text>
 
     <rect x="170" y="266" width="146" height="28" rx="14" fill="#E1F3E4" stroke="#2E6B34" stroke-opacity="0.35"/>
-    <text x="243" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#2E6B34">38 casos de uso</text>
+    <text x="243" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#2E6B34">41 casos de uso</text>
 
     <rect x="326" y="266" width="116" height="28" rx="14" fill="#FFEFD2" stroke="#8A5A00" stroke-opacity="0.35"/>
     <text x="384" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#8A5A00">5 bloques CdU</text>

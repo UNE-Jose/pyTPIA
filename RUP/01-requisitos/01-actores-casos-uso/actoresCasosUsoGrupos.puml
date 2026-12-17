@@ -9,6 +9,7 @@ rectangle "Grupos" {
     usecase "eliminarGrupo()" as UC5
     usecase "invitarGrupo()" as UC6
     usecase "unirseGrupo()" as UC7
+    usecase "solicitarUnirseGrupo()" as UC9
     usecase "salirGrupo()" as UC8
 }
 ' Relaciones del Usuario
@@ -19,5 +20,6 @@ U --> UC4
 U --> UC5
 U --> UC6
 U --> UC7
+U --> UC9
 U --> UC8
 @enduml

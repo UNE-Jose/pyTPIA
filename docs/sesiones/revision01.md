@@ -33,10 +33,10 @@ Primera revisión técnica de los artefactos RUP iniciales de **pyTPIA** (modelo
 
 | Participante | Rol | Asiste | 
 |-|-|:-:|
-| Alejandro de la Peña | Equipo | ☒ |
-| José Luis de la Asunción | Equipo | ☑ 
-| Daniel Cotarelo | Equipo / Sala | ☑ | 
-| Revisor | Revisor | ☑ | 
+| Alejandro de la Peña | Equipo | ❌ |
+| José Luis de la Asunción | Equipo | ✅ 
+| Daniel Cotarelo | Equipo / Sala | ✅ | 
+| Revisor | Revisor | ✅ | 
 
 </div>
 
@@ -229,17 +229,17 @@ El equipo repasó el estado global de los artefactos (`[19:56–21:11]`): modelo
 ### 7.1. Artefactos RUP afectados
 
 > [!NOTE]
-> Durante esta sesión se revisaron los diagramas iniciales del repositorio (commit `5c15b3a`). Con posterioridad inmediata a la grabación (commits `0985552` y `c3f9a79` del mismo `16/12/2026`), se aplicó un primer ajuste parcial en `plan.puml` (`PLAN PENDIENTE`, `ARCHIVADO`, restricción de `eliminarPlan()`) y `actividad.puml` (`ACTIVIDAD ACTIVA`, `ASIGNADA`); quedan pendientes el resto de cambios estructurales detallados en el apartado `7.2`.
+> Durante esta sesión se revisaron los diagramas iniciales del repositorio (`5c15b3a`), seguidos de un ajuste parcial en `plan.puml` y `actividad.puml` (`0985552`/`c3f9a79`). Todas las correcciones estructurales detalladas en el apartado `7.2` han quedado aplicadas en la actualización a **modelo v3** (`41` casos de uso) y sus SVG espejo.
 
-| Artefacto | Imagen | Fuente | Estado tras la sesión |
+| Artefacto | Imagen | Fuente | Estado |
 |-|:-:|:-:|:-:|
-| Diagrama de clases (sin atributos) | [`Ver`](../../images/RUP/00-modelo-del-dominio/diagramaDeClases.svg) | [`.puml`](../../RUP/00-modelo-del-dominio/diagramaDeClases.puml) | 🟡 Pendiente de actualizar |
-| Diagrama de clases formal (con atributos) | [`Ver`](../../images/RUP/00-modelo-del-dominio/diagramaDeClasesFormal.svg) | [`.puml`](../../RUP/00-modelo-del-dominio/diagramaDeClasesFormal.puml) | 🟡 Pendiente de actualizar |
-| Estados de `Plan` | [`Ver`](../../images/RUP/00-modelo-del-dominio/estados-entidades/plan.svg) | [`.puml`](../../RUP/00-modelo-del-dominio/estados-entidades/plan.puml) | 🟡 Ajuste parcial aplicado; pendiente cancelar/posponer/mínimo |
-| Estados de `Actividad` | [`Ver`](../../images/RUP/00-modelo-del-dominio/estados-entidades/actividad.svg) | [`.puml`](../../RUP/00-modelo-del-dominio/estados-entidades/actividad.puml) | 🟡 Ajuste parcial aplicado; revisar transición/valoración |
-| Casos de uso (`Perfil`, `Grupos`, `Tiempo`, `Planes`, `Actividades`) | [`Carpeta`](../../RUP/01-requisitos/01-actores-casos-uso/README.md) | [`01-actores-casos-uso/`](../../RUP/01-requisitos/01-actores-casos-uso/) | 🟡 Pendiente de actualizar |
-| Diagrama de contexto de `Usuario` | [`Ver`](../../images/RUP/01-requisitos/01-actores-casos-uso/diagramaContextoUsuario.svg) | [`.puml`](../../RUP/01-requisitos/01-actores-casos-uso/diagramaContextoUsuario.puml) | 🟡 Pendiente de rehacer |
-| Priorización de casos de uso (`L0`–`L3`) | — | [`README.md`](../../RUP/01-requisitos/02-priorizar-casos-uso/README.md) | ✅ Validada estructura; actualizar inventario al cambiar CdU |
+| Diagrama de clases (sin atributos, v3) | [`Ver`](../../images/RUP/00-modelo-del-dominio/diagramaDeClases.svg) | [`.puml`](../../RUP/00-modelo-del-dominio/diagramaDeClases.puml) | ✅ Actualizado |
+| Diagrama de clases formal (con atributos, v3) | [`Ver`](../../images/RUP/00-modelo-del-dominio/diagramaDeClasesFormal.svg) | [`.puml`](../../RUP/00-modelo-del-dominio/diagramaDeClasesFormal.puml) | ✅ Actualizado |
+| Estados de `Plan` | [`Ver`](../../images/RUP/00-modelo-del-dominio/estados-entidades/plan.svg) | [`.puml`](../../RUP/00-modelo-del-dominio/estados-entidades/plan.puml) | ✅ Actualizado |
+| Estados de `Actividad` | [`Ver`](../../images/RUP/00-modelo-del-dominio/estados-entidades/actividad.svg) | [`.puml`](../../RUP/00-modelo-del-dominio/estados-entidades/actividad.puml) | ✅ Actualizado |
+| Casos de uso (`Perfil`, `Grupos`, `Tiempo`, `Planes`, `Actividades`) | [`Carpeta`](../../RUP/01-requisitos/01-actores-casos-uso/README.md) | [`01-actores-casos-uso/`](../../RUP/01-requisitos/01-actores-casos-uso/) | ✅ Actualizado (`41` CdU) |
+| Diagrama de contexto de `Usuario` | [`Ver`](../../images/RUP/01-requisitos/01-actores-casos-uso/diagramaContextoUsuario.svg) | [`.puml`](../../RUP/01-requisitos/01-actores-casos-uso/diagramaContextoUsuario.puml) | ✅ Rehecho |
+| Priorización de casos de uso (`L0`–`L3`) | — | [`README.md`](../../RUP/01-requisitos/02-priorizar-casos-uso/README.md) | ✅ Actualizada (`41` CdU) |
 
 ### 7.2. Cambios solicitados respecto a la versión revisada
 
@@ -260,7 +260,7 @@ El equipo repasó el estado global de los artefactos (`[19:56–21:11]`): modelo
 |:-:|-|-|-|:-:|
 | `D-06` | Eliminar la entidad `Día` del Modelo del Dominio y conectar `Plan` directamente con `Calendario`. | Equipo *(tras reunión con Masías)* | Evita redundancia conceptual porque `Calendario` ya gestiona fechas, ocupación e historial. | ✅ Sí (`[06:09–07:23]`) |
 | `D-07` | Eliminar el estado `PLANES_ABIERTO` del diagrama de contexto, mostrando los planes del grupo en `GRUPO_ABIERTO` y los planes unidos en `SESION_INICIADA`. | Equipo | Un grupo abierto ya contiene el listado de planes del grupo junto a su gestión propia. | ✅ Sí (`[01:43–02:37]`) |
-| `D-08` | Revisar si se conserva el estado `ACTIVIDADES_ABIERTO` (recomendado por Masías) o se integra el listado de actividades dentro de `PLAN_ABIERTO`. | Equipo *(ponencia interna)* | En `revision01` quedó abierto el contraste entre mantener `ACTIVIDADES_ABIERTO` + `ACTIVIDAD_ABIERTO` o simplificarlo en `PLAN_ABIERTO`. | 🟡 Pendiente (`[05:46–06:08]`) |
+| `D-08` | Conservar `ACTIVIDADES_ABIERTO` + `ACTIVIDAD_ABIERTO` siguiendo la indicación previa de Masías, manteniendo accesos directos desde `PLAN_ABIERTO`. | Equipo | Se alinea con el criterio docente de Masías (`[05:59]`) mientras permite entrar directo desde el plan. | ✅ Aplicada (`[05:46–06:08]`) |
 | `D-09` | Adoptar **`promotor`** (en lugar de *propietario*) para quien impulsa un `Plan`, permitiendo designar copromotores. | Revisor y equipo | Representa mejor la dinámica colaborativa del grupo que una relación de propiedad. | ✅ Sí (`[04:27–04:41]`) |
 | `D-10` | Modelar la valoración de `Actividad` vinculada al `Plan` concreto donde se ejecutó, además de la valoración global del `Plan`. | Revisor | Evita contaminar la nota de buenas actividades por culpa de otras actividades del mismo plan y mejora el reentrenamiento de la IA. | ✅ Sí (`[16:41–18:20]`) |
 | `D-11` | Incorporar `caracterizarUsuario()` como `<<extend>>` de `registrarUsuario()` y `resetearIntereses()` desde el perfil. | Consenso equipo y revisor | Resuelve el arranque en frío del recomendador en el alta y permite recalibrar preferencias sin crear una cuenta nueva. | ✅ Sí (`[18:21–19:55]`) |
@@ -300,10 +300,10 @@ El equipo repasó el estado global de los artefactos (`[19:56–21:11]`): modelo
 | | Tarea | Responsable | Fecha límite |
 |:-:|-|-|-|
 | ☑ | Transcribir la grabación de `revision01` y redactar su acta formal | Equipo *(asistido con IA)* | 17/12 |
-| ☐ | Actualizar `diagramaDeClases*.puml` eliminando `Día` y añadiendo promotor, estacionalidad, mínimo de asistentes y contexto de `Valoración` | Equipo | Por definir |
-| ☐ | Completar `estados-entidades/plan.puml` y `actividad.puml` con `cancelarPlan()`, `posponerPlan()`, mínimos y valoración en contexto de `Plan` | Equipo | Por definir |
-| ☐ | Actualizar `actoresCasosUso*.puml` y rehacer `diagramaContextoUsuario.puml` (quitar `PLANES_ABIERTO`, `crearCalendario()` y `seleccionarActividad()` en `ACTIVIDAD_ABIERTO`; añadir nuevos CdU) | Equipo | Por definir |
-| ☐ | Actualizar `02-priorizar-casos-uso/README.md` y la matriz de `RUP/README.md` con el nuevo catálogo de CdU antes de empezar `03-detalle-casos-uso/` | Equipo | Por definir |
+| ☑ | Actualizar `diagramaDeClases*.puml` eliminando `Día` y añadiendo promotor, estacionalidad, mínimo de asistentes y contexto de `Valoración` | Equipo | 17/12 |
+| ☑ | Completar `estados-entidades/plan.puml` y `actividad.puml` con `cancelarPlan()`, `posponerPlan()`, mínimos y valoración en contexto de `Plan` | Equipo | 17/12 |
+| ☑ | Actualizar `actoresCasosUso*.puml` y rehacer `diagramaContextoUsuario.puml` (quitar `PLANES_ABIERTO`, `crearCalendario()` y `seleccionarActividad()` en `ACTIVIDAD_ABIERTO`; añadir nuevos CdU) | Equipo | 17/12 |
+| ☑ | Actualizar `02-priorizar-casos-uso/README.md` y la matriz de `RUP/README.md` con el nuevo catálogo de CdU antes de empezar `03-detalle-casos-uso/` | Equipo | 17/12 |
 | ☐ | Confirmar nombre del revisor, ponente y tercer integrante en [`README.md`](../../README.md) y en esta acta | Equipo | Por definir |
 
 **Próxima sesión:** Pendiente de programar *(tras aplicar las correcciones de modelado en `RUP/`)*.

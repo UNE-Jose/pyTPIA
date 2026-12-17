@@ -21,7 +21,7 @@
     <text x="104.0" y="182" font-size="14" font-weight="700" text-anchor="middle" fill="#17202E">dominio</text>
     <rect x="64.0" y="196" width="80" height="22" rx="11" fill="#E1F3E4"/>
     <text x="104.0" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2E6B34">hecho</text>
-    <text x="104.0" y="240" font-size="12" text-anchor="middle" fill="#5A6577">v2 · 3 bloques</text>
+    <text x="104.0" y="240" font-size="12" text-anchor="middle" fill="#5A6577">v3 · 3 bloques</text>
 
     <!-- 2. Estados de entidades -->
     <circle cx="257.1" cy="124" r="18" fill="#E1F3E4" stroke="#2E6B34" stroke-width="2.5"/>
@@ -38,7 +38,7 @@
     <text x="410.3" y="173" font-size="14" font-weight="700" text-anchor="middle" fill="#17202E">Glosario</text>
     <rect x="368.3" y="196" width="84" height="22" rx="11" fill="#FFEFD2"/>
     <text x="410.3" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#8A5A00">en curso</text>
-    <text x="410.3" y="240" font-size="12" text-anchor="middle" fill="#5A6577">Propuesta inicial</text>
+    <text x="410.3" y="240" font-size="12" text-anchor="middle" fill="#5A6577">Revision01</text>
 
     <!-- 4. Actores y casos de uso -->
     <circle cx="563.4" cy="124" r="18" fill="#E1F3E4" stroke="#2E6B34" stroke-width="2.5"/>
@@ -47,7 +47,7 @@
     <text x="563.4" y="182" font-size="14" font-weight="700" text-anchor="middle" fill="#17202E">casos de uso</text>
     <rect x="523.4" y="196" width="80" height="22" rx="11" fill="#E1F3E4"/>
     <text x="563.4" y="211" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2E6B34">hecho</text>
-    <text x="563.4" y="240" font-size="12" text-anchor="middle" fill="#5A6577">38 CdU · contexto</text>
+    <text x="563.4" y="240" font-size="12" text-anchor="middle" fill="#5A6577">41 CdU · contexto</text>
 
     <!-- 5. Priorizar -->
     <circle cx="716.6" cy="124" r="18" fill="#E1F3E4" stroke="#2E6B34" stroke-width="2.5"/>

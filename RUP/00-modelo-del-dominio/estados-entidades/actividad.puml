@@ -19,7 +19,14 @@ state "DESCARTADA" as Descartada
 
 Asignada --> Realizada : finalizarPlan()
 Activa --> Descartada : eliminarActividad() /\n[plan descartado]
-Realizada --> Realizada : valorarActividad()
+Realizada --> Realizada : valorarActividad()\n[en el contexto del Plan]
 Realizada --> [*]
 Descartada --> [*]
+
+note right of Activa
+  Si el Plan pasa a SIN PLANIFICAR
+  (cancelarPlan / posponerPlan),
+  las actividades ASIGNADAS se conservan.
+  Toda valoración se liga al Plan (RN-10).
+end note
 @enduml

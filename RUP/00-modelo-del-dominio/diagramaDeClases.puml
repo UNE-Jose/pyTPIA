@@ -1,5 +1,5 @@
 @startuml diagramaDeClases
-title Diagrama de clases · v2
+title Diagrama de clases · v3
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 skinparam linetype polyline
@@ -19,8 +19,6 @@ package {
 '  PERFIL Y TIEMPO
 ' =========================================================
 package "Perfil y Tiempo" as P_Perfil {
-
-  class "Día" as Dia
 
   class Calendario
 
@@ -54,7 +52,6 @@ package "Inteligencia y Valoración" as P_IA {
 ' =========================================================
 
 ' --- Perfil y Tiempo ---
-Dia -r- Calendario : tiene
 Calendario -r- Usuario : tiene
 
 ' --- Grupos y Planes ---
@@ -65,16 +62,23 @@ Plan -d- Actividad : contiene
 Recomendacion -d[hidden]- Valoracion
 
 ' --- Conexiones entre paquetes ---
-Dia -d- Plan : contiene
+Calendario -d- Plan : registra
 Usuario -d- Grupo : pertenece
+Usuario -d- Plan : promueve / asiste
 
 Grupo -r- Recomendacion : obtiene
-Recomendacion -u-> Dia : propone
+Recomendacion -u-> Calendario : consulta
 Recomendacion -l-> Plan : sugiere
 Recomendacion -l-> Actividad : incluye
 
 Usuario -d- Valoracion : emite
 Plan -r- Valoracion : recibe
-Actividad -r- Valoracion : recibe
+Actividad -r- Valoracion : recibe (en Plan)
+
+note bottom of Valoracion
+  <b>preferencia_previa</b> antes del plan;
+  <b>valoracion_posterior</b> solo si Plan = realizado;
+  toda valoración de Actividad se liga a su Plan (RN-10).
+end note
 
 @enduml

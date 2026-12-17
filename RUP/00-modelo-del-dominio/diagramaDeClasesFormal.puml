@@ -1,5 +1,5 @@
 @startuml diagramaDeClasesFormal
-title Diagrama de clases formal · v2 (con atributos)
+title Diagrama de clases formal · v3 (con atributos)
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 skinparam linetype polyline
@@ -20,16 +20,10 @@ package {
 ' =========================================================
 package "Perfil y Tiempo" as P_Perfil {
 
-  class "Día" as Dia {
-    fecha
-    horaInicioDisponible
-    horaFinDisponible
-    disponible : sí, no
-  }
-
   class Calendario {
     nombre
     zonaHoraria
+    fechasOcupadas
   }
 
   class Usuario {
@@ -58,15 +52,19 @@ package "Grupos y Planes" as P_Grupos {
     descripcion
     ubicacion
     costeAproximado
+    fecha
     horaInicio
     horaFin
+    tieneMinimoAsistentes : sí, no
+    minimoAsistentes
     origen : miembro, ia
-    estado : propuesto, recomendado,\n  confirmado, en_curso, realizado,\n  descartado, archivado
+    estado : propuesto, recomendado,\n  confirmado, en_curso, realizado,\n  sin_planificar, descartado, archivado
   }
 
   class Actividad {
     nombre
     categoria
+    estacionalidad : invierno, primavera,\n  verano, otoño, todo_el_año
     ubicacion
     costeAproximado
     duracionEstimada
@@ -88,6 +86,7 @@ package "Inteligencia y Valoración" as P_IA {
     puntuacionPrecio
     puntuacionPreferencias
     explicacion
+    fechaPropuesta
     fechaGeneracion
   }
 
@@ -104,7 +103,6 @@ package "Inteligencia y Valoración" as P_IA {
 ' =========================================================
 
 ' --- Perfil y Tiempo ---
-Dia -r- Calendario : tiene
 Calendario -r- Usuario : tiene
 
 ' --- Grupos y Planes ---
@@ -115,22 +113,23 @@ Plan -d- Actividad : contiene
 Recomendacion -d[hidden]- Valoracion
 
 ' --- Conexiones entre paquetes ---
-Dia -d- Plan : contiene
+Calendario -d- Plan : registra
 Usuario -d- Grupo : pertenece
+Usuario -d- Plan : promueve / asiste
 
 Grupo -r- Recomendacion : obtiene
-Recomendacion -u-> Dia : propone
+Recomendacion -u-> Calendario : consulta
 Recomendacion -l-> Plan : sugiere
 Recomendacion -l-> Actividad : incluye
 
 Usuario -d- Valoracion : emite
 Plan -r- Valoracion : recibe
-Actividad -r- Valoracion : recibe
+Actividad -r- Valoracion : recibe (en Plan)
 
 note bottom of Valoracion
   <b>preferencia_previa</b> antes del plan;
-  <b>valoracion_posterior</b> solo si
-  Plan.estado = realizado
+  <b>valoracion_posterior</b> solo si Plan.estado = realizado;
+  la valoración de <b>Actividad</b> se registra ligada al <b>Plan</b> (RN-10).
 end note
 
 @enduml

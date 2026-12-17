@@ -27,19 +27,19 @@
 | Si quieres... | Empieza por |
 |-|-|
 | Entender cómo funciona la organización de carpetas, nombres y flujo | [Guía completa de estructura (`ESTRUCTURA.md`)](ESTRUCTURA.md) |
-| Ver el índice de ingeniería RUP y la matriz de los 38 casos de uso | [Página concentradora de RUP](RUP/README.md) |
-| Estudiar el modelo del dominio vigente (v2) y los ciclos de vida | [Modelo del dominio](RUP/00-modelo-del-dominio/README.md) |
+| Ver el índice de ingeniería RUP y la matriz de los 41 casos de uso | [Página concentradora de RUP](RUP/README.md) |
+| Estudiar el modelo del dominio vigente (v3) y los ciclos de vida | [Modelo del dominio](RUP/00-modelo-del-dominio/README.md) |
 | Explorar actores, los 5 bloques de casos de uso y el contexto de `Usuario` | [Actores y casos de uso](RUP/01-requisitos/01-actores-casos-uso/README.md) |
-| Consultar la priorización por lotes (`L0`–`L3`) de los 38 casos de uso | [Priorización de casos de uso](RUP/01-requisitos/02-priorizar-casos-uso/README.md) |
+| Consultar la priorización por lotes (`L0`–`L3`) de los 41 casos de uso | [Priorización de casos de uso](RUP/01-requisitos/02-priorizar-casos-uso/README.md) |
 | Consultar las convenciones preparadas para detallar y prototipar | [Detalle de casos de uso](RUP/01-requisitos/03-detalle-casos-uso/README.md) |
-| Leer la propuesta inicial del correo, plantillas y uso de IA | [Documentación](docs/README.md) · [Propuesta inicial](docs/propuesta/README.md) |
+| Leer la propuesta inicial del correo, la revisión 01 y las plantillas | [Documentación](docs/README.md) · [Propuesta inicial](docs/propuesta/README.md) |
 | Revisar el boceto original de dominio y casos de uso | [Galería de pizarras](images/pizarras/) |
 
 <div align="center">
 
 | [📁 Documentación (`docs/`)](docs/README.md) | [📐 Dominio (`RUP/00-`)](RUP/00-modelo-del-dominio/README.md) | [🧩 Requisitos (`RUP/01-`)](RUP/01-requisitos/01-actores-casos-uso/README.md) | [🗺️ Guía (`ESTRUCTURA.md`)](ESTRUCTURA.md) |
 |:-:|:-:|:-:|:-:|
-| Propuesta inicial (`email.txt`), requisitos extraídos, plantillas y uso de IA | Modelo conceptual **v2** y máquinas de estados de `Plan` y `Actividad` | 5 bloques de casos de uso (**38 CdU**), diagrama de contexto de `Usuario`, priorización (`L0`–`L3`) y plantilla de detalle | Reglas de nombrado, espejo `.puml` ↔ `.svg` y trazabilidad entre carpetas |
+| Propuesta inicial (`email.txt`), `Revision01` (acta y transcript) y plantillas | Modelo conceptual **v3** (sin `Día`) y máquinas de estados de `Plan` y `Actividad` | 5 bloques de casos de uso (**41 CdU**), diagrama de contexto de `Usuario`, priorización (`L0`–`L3`) y plantilla de detalle | Reglas de nombrado, espejo `.puml` ↔ `.svg` y trazabilidad entre carpetas |
 
 </div>
 
@@ -85,11 +85,11 @@ Las reuniones de seguimiento y revisión utilizan la [plantilla de acta](docs/se
 
 | Actividad | Estado | Enlace |
 |-|-|-|
-| Modelo del dominio | ✅ v2 consolidado en PlantUML a partir del boceto v1 y `email.txt` | [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) |
-| Diagramas de estados del dominio | ✅ `Plan` y `Actividad` | [`estados-entidades/`](RUP/00-modelo-del-dominio/README.md#diagramas-de-estados-de-entidades) |
-| Glosario | 🟡 Glosario inicial extraído de la propuesta (`email.txt`) y pizarra | [`docs/propuesta/`](docs/propuesta/README.md#5-glosario-inicial) |
-| Encontrar actores y casos de uso | ✅ 5 diagramas por bloque (38 CdU) y diagrama de contexto de `Usuario` coherentes entre sí | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) |
-| Priorizar casos de uso | ✅ Lotes `L0`–`L3` clasificados por dependencias y relevancia | [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) |
+| Modelo del dominio | ✅ v3 actualizado tras `Revision01` (sin `Día`, `promotor`, `estacionalidad`, `minimoAsistentes`, `Valoración` contextualizada) | [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) |
+| Diagramas de estados del dominio | ✅ `Plan` (`SIN PLANIFICAR`, cancelar/posponer, mínimos) y `Actividad` | [`estados-entidades/`](RUP/00-modelo-del-dominio/README.md#diagramas-de-estados-de-entidades) |
+| Glosario | 🟡 Glosario inicial de `email.txt` ampliado con los términos de `Revision01` | [`docs/propuesta/`](docs/propuesta/README.md#5-glosario-inicial) · [`Revision01`](docs/sesiones/revision01.md#8-glosario-términos-nuevos-o-corregidos) |
+| Encontrar actores y casos de uso | ✅ 5 diagramas por bloque (41 CdU) y diagrama de contexto de `Usuario` corregido tras `Revision01` | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) |
+| Priorizar casos de uso | ✅ Lotes `L0`–`L3` actualizados para los 41 CdU | [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) |
 | Detallar casos de uso | ⏳ Pendiente de iniciar (plantilla preparada en `plantillaFolder/`) | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) |
 | Prototipar casos de uso | ⏳ Pendiente de iniciar (convenciones Salt preparadas) | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) |
 | Estructurar el modelo de casos de uso | ⏳ Pendiente (`include` / `extend` tras el detalle) | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) |
@@ -147,10 +147,10 @@ Las reuniones de seguimiento y revisión utilizan la [plantilla de acta](docs/se
 | Carpeta o archivo | Contenido |
 |-|-|
 | [`ESTRUCTURA.md`](ESTRUCTURA.md) | Guía detallada de cómo funciona la estructura, convenciones y flujo de trabajo |
-| [`RUP/README.md`](RUP/README.md) | Concentrador de fases RUP y matriz de trazabilidad de los 38 casos de uso |
-| [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) | Modelo del dominio vigente (v2): `diagramaDeClases.puml`, `diagramaDeClasesFormal.puml` y estados de `Plan` y `Actividad` (`estados-entidades/`) |
+| [`RUP/README.md`](RUP/README.md) | Concentrador de fases RUP y matriz de trazabilidad de los 41 casos de uso |
+| [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) | Modelo del dominio vigente (v3): `diagramaDeClases.puml`, `diagramaDeClasesFormal.puml` y estados de `Plan` y `Actividad` (`estados-entidades/`) |
 | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) | Diagramas de actores y casos de uso por bloque (`actoresCasosUso*.puml`) y diagrama de contexto (`diagramaContextoUsuario.puml`) |
-| [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Priorización por lotes (`L0`–`L3`) de los 38 casos de uso según relevancia y dependencias |
+| [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Priorización por lotes (`L0`–`L3`) de los 41 casos de uso según relevancia y dependencias |
 | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) | Espacio y plantilla (`plantillaFolder/`) preparados para detallar y prototipar cada caso de uso |
 | [`docs/`](docs/README.md) | Propuesta inicial (`propuesta/`), actas y transcripciones (`sesiones/`) y plantillas (`plantilla-md.md`, `sesiones/README.md`, `sesiones/transcripts/README.md`) |
 | [`images/RUP/`](images/RUP/) | Diagramas exportados en `.svg`, espejo 1:1 de `RUP/` |

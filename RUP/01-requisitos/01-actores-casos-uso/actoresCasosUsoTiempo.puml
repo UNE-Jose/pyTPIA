@@ -3,17 +3,12 @@ left to right direction
 actor Usuario as U
 actor Tiempo as T
 rectangle "Tiempo" {
-    usecase "crearCalendario()" as UC1
-    usecase "verCalendario()" as UC2
-    usecase "actualizarCalendario()" as UC3
-    usecase "seleccionarDia()" as UC4
-    usecase "editarDia()" as UC5
+    usecase "verCalendario()" as UC1
+    usecase "actualizarCalendario()" as UC2
 }
 ' Relaciones del Usuario
 U --> UC1
 U --> UC2
-U --> UC3
-U --> UC4
 ' Relaciones del Tiempo
-T --> UC5
+T --> UC2
 @enduml
