@@ -1,32 +1,35 @@
 @startuml diagramaestadosactividad
 title DIAGRAMA ESTADOS - ACTIVIDAD
 skinparam linetype polyline
-skinparam nodesep 65
-skinparam ranksep 60
+skinparam nodesep 60
+skinparam ranksep 50
 
 state "ACTIVIDAD ACTIVA" as Activa {
   state "PROPUESTA" as Propuesta
   state "ASIGNADA" as Asignada
 
-  [*] --> Propuesta : crearActividad() /\nrecomendarActividad()
-  Propuesta --> Propuesta : editarActividad()
-  Propuesta --> Asignada : seleccionarActividad()\n[asignada al plan]
-  Asignada --> Asignada : editarActividad()
+  [*] --> Propuesta : propuesta o sugerencia IA
+  Propuesta -l-> Propuesta : modificación
+  Propuesta --> Asignada : asignación al plan
+  Asignada --> Propuesta : desasignación\n[Plan editable]
+  Asignada -r-> Asignada : modificación
 }
 
 state "REALIZADA" as Realizada
-state "DESCARTADA" as Descartada
 
-Asignada --> Realizada : finalizarPlan()
-Activa --> Descartada : eliminarActividad() /\n[plan descartado]
-Realizada --> Realizada : valorarActividad()\n[en el contexto del Plan]
+Asignada --> Realizada : finalización del plan
+Propuesta --> [*] : no seleccionada\n[Plan confirmado o finalizado]
+Activa -r-> [*] : eliminación\n[Plan no en curso ni realizado]
+Realizada -l-> Realizada : valoración\n[en el contexto del Plan]
 Realizada --> [*]
-Descartada --> [*]
 
 note right of Activa
-  Si el Plan pasa a SIN PLANIFICAR
-  (cancelarPlan / posponerPlan),
-  las actividades ASIGNADAS se conservan.
+  Transiciones del dominio, independientes
+  de casos de uso concretos.
+  Sin estado DESCARTADA (borrado directo a [*],
+  bloqueado si el Plan está EN CURSO o REALIZADO).
+  Si el Plan pasa a SIN PLANIFICAR, las
+  actividades ASIGNADAS se conservan.
   Toda valoración se liga al Plan (RN-10).
 end note
 @enduml

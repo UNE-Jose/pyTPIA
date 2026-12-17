@@ -20,7 +20,7 @@ Catálogo de actores, casos de uso agrupados por bloque funcional (**41 casos de
 |-|-|
 | **`UsuarioNoRegistrado`** | Persona antes de iniciar sesión o crear cuenta: puede registrarse (`registrarUsuario()`, extensible mediante `caracterizarUsuario()`) e iniciar sesión (`iniciarSesion()`). |
 | **`Usuario`** | Miembro registrado del sistema: gestiona su perfil e intereses, su calendario, descubre o participa en grupos (longitud 0 y 1), propone y gestiona planes y actividades, confirma asistencia, ejecuta o recibe recomendaciones de IA y valora quedadas realizadas. |
-| **`Tiempo`** | Actor temporal que dispara acciones automáticas por el paso del tiempo, sin intervención manual (`actualizarCalendario()`, `recomendarPlan()`, `confirmarPlan()`, `finalizarPlan()`). |
+| **`Tiempo`** | Actor temporal que dispara acciones automáticas por el paso del tiempo, sin intervención manual (`actualizarCalendario()` —incluido el vencimiento de fecha hacia `SIN PLANIFICAR`—, `recomendarPlan()`, `confirmarPlan()`, `finalizarPlan()`). |
 
 ## Diagramas de casos de uso
 

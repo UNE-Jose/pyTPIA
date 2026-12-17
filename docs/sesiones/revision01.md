@@ -229,7 +229,7 @@ El equipo repasó el estado global de los artefactos (`[19:56–21:11]`): modelo
 ### 7.1. Artefactos RUP afectados
 
 > [!NOTE]
-> Durante esta sesión se revisaron los diagramas iniciales del repositorio (`5c15b3a`), seguidos de un ajuste parcial en `plan.puml` y `actividad.puml` (`0985552`/`c3f9a79`). Todas las correcciones estructurales detalladas en el apartado `7.2` han quedado aplicadas en la actualización a **modelo v3** (`41` casos de uso) y sus SVG espejo.
+> Durante esta sesión se revisaron los diagramas iniciales del repositorio (`5c15b3a`), seguidos de un ajuste parcial en `plan.puml` y `actividad.puml` (`0985552`/`c3f9a79`). Todas las correcciones estructurales detalladas en el apartado `7.2` han quedado aplicadas en la actualización a **modelo v3** (`41` casos de uso) y sus SVG espejo, desacoplando las transiciones de `plan.puml` y `actividad.puml` de casos de uso, habilitando recomendación manual o IA en `PROPUESTO` → `RECOMENDADO`, eliminando `DESCARTADO`, `DESCARTADA` y `ARCHIVADO`, redirigiendo la fecha vencida a `SIN PLANIFICAR` y permitiendo eliminar mientras siga en `PLAN PENDIENTE` o `SIN PLANIFICAR`.
 
 | Artefacto | Imagen | Fuente | Estado |
 |-|:-:|:-:|:-:|

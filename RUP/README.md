@@ -26,7 +26,7 @@ Página concentradora de los artefactos de ingeniería del proyecto **pyTPIA**, 
 | [Modelo del dominio (v3)](00-modelo-del-dominio/README.md) | [Perfil](01-requisitos/01-actores-casos-uso/README.md#bloque-perfil) | [Diagrama de contexto (`Usuario`)](01-requisitos/01-actores-casos-uso/README.md#diagrama-de-contexto) | [Priorización de casos de uso](01-requisitos/02-priorizar-casos-uso/README.md) | [Guía de detalle](01-requisitos/03-detalle-casos-uso/README.md) | Análisis *(pendiente)* |
 | [Estados de Plan](00-modelo-del-dominio/estados-entidades/plan.puml) | [Grupos](01-requisitos/01-actores-casos-uso/README.md#bloque-grupos) | — | — | — | Diseño *(pendiente)* |
 | [Estados de Actividad](00-modelo-del-dominio/estados-entidades/actividad.puml) | [Tiempo](01-requisitos/01-actores-casos-uso/README.md#bloque-tiempo) | — | — | — | Desarrollo *(pendiente)* |
-| — | [Planes](01-requisitos/01-actores-casos-uso/README.md#bloque-planes) | — | — | — | — |
+| [Diagrama de objetos (ejemplo)](00-modelo-del-dominio/README.md#diagrama-de-objetos) | [Planes](01-requisitos/01-actores-casos-uso/README.md#bloque-planes) | — | — | — | — |
 | — | [Actividades](01-requisitos/01-actores-casos-uso/README.md#bloque-actividades) | — | — | — | — |
 
 </div>
@@ -37,7 +37,7 @@ Página concentradora de los artefactos de ingeniería del proyecto **pyTPIA**, 
 
 | Carpeta | Disciplina / actividad | Estado | Contenido |
 |-|-|:-:|-|
-| [`00-modelo-del-dominio/`](00-modelo-del-dominio/README.md) | Modelo del dominio y estados de entidades | ✅ | `diagramaDeClases.puml` y `diagramaDeClasesFormal.puml` (v3, sin `Día`) y máquinas de estados de `Plan` y `Actividad` |
+| [`00-modelo-del-dominio/`](00-modelo-del-dominio/README.md) | Modelo del dominio y estados de entidades | ✅ | `diagramaDeClases.puml`, `diagramaDeClasesFormal.puml` (v3, sin `Día`), `diagramaDeObjetos.puml` y máquinas de estados de `Plan` y `Actividad` |
 | [`01-requisitos/01-actores-casos-uso/`](01-requisitos/01-actores-casos-uso/README.md) | Actores, casos de uso y diagrama de contexto | ✅ | 5 diagramas de casos de uso (41 CdU) y `diagramaContextoUsuario.puml` |
 | [`01-requisitos/02-priorizar-casos-uso/`](01-requisitos/02-priorizar-casos-uso/README.md) | Priorización de casos de uso | ✅ | Lotes `L0`–`L3` para los 41 casos de uso según relevancia y dependencias |
 | [`01-requisitos/03-detalle-casos-uso/`](01-requisitos/03-detalle-casos-uso/README.md) | Detalle y prototipado de casos de uso | ⏳ | Pendiente de iniciar (`plantillaFolder/` preparada para los 41 CdU) |

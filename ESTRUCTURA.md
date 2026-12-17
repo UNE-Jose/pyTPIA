@@ -42,9 +42,10 @@ pyTPIA/
 ├── RUP/                                          # Artefactos de ingeniería organizados por disciplina RUP
 │   ├── README.md                                 # Concentrador de fases y matriz de trazabilidad (41 CdU)
 │   ├── 00-modelo-del-dominio/                    # Modelado del dominio
-│   │   ├── README.md                             # Explicación del modelo v3, estados y decisiones
+│   │   ├── README.md                             # Explicación del modelo v3, estados, objetos y decisiones
 │   │   ├── diagramaDeClases.puml                 # Diagrama de clases (sin atributos)
 │   │   ├── diagramaDeClasesFormal.puml           # Diagrama de clases formal (con atributos)
+│   │   ├── diagramaDeObjetos.puml                # Diagrama de objetos ilustrativo (plan concreto)
 │   │   └── estados-entidades/                    # Máquinas de estados de entidades vivas
 │   │       ├── plan.puml                         # Ciclo de vida de Plan
 │   │       └── actividad.puml                    # Ciclo de vida de Actividad
@@ -90,6 +91,7 @@ pyTPIA/
         ├── 00-modelo-del-dominio/
         │   ├── diagramaDeClases.svg
         │   ├── diagramaDeClasesFormal.svg
+        │   ├── diagramaDeObjetos.svg
         │   └── estados-entidades/
         │       ├── plan.svg
         │       └── actividad.svg
@@ -120,7 +122,7 @@ Sigue directamente la numeración y jerarquía adoptada en `SDR` y `pyCelda`:
 | Carpeta | Contenido y reglas |
 |-|-|
 | [`RUP/README.md`](RUP/README.md) | **Índice concentrador**: reúne el estado de cada fase RUP y la matriz completa de trazabilidad de los **41 casos de uso** identificados. |
-| [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) | Contiene el modelo del dominio vigente en dos diagramas con las mismas clases y relaciones: `diagramaDeClases.puml` (sin atributos) y `diagramaDeClasesFormal.puml` (con atributos), sin sufijos de versión en el nombre del archivo para no romper enlaces al iterar, y `estados-entidades/` con las máquinas de estados (`plan.puml`, `actividad.puml`). |
+| [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) | Contiene el modelo del dominio vigente en dos diagramas con las mismas clases y relaciones: `diagramaDeClases.puml` (sin atributos) y `diagramaDeClasesFormal.puml` (con atributos), sin sufijos de versión en el nombre del archivo para no romper enlaces al iterar, un ejemplo de instancias concretas en `diagramaDeObjetos.puml` y `estados-entidades/` con las máquinas de estados (`plan.puml`, `actividad.puml`) expresadas en términos del dominio e independientes de los casos de uso. |
 | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) | Contiene los diagramas de actores y casos de uso (`actoresCasosUso<Bloque>.puml`) y el diagrama de contexto del actor autenticado (`diagramaContextoUsuario.puml`). El diagrama de contexto fija en qué estado está disponible cada transición y con qué nombre exacto de caso de uso. |
 | [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Contiene la priorización de los 41 casos de uso por lotes (`L0`–`L3`) atendiendo a relevancia funcional y dependencias estructurales. |
 | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) | Alojará una carpeta por cada caso de uso detallado (`<nombreCasoUso>/`), con exactamente tres ficheros por caso: `especificacion.puml`, `wireframes.puml` y `README.md`. Incluye `plantillaFolder/`. |
@@ -166,6 +168,7 @@ Cuando el proyecto avance hacia la implementación de la aplicación y su motor 
 |-|-|-|
 | Diagrama de clases (sin atributos) | `RUP/00-modelo-del-dominio/diagramaDeClases.puml` | `images/RUP/00-modelo-del-dominio/diagramaDeClases.svg` |
 | Diagrama de clases formal (con atributos) | `RUP/00-modelo-del-dominio/diagramaDeClasesFormal.puml` | `images/RUP/00-modelo-del-dominio/diagramaDeClasesFormal.svg` |
+| Diagrama de objetos (ejemplo ilustrativo) | `RUP/00-modelo-del-dominio/diagramaDeObjetos.puml` | `images/RUP/00-modelo-del-dominio/diagramaDeObjetos.svg` |
 | Estados de una entidad | `RUP/00-modelo-del-dominio/estados-entidades/<entidad>.puml` | `images/RUP/00-modelo-del-dominio/estados-entidades/<entidad>.svg` |
 | Actores y casos de uso | `RUP/01-requisitos/01-actores-casos-uso/actoresCasosUso<Bloque>.puml` | `images/RUP/01-requisitos/01-actores-casos-uso/actoresCasosUso<Bloque>.svg` |
 | Diagrama de contexto | `RUP/01-requisitos/01-actores-casos-uso/diagramaContexto<Actor>.puml` | `images/RUP/01-requisitos/01-actores-casos-uso/diagramaContexto<Actor>.svg` |

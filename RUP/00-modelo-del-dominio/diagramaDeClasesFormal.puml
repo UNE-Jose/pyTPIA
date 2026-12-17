@@ -1,17 +1,20 @@
 @startuml diagramaDeClasesFormal
 title Diagrama de clases formal · v3 (con atributos)
+left to right direction
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
-skinparam linetype polyline
-skinparam nodesep 70
-skinparam ranksep 75
+skinparam nodesep 110
+skinparam ranksep 150
 hide empty methods
 hide circle
-top to bottom direction
 
 <style>
 package {
-  Padding 24
+  Padding 32
+}
+class {
+  MinimumWidth 240
+  Padding 10
 }
 </style>
 
@@ -20,18 +23,18 @@ package {
 ' =========================================================
 package "Perfil y Tiempo" as P_Perfil {
 
-  class Calendario {
-    nombre
-    zonaHoraria
-    fechasOcupadas
-  }
-
   class Usuario {
     nombre
     correo
     ubicacionHabitual
     presupuestoMaximo
     preferencias
+  }
+
+  class Calendario {
+    nombre
+    zonaHoraria
+    fechasOcupadas
   }
 }
 
@@ -58,7 +61,7 @@ package "Grupos y Planes" as P_Grupos {
     tieneMinimoAsistentes : sí, no
     minimoAsistentes
     origen : miembro, ia
-    estado : propuesto, recomendado,\n  confirmado, en_curso, realizado,\n  sin_planificar, descartado, archivado
+    estado : propuesto, recomendado,\n  confirmado, en_curso, realizado,\n  sin_planificar
   }
 
   class Actividad {
@@ -69,7 +72,7 @@ package "Grupos y Planes" as P_Grupos {
     costeAproximado
     duracionEstimada
     origen : miembro, ia
-    estado : propuesta, asignada,\n  realizada, descartada
+    estado : propuesta, asignada,\n  realizada
   }
 }
 
@@ -98,38 +101,47 @@ package "Inteligencia y Valoración" as P_IA {
   }
 }
 
+P_Perfil -[hidden]d-> P_IA
+
 ' =========================================================
-'  RELACIONES
+'  RELACIONES BIDIRECCIONALES (--) CON SENTIDO DE LECTURA (>)
 ' =========================================================
 
 ' --- Perfil y Tiempo ---
-Calendario -r- Usuario : tiene
+Usuario "1" -l- "1" Calendario : tiene >
+
+' --- Usuario -- Grupo / Plan ---
+Usuario "1..*" -r- "0..*" Grupo : pertenece >
+Usuario "1..*" -r- "0..*" Grupo : administra\n(dueño / admin) >
+Usuario "0..*" -r- "0..*" Plan : promueve >
+Usuario "0..*" -r- "0..*" Plan : asiste >
+Calendario "0..*" -r- "0..*" Plan : registra >
 
 ' --- Grupos y Planes ---
-Grupo -d- Plan : tiene
-Plan -d- Actividad : contiene
+Grupo "1" -d- "0..*" Plan : tiene >
+Plan "1" -d- "0..*" Actividad : contiene >
 
-' --- Inteligencia y Valoración ---
-Recomendacion -d[hidden]- Valoracion
+' --- Grupo / Usuario / Plan / Actividad -- IA y Valoración ---
+Grupo "1" -l- "0..*" Recomendacion : obtiene >
+Usuario "1" -d- "0..*" Valoracion : emite >
+Plan "1" -l- "0..*" Valoracion : recibe >
+Actividad "0..1" -l- "0..*" Valoracion : recibe (en Plan) >
 
-' --- Conexiones entre paquetes ---
-Calendario -d- Plan : registra
-Usuario -d- Grupo : pertenece
-Usuario -d- Plan : promueve / asiste
+' =========================================================
+'  RELACIONES UNIDIRECCIONALES (-->) DE RECOMENDACIÓN
+' =========================================================
+Recomendacion "0..*" -u-> "1..*" Usuario : consulta
+Recomendacion "0..*" -u-> "1..*" Calendario : consulta
+Recomendacion "0..*" -d-> "0..*" Valoracion : analiza
+Recomendacion "0..*" -r-> "0..1" Plan : sugiere
+Recomendacion "0..*" -r-> "0..*" Actividad : incluye
 
-Grupo -r- Recomendacion : obtiene
-Recomendacion -u-> Calendario : consulta
-Recomendacion -l-> Plan : sugiere
-Recomendacion -l-> Actividad : incluye
-
-Usuario -d- Valoracion : emite
-Plan -r- Valoracion : recibe
-Actividad -r- Valoracion : recibe (en Plan)
-
-note bottom of Valoracion
-  <b>preferencia_previa</b> antes del plan;
-  <b>valoracion_posterior</b> solo si Plan.estado = realizado;
-  la valoración de <b>Actividad</b> se registra ligada al <b>Plan</b> (RN-10).
-end note
+legend bottom
+  |= Regla / Rol |= Detalle |
+  | <b>administra</b> | Incluye al dueño (1) y administradores (0..*) del Grupo. |
+  | <b>promueve</b> | 1..* si Plan.origen = miembro (D-09, RF-22); 0..* si ia. |
+  | <b>Calendario</b> | Registra el Plan mientras no esté en estado sin_planificar. |
+  | <b>Valoración</b> | previa (RF-09) o posterior si realizado (RN-03); de Actividad ligada a su Plan (RN-10). |
+endlegend
 
 @enduml

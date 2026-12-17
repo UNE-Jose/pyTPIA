@@ -148,7 +148,7 @@ Las reuniones de seguimiento y revisión utilizan la [plantilla de acta](docs/se
 |-|-|
 | [`ESTRUCTURA.md`](ESTRUCTURA.md) | Guía detallada de cómo funciona la estructura, convenciones y flujo de trabajo |
 | [`RUP/README.md`](RUP/README.md) | Concentrador de fases RUP y matriz de trazabilidad de los 41 casos de uso |
-| [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) | Modelo del dominio vigente (v3): `diagramaDeClases.puml`, `diagramaDeClasesFormal.puml` y estados de `Plan` y `Actividad` (`estados-entidades/`) |
+| [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) | Modelo del dominio vigente (v3): `diagramaDeClases.puml`, `diagramaDeClasesFormal.puml`, `diagramaDeObjetos.puml` y estados de `Plan` y `Actividad` (`estados-entidades/`) |
 | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) | Diagramas de actores y casos de uso por bloque (`actoresCasosUso*.puml`) y diagrama de contexto (`diagramaContextoUsuario.puml`) |
 | [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Priorización por lotes (`L0`–`L3`) de los 41 casos de uso según relevancia y dependencias |
 | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) | Espacio y plantilla (`plantillaFolder/`) preparados para detallar y prototipar cada caso de uso |

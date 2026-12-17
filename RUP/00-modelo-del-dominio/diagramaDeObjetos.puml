@@ -1,0 +1,223 @@
+@startuml diagramaDeObjetos
+title Diagrama de objetos · Ejemplo de plan: Patinar sobre hielo y chocolate con churros
+top to bottom direction
+skinparam objectAttributeIconSize 0
+skinparam nodesep 35
+skinparam ranksep 55
+
+legend top right
+  |= Bloque del dominio |= Color |
+  | Perfil y Tiempo | <#EAF2F8> |
+  | Grupos y Planes | <#EAFAF1> |
+  | Inteligencia y Valoración | <#FEF9E7> |
+endlegend
+
+' =========================================================
+'  FILA 1 · USUARIOS
+' =========================================================
+together {
+  object "joseLuis : Usuario" as u1 #EAF2F8 {
+    nombre = "José Luis"
+    correo = "joseluis@ejemplo.es"
+    ubicacionHabitual = "Centro"
+    presupuestoMaximo = 25
+    preferencias = "patinaje, gastronomía"
+  }
+
+  object "alejandro : Usuario" as u2 #EAF2F8 {
+    nombre = "Alejandro"
+    correo = "alejandro@ejemplo.es"
+    ubicacionHabitual = "Zona Norte"
+    presupuestoMaximo = 20
+    preferencias = "aire libre, dulce"
+  }
+
+  object "daniel : Usuario" as u3 #EAF2F8 {
+    nombre = "Daniel"
+    correo = "daniel@ejemplo.es"
+    ubicacionHabitual = "Zona Puerto"
+    presupuestoMaximo = 30
+    preferencias = "deporte, cafeterías"
+  }
+}
+
+' =========================================================
+'  FILA 2 · CALENDARIOS Y GRUPO
+' =========================================================
+together {
+  object "calJose : Calendario" as calJose #EAF2F8 {
+    nombre = "Personal José Luis"
+    zonaHoraria = "Europe/Madrid"
+    fechasOcupadas = ["2026-12-11 18:00-20:00"]
+  }
+
+  object "calAle : Calendario" as calAle #EAF2F8 {
+    nombre = "Personal Alejandro"
+    zonaHoraria = "Europe/Madrid"
+    fechasOcupadas = ["2026-12-13 12:00-16:00"]
+  }
+
+  object "calDan : Calendario" as calDan #EAF2F8 {
+    nombre = "Personal Daniel"
+    zonaHoraria = "Europe/Madrid"
+    fechasOcupadas = []
+  }
+
+  object "grupoAmigos : Grupo" as g1 #EAFAF1 {
+    nombre = "Amigos de la Uni"
+    descripcion = "Quedadas de fin de semana"
+    codigoInvitacion = "AMIGOS-26"
+    ordenPrioridad = [disponibilidad, distancia,\n  precio, preferencias]
+  }
+}
+
+' =========================================================
+'  FILA 3 · RECOMENDACIÓN, PLAN Y VALORACIONES DEL PLAN
+' =========================================================
+together {
+  object "recPlan1 : Recomendación" as rec1 #FEF9E7 {
+    tipo = mejor_plan
+    puntuacionGlobal = 0.94
+    puntuacionDisponibilidad = 1.00
+    puntuacionDistancia = 0.88
+    puntuacionPrecio = 0.95
+    puntuacionPreferencias = 0.92
+    explicacion = "Los 3 libres el sábado tarde;\n  18 EUR <= 20 EUR de máximo"
+    fechaPropuesta = "2026-12-12 17:30"
+    fechaGeneracion = "2026-12-07"
+  }
+
+  object "planHieloChurros : Plan" as p1 #EAFAF1 {
+    nombre = "Patinar sobre hielo y chocolate con churros"
+    descripcion = "Patinaje sobre hielo y merienda\n  en churrería cercana"
+    ubicacion = "Centro"
+    costeAproximado = 18
+    fecha = "2026-12-12"
+    horaInicio = "17:30"
+    horaFin = "21:00"
+    tieneMinimoAsistentes = sí
+    minimoAsistentes = 2
+    origen = miembro
+    estado = realizado
+  }
+
+  object "valPrevia : Valoración" as vPref #FEF9E7 {
+    tipo = preferencia_previa
+    puntuacion = 5
+    comentario = "Plan perfecto de invierno"
+    fecha = "2026-12-08"
+  }
+
+  object "valPlan : Valoración" as vPlan #FEF9E7 {
+    tipo = valoracion_posterior
+    puntuacion = 5
+    comentario = "Muy buena combinación de tarde"
+    fecha = "2026-12-13"
+  }
+}
+
+' =========================================================
+'  FILA 4 · ACTIVIDADES Y VALORACIÓN DE ACTIVIDAD
+' =========================================================
+together {
+  object "actChurros : Actividad" as a2 #EAFAF1 {
+    nombre = "Tomar chocolate con churros"
+    categoria = "Gastronomía"
+    estacionalidad = invierno
+    ubicacion = "Churrería del Centro"
+    costeAproximado = 6
+    duracionEstimada = "60 min"
+    origen = miembro
+    estado = realizada
+  }
+
+  object "actPatinaje : Actividad" as a1 #EAFAF1 {
+    nombre = "Ir a patinar sobre hielo"
+    categoria = "Ocio / Deporte"
+    estacionalidad = invierno
+    ubicacion = "Pista de Hielo Centro"
+    costeAproximado = 12
+    duracionEstimada = "120 min"
+    origen = miembro
+    estado = realizada
+  }
+
+  object "valActPatinaje : Valoración" as vAct1 #FEF9E7 {
+    tipo = valoracion_posterior
+    puntuacion = 5
+    comentario = "Hielo en buen estado y divertido"
+    fecha = "2026-12-13"
+  }
+}
+
+' =========================================================
+'  ORDEN HORIZONTAL Y RELACIONES
+' =========================================================
+u1 -[hidden]r- u2
+u2 -[hidden]r- u3
+
+calJose -[hidden]r- calAle
+calAle -[hidden]r- calDan
+calDan -[hidden]r- g1
+
+vPlan -[hidden]r- vPref
+vPref -[hidden]r- rec1
+rec1 -[hidden]r- p1
+
+a2 -[hidden]r- a1
+a1 -[hidden]r- vAct1
+rec1 -[hidden]d- vAct1
+
+' --- Usuario -- Calendario ---
+u1 -d- calJose : tiene
+u2 -d- calAle : tiene
+u3 -d- calDan : tiene
+
+' --- Usuario -- Grupo ---
+u1 -- g1 : pertenece / administra (dueño) >
+u2 -- g1 : pertenece / administra (admin) >
+u3 -- g1 : pertenece >
+
+' --- Calendario -- Plan ---
+calJose -- p1 : registra
+calAle -- p1 : registra
+calDan -- p1 : registra
+
+' --- Usuario -- Plan ---
+u1 -- p1 : es promotor / asiste
+u2 -- p1 : asiste
+u3 -- p1 : asiste
+
+' --- Grupo / Recomendación -- Plan / Actividad ---
+g1 -- p1 : tiene
+g1 -- rec1 : obtiene
+rec1 -u-> calJose : consulta
+rec1 -u-> calAle : consulta
+rec1 -u-> calDan : consulta
+rec1 -l-> vPref : analiza
+rec1 -r-> p1 : sugiere
+rec1 -d-> a2 : incluye
+rec1 -d-> a1 : incluye
+
+' --- Plan -- Actividad ---
+p1 -d- a2 : contiene
+p1 -d- a1 : contiene
+
+' --- Valoraciones (antes y después, RN-10) ---
+u2 -- vPref : emite
+p1 -l- vPref : recibe
+
+u1 -- vPlan : emite
+p1 -l- vPlan : recibe
+
+u3 -- vAct1 : emite
+a1 -r- vAct1 : recibe
+p1 -- vAct1 : en Plan (RN-10)
+
+note bottom of vPlan
+  Instantánea tras celebrar el plan (Plan.estado = realizado):
+  muestra quién promueve y asiste, la estacionalidad de invierno
+  y la valoración de Actividad ligada al Plan (RN-10).
+end note
+
+@enduml
