@@ -1,79 +1,49 @@
 @startuml diagramaDeClases
-title Diagrama de clases · v3 (conceptual)
-left to right direction
-skinparam packageStyle rectangle
-skinparam nodesep 110
-skinparam ranksep 150
+
+!theme plain
+hide empty members
 hide circle
+skinparam linetype polyline
+skinparam ArrowFontSize 10
+left to right direction
 
-<style>
-package {
-  Padding 32
-}
-class {
-  MinimumWidth 245
-  Padding 14
-}
-</style>
-
-' =========================================================
-'  PERFIL Y TIEMPO
-' =========================================================
-package "Perfil y Tiempo" as P_Perfil {
+package "Perfil y Tiempo" {
   class Usuario
   class Calendario
+
+  Usuario -- Calendario : tiene >
 }
 
-' =========================================================
-'  GRUPOS Y PLANES
-' =========================================================
-package "Grupos y Planes" as P_Grupos {
+package "Grupos y Planes" {
   class Grupo
   class Plan
   class Actividad
+
+  Grupo -- Plan : tiene >
+  Plan -- Actividad : contiene >
 }
 
-' =========================================================
-'  INTELIGENCIA Y VALORACIÓN
-' =========================================================
-package "Inteligencia y Valoración" as P_IA {
+package "Inteligencia y Valoración" {
   class "Recomendación" as Recomendacion
   class "Valoración" as Valoracion
+
+  Recomendacion --> Valoracion : analiza
 }
 
-P_Perfil -[hidden]d-> P_IA
+Usuario -- Grupo : pertenece >
+Usuario -- Grupo : administra (dueño / admin) >
+Usuario -- Plan : promueve >
+Usuario -- Plan : asiste >
+Calendario -- Plan : registra >
 
-' =========================================================
-'  RELACIONES BIDIRECCIONALES (--) CON SENTIDO DE LECTURA (>)
-' =========================================================
+Grupo -- Recomendacion : obtiene >
+Recomendacion --> Usuario : consulta
+Recomendacion --> Calendario : consulta
+Recomendacion --> Plan : sugiere
+Recomendacion --> Actividad : incluye
 
-' --- Perfil y Tiempo ---
-Usuario "1" -l- "1" Calendario : tiene >
-
-' --- Usuario -- Grupo / Plan ---
-Usuario "1..*" -r- "0..*" Grupo : pertenece >
-Usuario "1..*" -r- "0..*" Grupo : administra\n(dueño / admin) >
-Usuario "0..*" -r- "0..*" Plan : promueve >
-Usuario "0..*" -r- "0..*" Plan : asiste >
-Calendario "0..*" -r- "0..*" Plan : registra >
-
-' --- Grupos y Planes ---
-Grupo "1" -d- "0..*" Plan : tiene >
-Plan "1" -d- "0..*" Actividad : contiene >
-
-' --- Grupo / Usuario / Plan / Actividad -- IA y Valoración ---
-Grupo "1" -l- "0..*" Recomendacion : obtiene >
-Usuario "1" -d- "0..*" Valoracion : emite >
-Plan "1" -l- "0..*" Valoracion : recibe >
-Actividad "0..1" -l- "0..*" Valoracion : recibe (en Plan) >
-
-' =========================================================
-'  RELACIONES UNIDIRECCIONALES (-->) DE RECOMENDACIÓN
-' =========================================================
-Recomendacion "0..*" -u-> "1..*" Usuario : consulta
-Recomendacion "0..*" -u-> "1..*" Calendario : consulta
-Recomendacion "0..*" -d-> "0..*" Valoracion : analiza
-Recomendacion "0..*" -r-> "0..1" Plan : sugiere
-Recomendacion "0..*" -r-> "0..*" Actividad : incluye
+Usuario -- Valoracion : emite >
+Plan -- Valoracion : recibe >
+Actividad -- Valoracion : recibe (en Plan) >
 
 @enduml

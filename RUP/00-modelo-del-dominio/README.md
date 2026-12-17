@@ -18,7 +18,7 @@ El modelo vigente (**v3**) actualiza la versión v2 con los cambios acordados en
 
 ## Diagrama de clases (v3)
 
-Solo las clases y sus relaciones, sin atributos.
+Solo las clases y sus relaciones, sin atributos ni multiplicidades.
 
 <div align="center">
 
@@ -109,7 +109,7 @@ Ejemplo ilustrativo de instancias concretas del dominio v3 para un plan invernal
 |:-:|-|-|
 | **v1** | Boceto inicial en papel/tableta con las 6 entidades base (`Usuario`, `Calendario`, `Día`, `Grupo`, `Plan`, `Actividades`) | [Ver boceto](../../images/pizarras/bocetoInicial.jpeg) |
 | **v2** | Consolidación en PlantUML en 3 bloques: atributos formales desde `email.txt`, singularización de `Actividad`, incorporación de `Valoración` y `Recomendación` y estados de `Plan` y `Actividad` | [Propuesta inicial](../../docs/propuesta/README.md) |
-| **v3** | Correcciones tras `Revision01` y refinamiento del modelo: eliminación de `Día` (`D-06`), multiplicidades explícitas y separación de `pertenece >` / `administra >` (`Usuario` -- `Grupo`, dueño y administradores) y `promueve >` / `asiste >` (`D-09`), sentido de lectura `>` en asociaciones bidireccionales y unidireccionalidad `-->` en `Recomendación` (`Usuario`, `Calendario`, `Valoración`, `Plan`, `Actividad`), trazado estructurado en tres bloques sin líneas ortogonales, `estacionalidad` en `Actividad`, `minimoAsistentes`, valoración contextualizada al `Plan` (`D-10`), recomendación manual o IA, `SIN PLANIFICAR` para cancelación/vencimiento/posposición, eliminación en `PLAN PENDIENTE`/`SIN PLANIFICAR`, supresión de `DESCARTADO`/`DESCARTADA`/`ARCHIVADO`, transiciones desacopladas de casos de uso y diagrama de objetos ilustrativo | [Revision01](../../docs/sesiones/revision01.md) · [Clases](../../images/RUP/00-modelo-del-dominio/diagramaDeClases.svg) · [Formal](../../images/RUP/00-modelo-del-dominio/diagramaDeClasesFormal.svg) · [Objetos](../../images/RUP/00-modelo-del-dominio/diagramaDeObjetos.svg) |
+| **v3** | Correcciones tras `Revision01` y refinamiento del modelo: eliminación de `Día` (`D-06`), multiplicidades explícitas en el formal y separación de `pertenece >` / `administra >` (`Usuario` -- `Grupo`, dueño y administradores) y `promueve >` / `asiste >` (`D-09`), estilo visual `pyCelda` (`!theme plain`, `polyline`, lectura `>` en bidireccionales y `-->` en `Recomendación` hacia `Usuario`, `Calendario`, `Valoración`, `Plan` y `Actividad`), `estacionalidad` en `Actividad`, `minimoAsistentes`, valoración contextualizada al `Plan` (`D-10`), recomendación manual o IA, `SIN PLANIFICAR` para cancelación/vencimiento/posposición, eliminación en `PLAN PENDIENTE`/`SIN PLANIFICAR`, supresión de `DESCARTADO`/`DESCARTADA`/`ARCHIVADO`, transiciones desacopladas de casos de uso y diagrama de objetos ilustrativo | [Revision01](../../docs/sesiones/revision01.md) · [Clases](../../images/RUP/00-modelo-del-dominio/diagramaDeClases.svg) · [Formal](../../images/RUP/00-modelo-del-dominio/diagramaDeClasesFormal.svg) · [Objetos](../../images/RUP/00-modelo-del-dominio/diagramaDeObjetos.svg) |
 
 </details>
 
