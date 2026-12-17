@@ -37,7 +37,6 @@ Guía detallada de cómo está organizado el repositorio `pyTPIA` y qué reglas 
 pyTPIA/
 ├── README.md                                     # Portada principal del proyecto y resumen ejecutivo
 ├── ESTRUCTURA.md                                 # Esta guía de estructura, reglas y flujo de trabajo
-├── AI-uso.md                                     # Declaración del uso de inteligencia artificial
 ├── .gitattributes                                # Configuración de GitHub Linguist (*.md y *.puml)
 │
 ├── RUP/                                          # Artefactos de ingeniería organizados por disciplina RUP
@@ -70,9 +69,12 @@ pyTPIA/
 │   ├── propuesta/                                # Origen de la idea del proyecto
 │   │   ├── README.md                             # Análisis estructurado de requisitos, dudas y glosario
 │   │   └── email.txt                             # Texto original del correo de propuesta
-│   └── sesiones/                                 # Actas y transcripciones de reuniones futuras
-│       ├── README.md                             # Plantilla oficial para nuevas actas (sesionNN.md)
+│   └── sesiones/                                 # Actas y transcripciones de revisiones y reuniones
+│       ├── README.md                             # Plantilla oficial para nuevas actas (`sesionNN.md` / `revisionNN.md`)
+│       ├── revision01.md                         # Acta de la primera revisión técnica RUP (16/12/2026)
 │       └── transcripts/                          # Transcripciones literales con marcas de tiempo
+│           ├── README.md                         # Plantilla oficial para transcripciones
+│           └── revision01.md                     # Transcripción literal de la revisión 01
 │
 └── images/                                       # Todos los recursos visuales del repositorio
     ├── portada/                                  # Portada, estado y mapa (tema claro y oscuro)
@@ -109,7 +111,6 @@ pyTPIA/
 |-|-|
 | [`README.md`](README.md) | Punto de entrada visual: resume el problema, el equipo, la propuesta, la foto vigente del modelo y el estado del trabajo. No duplica inventarios técnicos; enlaza hacia `RUP/`, `docs/` y `ESTRUCTURA.md`. |
 | [`ESTRUCTURA.md`](ESTRUCTURA.md) | Guía de arquitectura documental del repositorio: explica el porqué de cada carpeta, las reglas de nombrado y cómo añadir nuevos artefactos sin romper la trazabilidad. |
-| [`AI-uso.md`](AI-uso.md) | Declaración del uso de inteligencia artificial tanto en el producto como en la elaboración del repositorio. |
 | [`.gitattributes`](.gitattributes) | Indica a GitHub Linguist que contabilice `.md` y `.puml` sin que los `.svg` generados distorsionen las estadísticas. |
 
 ### 2. `RUP/` — Ingeniería y trazabilidad
@@ -145,7 +146,9 @@ Cuando el proyecto avance hacia la implementación de la aplicación y su motor 
 | [`docs/README.md`](docs/README.md) | Índice de la documentación de apoyo fuera de `RUP/`. |
 | [`docs/propuesta/README.md`](docs/propuesta/README.md) | Ficha de la propuesta inicial extraída de [`email.txt`](docs/propuesta/email.txt), con requisitos (`RF`, `RNF`, `RN`), decisiones de modelado (`D-xx`), glosario inicial y dudas abiertas. |
 | [`docs/plantilla-md.md`](docs/plantilla-md.md) | Plantilla común que debe copiarse al crear cualquier nuevo documento `.md` general o índice `README.md`. |
-| [`docs/sesiones/README.md`](docs/sesiones/README.md) | Plantilla común preparada para redactar las futuras actas de reunión (`sesionNN.md`) con transcripciones en `docs/sesiones/transcripts/`. |
+| [`docs/sesiones/README.md`](docs/sesiones/README.md) | Plantilla común para redactar actas de reunión o revisión (`sesionNN.md` / `revisionNN.md`). |
+| [`docs/sesiones/transcripts/README.md`](docs/sesiones/transcripts/README.md) | Plantilla común para transcripciones literales con marcas temporales `[hh:mm:ss]`. |
+| [`docs/sesiones/revision01.md`](docs/sesiones/revision01.md) | Acta de `Revision01` (`16/12/2026`) y su [transcripción](docs/sesiones/transcripts/revision01.md). |
 
 ### 4. `images/` — Recursos gráficos
 
@@ -168,13 +171,13 @@ Cuando el proyecto avance hacia la implementación de la aplicación y su motor 
 | Diagrama de contexto | `RUP/01-requisitos/01-actores-casos-uso/diagramaContexto<Actor>.puml` | `images/RUP/01-requisitos/01-actores-casos-uso/diagramaContexto<Actor>.svg` |
 | Detalle de un caso de uso | `RUP/01-requisitos/03-detalle-casos-uso/<casoUso>/especificacion.puml` | `images/RUP/01-requisitos/03-detalle-casos-uso/<casoUso>/especificacion.svg` |
 | Wireframe de un caso de uso | `RUP/01-requisitos/03-detalle-casos-uso/<casoUso>/wireframes.puml` | `images/RUP/01-requisitos/03-detalle-casos-uso/<casoUso>/wireframe*.svg` |
-| Acta de sesión | `docs/sesiones/sesionNN.md` | Fotos de pizarra en `images/pizarras/` |
+| Acta de sesión / revisión | `docs/sesiones/sesionNN.md` · `docs/sesiones/revisionNN.md` | Fotos de pizarra en `images/pizarras/` |
 
 ### Cómo añadir trabajo nuevo sin romper enlaces
 
-1. **Después de una reunión con el profesor o cliente:**
-   - Guarda la transcripción en `docs/sesiones/transcripts/sesionNN.md`.
-   - Copia [`docs/sesiones/README.md`](docs/sesiones/README.md) como `docs/sesiones/sesionNN.md` continuando la numeración libre (`RF-19`, `RNF-05`, `RN-07`, `D-06`).
+1. **Después de una reunión o revisión técnica:**
+   - Copia [`docs/sesiones/transcripts/README.md`](docs/sesiones/transcripts/README.md) y guarda la transcripción en `docs/sesiones/transcripts/sesionNN.md` (o `revisionNN.md`).
+   - Copia [`docs/sesiones/README.md`](docs/sesiones/README.md) como `docs/sesiones/sesionNN.md` (o `revisionNN.md`) continuando la numeración libre consultada en [`docs/README.md`](docs/README.md) (actualmente: `RF-32`, `RNF-05`, `RN-13`, `D-12`).
    - Sube nuevas fotos de pizarra a `images/pizarras/` y enlázalas en [`README.md`](README.md) y [`docs/README.md`](docs/README.md).
 2. **Al actualizar un diagrama ya existente:**
    - Edita el `.puml` vigente dentro de `RUP/` **sin crear archivos paralelos con sufijos `V2`, `V3`…** (Git conserva el historial).

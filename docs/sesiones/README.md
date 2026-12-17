@@ -1,167 +1,192 @@
 <!--
-  PLANTILLA DE SESIÓN DE REQUISITADO · PYTPIA
-  ===========================================
+  PLANTILLA DE ACTA DE SESIÓN / REVISIÓN · PYTPIA
+  ===============================================
   Cómo usarla:
-  1. Copia este archivo como `sesionNN.md` (`sesion01.md`, `sesion02.md`…).
-  2. Sustituye todo lo que va entre <ANGULOS>.
-  3. Borra los apartados que no apliquen en esa sesión, salvo 1, 2, 3, 9 y 10, que van siempre.
+  1. Copia este archivo en `docs/sesiones/` como:
+     - `sesionNN.md` (`sesion01.md`, `sesion02.md`…) para sesiones de requisitado/validación con profesor o cliente.
+     - `revisionNN.md` (`revision01.md`, `revision02.md`…) para sesiones de revisión técnica de artefactos RUP o seguimiento.
+  2. Sustituye todo lo que va entre <ANGULOS>, incluidas las rutas relativas y la barra superior.
+  3. Adapta los bloques opcionales según el tipo de reunión:
+     - En una REVISIÓN (`revisionNN.md`): usa `3. Artefactos revisados y diagnóstico` y borra `Respuestas a las preguntas pendientes` (salvo que también se respondan dudas de una sesión previa).
+     - En una SESIÓN DE REQUISITADO (`sesionNN.md`): usa `3. Respuestas a las preguntas pendientes` (si aplica) y borra lo que no aplique.
+     - Mantén siempre: barra superior, `# H1`, índice, resumen, apartados 1, 2, 5, 7, 9 y 10, y pie de página.
+  4. Borra estos comentarios HTML (o déjalos si prefieres conservar la guía oculta).
 
-  Convenciones (mantenerlas en todas las sesiones):
-  - IDs de requisitos continuos entre sesiones: la propuesta inicial cerró en `RF-18`, `RNF-04`, `RN-06` y `D-05`.
-    La sesión 01 empieza en `RF-19`, `RNF-05`, `RN-07` y `D-06`. Nunca se reutiliza un ID.
-  - Etiquetas de origen: C = confirmado · P = propuesto · Q = pendiente · X = descartado.
-  - Evidencia: minuto de la grabación (`mm:ss–mm:ss`) o cita literal del profesor/cliente.
-  - Lo que decide el grupo (`D-xx`) nunca se presenta como si lo hubiera pedido el profesor/cliente.
-  - Diagramas: fuente en `RUP/<fase>/<actividad>/<nombre>.puml` y SVG espejo en `images/RUP/<fase>/<actividad>/<nombre>.svg`.
+  Convenciones (mantenerlas en todas las sesiones y revisiones):
+  - Numeración continua de requisitos y decisiones: consulta `docs/README.md` para ver los últimos IDs usados y continúa desde el siguiente libre. Nunca se reutiliza un ID; si algo se descarta, se marca `X` y se conserva.
+  - Etiquetas de origen: `C` = confirmado/consolidado · `P` = propuesto · `Q` = pendiente de validar · `X` = descartado.
+  - Evidencia exacta: marca temporal de la grabación (`[mm:ss–mm:ss]` o `[hh:mm:ss]`) o cita literal con referencia al transcript (`transcripts/<archivo>.md`).
+  - Atribución estricta: separa explícitamente lo indicado por el profesor/revisor/cliente de las decisiones internas del grupo (`D-xx`). Nunca atribuyas al revisor/cliente una decisión propia del grupo.
+  - Diagramas: fuentes `.puml` en `RUP/<fase>/<actividad>/<nombre>.puml` y SVG espejo en `images/RUP/<fase>/<actividad>/<nombre>.svg`.
+  - Estilo Markdown: respeta las líneas en blanco dentro de `<div>` y alrededor de bloques (`ESTRUCTURA.md`).
+
+  Barra de navegación superior para copiar al crear el acta (no se incluye activa en esta plantilla para que la plantilla no sea navegable):
+  <div align="right">
+
+  <sub>[Inicio](../../README.md) · [Estructura](../../ESTRUCTURA.md) · [RUP](../../RUP/README.md) · [Documentación](../README.md) [ [Propuesta inicial](../propuesta/README.md) · **<RevisionNN / SesionNN>** [ [transcript](transcripts/<archivo>.md) ] ]</sub>
+
+  </div>
 -->
 
-<div align="right">
-
-<sub>[Inicio](../../README.md) · [Estructura](../../ESTRUCTURA.md) · [RUP](../../RUP/README.md) · [Documentación](../README.md) [ [Propuesta inicial](../propuesta/README.md) · **Sesión XX** [ [Transcript](transcripts/sesionXX.md) ] · [Uso de IA](../../AI-uso.md) ]</sub>
-
-</div>
-
-# SESIÓN <NN> · <DD/MM/AAAA>
+# <SESIÓN / REVISIÓN> <NN> · <DD/MM/AAAA>
 
 <div align="center">
 
-| | |
-|-|-|
-| **Tipo** | <Reunión oficial (horario de clase) / Reunión extra> |
-| **Profesor / Cliente** | <Nombre> |
-| **Proyecto** | pyTPIA |
-| **Redacta el acta** | <Nombre> |
-| **Duración** | <hh:mm – hh:mm> |
-| **Grabación** | <Sí / No · enlace o ubicación> |
+**[1. Asistencia](#1-asistencia)** &nbsp;·&nbsp; **[2. Objetivo y material](#2-objetivo-y-material)** &nbsp;·&nbsp; **[3. Diagnóstico / Respuestas](#3-artefactos-revisados-y-diagnóstico)** &nbsp;·&nbsp; **[4. Desarrollo](#4-desarrollo-de-la-sesión-por-bloque)** &nbsp;·&nbsp; **[5. Requisitos](#5-cambios-en-los-requisitos)** &nbsp;·&nbsp; **[6. Alcance](#6-cambios-en-el-alcance)** &nbsp;·&nbsp; **[7. Modelado](#7-modelado-y-decisiones-del-grupo)** &nbsp;·&nbsp; **[8. Glosario](#8-glosario-términos-nuevos-o-corregidos)** &nbsp;·&nbsp; **[9. Dudas abiertas](#9-dudas-abiertas-y-preguntas-pendientes)** &nbsp;·&nbsp; **[10. Acuerdos y tareas](#10-acuerdos-y-tareas-del-grupo)**
 
 </div>
 
-## Índice
+<Resumen introductorio de 1 a 3 líneas: qué tipo de reunión fue, qué artefactos o temas se revisaron y cuál es su impacto principal en el repositorio.>
 
-1. [Asistencia](#1-asistencia)
-2. [Objetivo de la sesión](#2-objetivo-de-la-sesión)
-3. [Respuestas a las preguntas pendientes](#3-respuestas-a-las-preguntas-pendientes)
-4. [Información nueva del profesor / cliente](#4-información-nueva-del-profesor--cliente)
-5. [Cambios en los requisitos](#5-cambios-en-los-requisitos)
-6. [Cambios en el alcance](#6-cambios-en-el-alcance)
-7. [Modelado](#7-modelado)
-8. [Glosario: términos nuevos o corregidos](#8-glosario-términos-nuevos-o-corregidos)
-9. [Preguntas para la próxima sesión](#9-preguntas-para-la-próxima-sesión)
-10. [Acuerdos y tareas del grupo](#10-acuerdos-y-tareas-del-grupo)
+<div align="center">
 
----
+| Campo | Detalle |
+|-|-|
+| **Modalidad** | <Revisión técnica RUP / Sesión de requisitado / Reunión interna> |
+| **Interlocutor / Revisor** | <Nombre y rol (p. ej. Revisor / Profesor / Cliente)> |
+| **Proyecto** | `pyTPIA` · Planificador inteligente de planes entre amigos |
+| **Redacta el acta** | <Nombre> |
+| **Duración** | <hh:mm:ss (grabación) o hh:mm – hh:mm> |
+| **Grabación / Transcript** | <Sí · [`<archivo>.md`](transcripts/<archivo>.md) (fuente: `<nombre-audio>`) / No> |
+
+</div>
 
 ## 1. Asistencia
 
 <div align="center">
 
-| Integrante | Asiste |
-|-|:-:|
-| Alejandro de la Peña | ☐ |
-| José Luis de la Asunción | ☐ |
-| <Tercer integrante> | ☐ |
-| **Total** | **<n>/3 (<%>)** |
+| Participante | Rol | Asiste | Observaciones |
+|-|-|:-:|-|
+| Alejandro de la Peña | Equipo | ☐ / ☑ | <—> |
+| José Luis de la Asunción | Equipo | ☐ / ☑ | <—> |
+| <Tercer integrante> | Equipo | ☐ / ☑ | <—> |
+| <Nombre del revisor / profesor> | <Revisor / Profesor / Cliente> | ☐ / ☑ | <—> |
+| **Total equipo** | — | **<n>/3 (<%>)** | — |
 
 </div>
 
-## 2. Objetivo de la sesión
+## 2. Objetivo y material
 
-<Ejemplo: Validar con el profesor la propuesta inicial, el modelo del dominio v2 y las decisiones sobre el algoritmo de IA.>
+<Qué se buscaba conseguir en esta sesión o revisión en 1–3 líneas.>
 
-**Material que llevamos:**
-- [Propuesta inicial](../propuesta/README.md)
-- [Modelo del dominio v2](../../RUP/00-modelo-del-dominio/README.md)
-- [Actores y casos de uso](../../RUP/01-requisitos/01-actores-casos-uso/README.md)
+**Material utilizado o revisado:**
 
-## 3. Respuestas a las preguntas pendientes
+- [<Nombre del artefacto o documento>](<ruta-relativa>) — <qué versión o bloque se presentó.>
 
-| Nº | Pregunta pendiente | Respuesta | Estado | Impacto |
+## 3. Artefactos revisados y diagnóstico
+
+<!--
+  Usa esta sección en REVISIONES (`revisionNN.md`) para resumir el estado de cada artefacto inspeccionado.
+  Si se trata de una SESIÓN Q&A (`sesionNN.md`), sustitúyela por `## 3. Respuestas a las preguntas pendientes`
+  (Nº | Pregunta pendiente | Respuesta | Estado | Impacto) o mantén ambas subsecciones si aplican.
+  Iconos estándar: ✅ validado · 🟡 requiere ajustes · ❌ requiere rediseño · ⏳ sin iniciar.
+-->
+
+| Artefacto / Bloque | Estado | Hallazgos principales | Impacto |
+|-|:-:|-|-|
+| [`<artefacto>`](<ruta-relativa>) | <✅ / 🟡 / ❌ / ⏳> | <Resumen de lo validado o errores detectados> | <RF-xx / D-xx / Ninguno> |
+
+<!-- Subsección opcional si además se respondieron dudas pendientes de sesiones previas (borra si no aplica):
+### 3.1. Respuestas a preguntas pendientes
+
+| Nº | Pregunta pendiente | Respuesta / Resolución | Estado | Evidencia |
 |:-:|-|-|:-:|-|
-| <1> | <pregunta> | <respuesta, con cita> | ✅ | <RF-xx / D-xx / Ninguno> |
+| <1> | <Pregunta> | <Respuesta> | <✅ / 🟡 / ⏳> | <`[mm:ss]`> |
+-->
 
-## 4. Información nueva del profesor / cliente
+## 4. Desarrollo de la sesión por bloque
 
-### 4.1. <Tema>
+<!--
+  Agrupa por bloques del dominio o temas tratados (Grupos, Planes, Actividades, Tiempo/Calendario, Perfil/IA, Priorización...).
+  Distingue siempre qué propone o pregunta el equipo, qué responde o sugiere el revisor/profesor y qué decisiones quedan abiertas.
+-->
 
-<Resumen en prosa de lo comentado.>
+### 4.1. <Bloque o tema>
 
-> *"<cita literal>"* (`mm:ss`)
+<Resumen claro de lo tratado en este bloque, diferenciando aportaciones del equipo y del revisor/profesor.>
+
+> *"<cita literal relevante>"* (`[mm:ss]`)
 
 ## 5. Cambios en los requisitos
 
+**Leyenda:** `C` = confirmado/consolidado · `P` = propuesto · `Q` = pendiente de validar · `X` = descartado.
+
 ### 5.1. Nuevos
 
-| ID | | Requisito | Evidencia |
+| ID | | Requisito | Origen / Evidencia |
 |-|:-:|-|-|
-| `RF-19` | <C/P/Q> | <enunciado> | <mm:ss> |
-| `RNF-05` | <C/P/Q> | <enunciado> | <mm:ss> |
-| `RN-07` | <C/P/Q> | <enunciado> | <mm:ss> |
+| `<RF-xx>` | <C/P/Q> | <Enunciado claro del requisito funcional> | <Revisor / Equipo · `[mm:ss–mm:ss]`> |
+| `<RNF-xx>` | <C/P/Q> | <Enunciado claro del requisito no funcional> | <Revisor / Equipo · `[mm:ss–mm:ss]`> |
+| `<RN-xx>` | <C/P/Q> | <Enunciado claro de la regla de negocio> | <Revisor / Equipo · `[mm:ss–mm:ss]`> |
 
 ### 5.2. Modificados
 
-| ID | Antes | Ahora | Motivo / evidencia |
+| ID | Antes | Ahora | Motivo / Evidencia |
 |-|-|-|-|
-| `<RF-xx>` | <enunciado o etiqueta anterior> | <enunciado o etiqueta nueva> | <mm:ss> |
+| `<RF-xx>` | <Estado o enunciado anterior> | <Nuevo estado o enunciado> | <`[mm:ss–mm:ss]`> |
 
 ### 5.3. Descartados
 
-| ID | Requisito | Motivo |
-|-|-|-|
-| `<RF-xx>` | <enunciado> | <motivo> |
+| ID | Elemento / Requisito | Motivo | Evidencia |
+|-|-|-|-|
+| `<RF-xx / —>` | <Elemento o funcionalidad> | <Por qué se descarta o elimina> | <`[mm:ss–mm:ss]`> |
 
 ## 6. Cambios en el alcance
 
-| | Cambio | Motivo |
-|-|-|-|
-| <Entra / Sale> | <…> | <…> |
+| Decisión | Elemento / Funcionalidad | Motivo / Versión objetivo | Evidencia |
+|:-:|-|-|-|
+| <Entra / Sale / Pospuesto> | <Descripción> | <Justificación (p. ej. fuera de v1.0, ampliación futura)> | <`[mm:ss]`> |
 
-## 7. Modelado
+## 7. Modelado y decisiones del grupo
 
-### 7.1. Diagramas actualizados
+### 7.1. Artefactos RUP afectados
 
-<div align="center">
+<!-- Lista los diagramas o documentos revisados, actualizados o pendientes de actualizar tras la sesión. -->
 
-| ![<Descripción del diagrama>](../../images/RUP/<fase>/<actividad>/<nombre>.svg) |
-|-|
-| <sub>Código fuente: [<nombre>.puml](../../RUP/<fase>/<actividad>/<nombre>.puml)</sub> |
+| Artefacto | Imagen | Fuente | Estado tras la sesión |
+|-|:-:|:-:|:-:|
+| `<Nombre del diagrama o artefacto>` | [`Ver`](../../images/RUP/<fase>/<actividad>/<nombre>.svg) | [`.puml`](../../RUP/<fase>/<actividad>/<nombre>.puml) | <✅ Vigente / 🟡 Pendiente de actualizar> |
 
-</div>
+### 7.2. Cambios solicitados o realizados respecto a la versión anterior
 
-### 7.2. Cambios respecto a la versión anterior
-
-| Cambio | Elemento | Motivo |
-|-|-|-|
-| <Añadido / Eliminado / Modificado> | <Clase / atributo / relación> | <Respuesta / requisito RF-xx> |
+| Acción | Elemento / Artefacto | Qué debe cambiar y por qué | Evidencia |
+|-|:-:|-|-|
+| <Añadir / Modificar / Eliminar> | `<Clase / Estado / CdU>` | <Detalle del cambio y requisito `RF-xx` o regla `RN-xx` asociada> | <`[mm:ss]`> |
 
 ### 7.3. Decisiones de modelado del grupo
 
-| ID | Decisión | Motivo | ¿Validada? |
-|:-:|-|-|:-:|
-| `D-06` | <…> | <…> | <Sí / No / Pendiente> |
+<!-- Continúa la numeración `D-xx` sin reutilizar IDs. Indica quién originó la decisión y si el revisor/profesor la validó. -->
+
+| ID | Decisión | Origen | Motivo | ¿Validada? |
+|:-:|-|-|-|:-:|
+| `<D-xx>` | <Criterio adoptado> | <Equipo / Consenso con revisor> | <Por qué se decide así> | <✅ Sí / 🟡 Pendiente / ❌ No> |
 
 ## 8. Glosario: términos nuevos o corregidos
 
-| Término | Significado |
-|-|-|
-| **<término>** | <definición> |
+| Término | Significado | Cambio |
+|-|-|-|
+| **`<Término>`** | <Definición precisa en el dominio `pyTPIA`> | <Nuevo / Renombrado de … / Eliminado> |
 
-## 9. Preguntas para la próxima sesión
+## 9. Dudas abiertas y preguntas pendientes
+
+<!-- Incluye las preguntas previas que sigan `🟡` o `⏳` y las nuevas surgidas en esta sesión, ordenadas por impacto en el modelado. -->
 
 **<Tema>**
-1. <pregunta>
+
+1. <Pregunta abierta>
 
 ## 10. Acuerdos y tareas del grupo
 
 | | Tarea | Responsable | Fecha límite |
 |:-:|-|-|-|
-| ☐ | <Actualizar el modelo del dominio con las respuestas> | <nombre> | <DD/MM> |
-| ☐ | <Detallar casos de uso prioritarios> | <nombre> | <DD/MM> |
+| ☐ | <Actualizar el modelo del dominio y casos de uso con los cambios acordados> | <Responsable> | <DD/MM> |
+| ☐ | <Validar dudas abiertas en la siguiente sesión> | <Responsable> | <DD/MM> |
 
-**Próxima sesión:** <DD/MM/AAAA · hora · lugar>
+**Próxima sesión:** <DD/MM/AAAA · hora · lugar / pendiente de fijar>
 
 ---
 
-**Fuentes de esta sesión:** <grabación de la reunión del DD/MM/AAAA · documentos de apoyo>
+**Fuentes de esta sesión:** <grabación del DD/MM/AAAA ([transcript](transcripts/<archivo>.md)) · artefactos RUP vigentes>
 
 ---
 

@@ -68,8 +68,9 @@ El sistema organiza quedadas grupales combinando **planificación colaborativa**
 |-|-|-|-|-|
 | **Propuesta inicial** | Correo del equipo (`docs/email.txt`) | Idea del planificador inteligente con IA, criterios (disponibilidad, distancia, precio, preferencias), explicabilidad, aprendizaje y requisitos extraídos (`RF-01`–`RF-18`, `RNF-01`–`RNF-04`, `RN-01`–`RN-06`) | [📄 Leer](docs/propuesta/README.md) | [✉️ Ver email](docs/propuesta/email.txt) |
 | **Boceto inicial** | Pizarra (`Image_...jpeg`) | Primer modelo del dominio (6 entidades) y diagrama inicial de actores y 28 casos de uso | [📐 Ver modelado](RUP/00-modelo-del-dominio/README.md) | [🖼️ Ver boceto](images/pizarras/bocetoInicial.jpeg) |
+| **Revision01** | 16/12/2026 · Grabación (`21:46`) | Revisión técnica RUP: grupos de longitud 1, eliminación de `Día` del dominio, `promotor`, estacionalidad, `confirmarAsistencia()`, `cancelarPlan()`, `posponerPlan()`, mínimos y `caracterizarUsuario()` (`RF-19`–`RF-31`, `RN-07`–`RN-12`, `D-06`–`D-11`) | [📄 Leer acta](docs/sesiones/revision01.md) | [🎙️ transcript](docs/sesiones/transcripts/revision01.md) |
 
-Las futuras reuniones de seguimiento y validación utilizarán la [plantilla de sesión](docs/sesiones/README.md) para registrar asistencia, citas literales, requisitos incrementales, decisiones `D-xx` y glosario. Ver índice completo en [`docs/`](docs/README.md).
+Las reuniones de seguimiento y revisión utilizan la [plantilla de acta](docs/sesiones/README.md) y la [plantilla de transcripción](docs/sesiones/transcripts/README.md) para registrar asistencia, citas literales, requisitos incrementales, decisiones `D-xx` y glosario. Ver índice completo en [`docs/`](docs/README.md).
 
 ## Estado del trabajo
 
@@ -127,7 +128,7 @@ Las futuras reuniones de seguimiento y validación utilizarán la [plantilla de 
 
 ## Cómo trabajamos
 
-- **Base documental trazable**: toda necesidad parte de [`docs/propuesta/email.txt`](docs/propuesta/email.txt), del boceto [`bocetoInicial.jpeg`](images/pizarras/bocetoInicial.jpeg) y de las futuras actas en [`docs/sesiones/`](docs/sesiones/README.md). Los requisitos llevan identificador continuo (`RF-01`…) y etiqueta de origen:
+- **Base documental trazable**: toda necesidad parte de [`docs/propuesta/email.txt`](docs/propuesta/email.txt), del boceto [`bocetoInicial.jpeg`](images/pizarras/bocetoInicial.jpeg) y de las actas de [`docs/sesiones/`](docs/sesiones/revision01.md). Los requisitos llevan identificador continuo (`RF-01`…) y etiqueta de origen:
 
   | Etiqueta | Significa |
   |:-:|-|
@@ -138,7 +139,6 @@ Las futuras reuniones de seguimiento y validación utilizarán la [plantilla de 
 
 - **Separación entre propuesta y decisiones propias**: lo que proviene textualmente de `email.txt` o del boceto original se distingue de las decisiones de modelado del grupo (`D-xx`) añadidas al estructurar RUP.
 - **Diagramas en PlantUML con espejo SVG**: las fuentes `.puml` viven en [`RUP/`](RUP/README.md) junto a su `README.md`, y sus imágenes `.svg` exportadas en la ruta equivalente de [`images/RUP/`](images/RUP/). Consulta [`ESTRUCTURA.md`](ESTRUCTURA.md) para ver todas las reglas.
-- **Uso de IA declarado** en [`AI-uso.md`](AI-uso.md) y enlazado desde [Documentación](docs/README.md).
 
 <details>
 <summary><b>Mapa rápido de carpetas</b> (ver guía completa en <code>ESTRUCTURA.md</code>)</summary>
@@ -152,11 +152,10 @@ Las futuras reuniones de seguimiento y validación utilizarán la [plantilla de 
 | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) | Diagramas de actores y casos de uso por bloque (`actoresCasosUso*.puml`) y diagrama de contexto (`diagramaContextoUsuario.puml`) |
 | [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Priorización por lotes (`L0`–`L3`) de los 38 casos de uso según relevancia y dependencias |
 | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) | Espacio y plantilla (`plantillaFolder/`) preparados para detallar y prototipar cada caso de uso |
-| [`docs/`](docs/README.md) | Propuesta inicial (`propuesta/`), plantilla general (`plantilla-md.md`), plantilla de actas (`sesiones/README.md`) y acceso a `AI-uso.md` |
+| [`docs/`](docs/README.md) | Propuesta inicial (`propuesta/`), actas y transcripciones (`sesiones/`) y plantillas (`plantilla-md.md`, `sesiones/README.md`, `sesiones/transcripts/README.md`) |
 | [`images/RUP/`](images/RUP/) | Diagramas exportados en `.svg`, espejo 1:1 de `RUP/` |
 | [`images/pizarras/`](images/pizarras/) | Boceto original en papel/tableta previo a PlantUML (`bocetoInicial.jpeg`) |
 | [`images/portada/`](images/portada/) | Gráficos de portada, arquitectura y estado en variantes clara y oscura |
-| [`AI-uso.md`](AI-uso.md) | Declaración del uso de inteligencia artificial en el producto y en el repositorio |
 
 </details>
 

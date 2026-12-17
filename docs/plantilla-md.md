@@ -24,12 +24,14 @@
   · 3 niveles:            usa "../../.."          -> [Inicio](../../../README.md)
   · 4 niveles:            usa "../../../.."       -> [Inicio](../../../../README.md)
   Si el archivo pertenece a RUP/ o docs/, muestra los subenlaces de esa sección entre [ ... ].
+
+  Barra de navegación superior para copiar al crear el documento (no se incluye activa en esta plantilla para que la plantilla no sea navegable):
+  <div align="right">
+
+  <sub>[Inicio](<ruta-raiz>/README.md) · [Estructura](<ruta-raiz>/ESTRUCTURA.md) · [RUP](<ruta-raiz>/RUP/README.md) · [Documentación](<ruta-raiz>/docs/README.md) · **<Nombre en barra>**</sub>
+
+  </div>
 -->
-<div align="right">
-
-<sub>[Inicio](<ruta-raiz>/README.md) · [Estructura](<ruta-raiz>/ESTRUCTURA.md) · [RUP](<ruta-raiz>/RUP/README.md) · [Documentación](<ruta-raiz>/docs/README.md) · **<Nombre en barra>**</sub>
-
-</div>
 
 # <Título del documento>
 
