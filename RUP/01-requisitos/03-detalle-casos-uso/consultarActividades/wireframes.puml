@@ -1,14 +1,21 @@
 @startsalt consultarActividades-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Actividades del plan: Patinar sobre hielo y churros</b> | [Volver al plan]}
-    ====
-    {#
-    <b>Actividad</b>            | <b>Categoría</b> | <b>Temporada</b> | <b>Coste</b> | <b>Duración</b> | <b>Estado</b>   | <b>Acción</b>
-    Patinaje sobre hielo     | Ocio             | Invierno         | 12 €         | 90 min          | ASIGNADA      | [Seleccionar]
-    Chocolate con churros    | Gastronomía      | Invierno         | 6 €          | 60 min          | ASIGNADA      | [Seleccionar]
-    Bolos en centro          | Social           | Todo el año      | 8 €          | 60 min          | PROPUESTA     | [Seleccionar]
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver al plan] }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        { <size:14><color:#0F172A><b><&list> Actividades de "Patinar sobre hielo y churros"</b></color> | . | <back:#DBEAFE><color:#1E40AF> Temporada: Invierno </color></back> }
+        <color:#475569>Consulta las actividades asignadas o propuestas y abre cualquiera para ver detalle o valorar (RN-10).</color>
+        --
+        {#
+            <b>Actividad</b>               | <b>Categoría</b> | <b>Temporada</b>                                        | <b>Coste / Dur.</b> | <b>Estado</b>                                              | <b>Acción</b>
+            <b>Patinaje sobre hielo</b>    | Ocio             | <back:#DBEAFE><color:#1E40AF> Invierno </color></back>    | 12 € · 90 min       | <back:#DCFCE7><color:#166534> ASIGNADA </color></back>    | [<&eye> Seleccionar]
+            <b>Chocolate con churros</b>   | Gastronomía      | <back:#DBEAFE><color:#1E40AF> Invierno </color></back>    | 6 € · 60 min        | <back:#DCFCE7><color:#166534> ASIGNADA </color></back>    | [<&eye> Seleccionar]
+            <b>Bolos en centro</b>         | Social           | <back:#E2E8F0><color:#334155> Todo el año </color></back> | 8 € · 60 min        | <back:#FEF3C7><color:#92400E> PROPUESTA </color></back>   | [<&eye> Seleccionar]
+        }
+        --
+        {[<&plus> Crear actividad (Promotor)] | [<&bolt> Recomendar actividad IA (Promotor)]}
     }
-    --
-    {[Crear actividad (Promotor)] | [Recomendar actividad IA (Promotor)]}
 }
 @endsalt

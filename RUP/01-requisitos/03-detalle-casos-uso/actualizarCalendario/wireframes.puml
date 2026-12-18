@@ -1,19 +1,27 @@
 @startsalt actualizarCalendario-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Actualizar Calendario</b> | [Inicio] | [Ver Calendario]}
-    ====
-    {
-        <b>Zona horaria:</b>              | ^Europe/Madrid^
-        <b>Añadir fecha ocupada (*):</b> | "22/12/2026                   "
-        <b>Motivo / nota:</b>             | "Turno de tarde               "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&calendar> Ver calendario] }
+    {/ <&home> Inicio | <&people> Grupos | <b><&calendar> Calendario</b> | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&pencil> Marcar días ocupados y zona horaria</b></color>
+        <color:#475569>Si marcas un día ocupado, el recomendador lo respetará y evitará citarte esa fecha (RN-11).</color>
+        --
+        {^"<b><&plus> Añadir nuevo bloqueo horario</b>"
+            <b>Zona horaria:</b>         | ^Europe/Madrid^
+            <b>Fecha ocupada (*):</b>    | "22/12/2026                      "
+            <b>Motivo / etiqueta:</b>   | "Turno de tarde                  "
+        }
+        .
+        {^"<b><&ban> Fechas ocupadas actualmente</b>"
+            {#
+                <b>Fecha</b>          | <b>Motivo</b>          | <b>Acción</b>
+                Dom 21/12/2026     | Compromiso familiar | [<&check> Liberar fecha]
+            }
+        }
+        --
+        {[<&check> Guardar disponibilidad] | [<&x> Cancelar]}
     }
-    <b>Fechas ocupadas actuales:</b>
-    {#
-    <b>Fecha</b>      | <b>Motivo</b>             | <b>Acción</b>
-    Dom 21/12/2026 | Compromiso familiar    | [Liberar]
-    }
-    <i>Las fechas marcadas como ocupadas bloquean inscripciones y recomendaciones IA en ese día (RN-11).</i>
-    --
-    {[Guardar disponibilidad] | [Cancelar]}
 }
 @endsalt

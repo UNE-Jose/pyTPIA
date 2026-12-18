@@ -1,12 +1,18 @@
 @startsalt unirseGrupo-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Unirse a un grupo</b> | [Inicio] | [Volver a Grupos]}
-    ====
-    {
-        <b>Código o enlace de invitación (*):</b> | "UNE-2026-AMIGOS               "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver a Grupos] }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&key> Unirse a un grupo con código o enlace (RF-20)</b></color>
+        <color:#475569>Introduce el código compartido por un administrador en WhatsApp para entrar al instante.</color>
+        --
+        {^"<b><&link-intact> Invitación directa</b>"
+            <b>Código o enlace de invitación (*):</b> | "UNE-2026-AMIGOS                 "
+        }
+        --
+        {[<&check> Unirme al grupo] | [<&x> Cancelar]}
     }
-    <i>Introduce el código compartido por el administrador del grupo (RF-20).</i>
-    --
-    {[Unirse al grupo] | [Cancelar]}
 }
 @endsalt

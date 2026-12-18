@@ -1,17 +1,24 @@
 @startsalt caracterizarUsuario-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Caracterización inicial (3–5 min)</b> | [Omitir]}
-    ====
-    <b>1. Elige hasta 3 planes que encajen contigo · 2. Reordena la propuesta de la IA</b>
-    ====
-    {#
-    <b>Selección</b> | <b>Plan ejemplo</b>                  | <b>Categoría</b> | <b>Temporada</b>  | <b>Orden IA</b>
-    [X]             | Patinar sobre hielo y churros       | Ocio / Gastro    | Invierno          | 1º (Arriba/Abajo)
-    [X]             | Cena y bolos del viernes            | Social           | Todo el año       | 2º (Arriba/Abajo)
-    [X]             | Escape Room 4 personas              | Aventura         | Todo el año       | 3º (Arriba/Abajo)
-    [ ]             | Ruta en bici por la bahía           | Deporte          | Primavera/Verano  | —
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#EDE9FE><color:#5B21B6> <&bolt> Calibración IA · 3–5 min </color></back> }
+    ==
+    {+
+        { <size:14><color:#0F172A><b><&star> ¿Qué planes van contigo? (Cold start · RF-30)</b></color> | . | [<&x> Omitir] }
+        <color:#475569>1. Elige hasta 3 quedadas favoritas · 2. Reordena la propuesta de la IA para entrenar tus gustos iniciales.</color>
+        --
+        {^"<b><&compass> Catálogo por estacionalidad (RF-25)</b>"
+            {#
+                <b>Elige</b> | <b>Plan de ejemplo</b>               | <b>Categoría</b> | <b>Temporada</b>                                | <b>Ranking IA</b>
+                [X]         | <b>Patinar sobre hielo y churros</b> | Ocio / Gastro    | <back:#DBEAFE><color:#1E40AF> Invierno </color></back> | <back:#DCFCE7><color:#166534> 1º </color></back> [^] [v]
+                [X]         | <b>Cena y bolos del viernes</b>      | Social           | <back:#E2E8F0><color:#334155> Todo el año </color></back> | <back:#DBEAFE><color:#1E40AF> 2º </color></back> [^] [v]
+                [X]         | <b>Escape Room 4 personas</b>        | Aventura         | <back:#E2E8F0><color:#334155> Todo el año </color></back> | <back:#FEF3C7><color:#92400E> 3º </color></back> [^] [v]
+                [ ]         | Ruta en bici por la bahía          | Deporte          | <back:#FEF3C7><color:#92400E> Primavera/Verano </color></back> | —
+            }
+        }
+        --
+        {[<&bolt> Solicitar sugerencia IA] | [<&check> Guardar caracterización] | [<&x> Omitir]}
     }
-    --
-    {[Solicitar sugerencia IA] | [Guardar caracterización] | [Omitir]}
 }
 @endsalt

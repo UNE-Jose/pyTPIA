@@ -1,6 +1,22 @@
 @startuml eliminarGrupo
 
 skinparam linetype polyline
+skinparam BackgroundColor #F8FAFC
+skinparam Shadowing false
+skinparam FontName "Segoe UI"
+skinparam RoundCorner 14
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #64748B
+  FontColor #0F172A
+  FontStyle bold
+}
+skinparam note {
+  BackgroundColor #FEFCE8
+  BorderColor #EAB308
+  FontColor #1E293B
+  FontSize 11
+}
 
 state GRUPOS_ABIERTO
 state GRUPO_ABIERTO

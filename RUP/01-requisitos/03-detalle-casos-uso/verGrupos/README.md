@@ -1,6 +1,6 @@
 <div align="right">
 
-<sub>[Inicio](../../../../README.md) · [Estructura](../../../../ESTRUCTURA.md) · [RUP](../../../README.md) [ [Modelo del dominio](../../../00-modelo-del-dominio/README.md) · [Actores y casos de uso](../../01-actores-casos-uso/README.md) · [Priorización](../../02-priorizar-casos-uso/README.md) · [Detalle](../README.md) [ **`verGrupos()`** ] ] · [Documentación](../../../../docs/README.md)</sub>
+<sub>[Inicio](../../../../README.md) · [Estructura](../../../../ESTRUCTURA.md) · [RUP](../../../README.md) [ [Modelo del dominio](../../../00-modelo-del-dominio/README.md) · [Actores y casos de uso](../../01-actores-casos-uso/README.md) · [Priorización](../../02-priorizar-casos-uso/README.md) · [Detalle](../README.md) [ **`verGrupos()`** ] · [Prototipo navegable](../../04-prototipo-navegable/README.md) ] · [Documentación](../../../../docs/README.md)</sub>
 
 </div>
 
@@ -54,7 +54,7 @@ Especificación y prototipado del caso de uso `verGrupos()` (lote `L1`, estado: 
 
 ## Notas de diseño y trazabilidad
 
-- **Visibilidad de longitud `0` y `1` (`RF-19`)**: sigue literalmente la propuesta del revisor en `Revision01` sección `4.1`.
+- **Visibilidad de longitud `0` y `1` (`RF-19`)**: sigue literalmente la propuesta del revisor en `Revision01` sección `4.1`. Aunque en `SESION_INICIADA` ya aparecen tus grupos de longitud `0` con acceso rápido vía `verGrupo()`, `verGrupos()` despliega el directorio completo junto con el descubrimiento de grupos de amigos (`longitud 1`), creación (`crearGrupo()`), unión por código (`unirseGrupo()`) y solicitudes (`solicitarUnirseGrupo()`).
 - **Permisos por rol**: el botón `[Eliminar]` solo aplica en el contexto de `DuenoGrupo` (`diagramaContextoDuenoGrupo.puml`).
 
 ## Referencias

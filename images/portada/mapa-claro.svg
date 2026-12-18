@@ -1,68 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Arquitectura del repositorio pyTPIA">
-  <rect x="1" y="1" width="1278" height="318" rx="18" fill="#F5F7FA" stroke="#D9DFE7" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-label="Arquitectura del repositorio pyTPIA">
+  <defs>
+    <linearGradient id="bgMapLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFBF7"/>
+      <stop offset="100%" stop-color="#FFF4EC"/>
+    </linearGradient>
+    <filter id="mapShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E293B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="1278" height="328" rx="22" fill="url(#bgMapLight)" stroke="#EFE1D4" stroke-width="1.5"/>
   <g font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif">
     <!-- Header -->
-    <text x="48" y="42" font-size="13" font-weight="700" letter-spacing="2.0" fill="#1F4E8C">ARQUITECTURA DEL REPOSITORIO · BASADA EN SDR / PYCELDA</text>
-    <text x="1232" y="42" font-size="13" text-anchor="end" fill="#5A6577">Propuesta en docs/ · Fuentes en RUP/ · Salidas SVG en images/RUP/</text>
-    <line x1="48" y1="62" x2="1232" y2="62" stroke="#D9DFE7"/>
+    <circle cx="54" cy="39" r="5" fill="#FF6B4A"/>
+    <text x="68" y="44" font-size="13" font-weight="700" letter-spacing="1.8" fill="#D94E34">ARQUITECTURA DEL REPOSITORIO · BASADA EN SDR / PYCELDA</text>
+    <text x="1232" y="44" font-size="13" text-anchor="end" fill="#64748B">Propuesta en docs/ · Fuentes en RUP/ · Salidas SVG en images/RUP/</text>
+    <line x1="48" y1="64" x2="1232" y2="64" stroke="#EFE1D4"/>
 
     <!-- Column 1: docs/ -->
-    <rect x="48" y="82" width="282" height="162" rx="12" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2"/>
-    <rect x="68" y="98" width="76" height="24" rx="12" fill="#FFEFD2"/>
-    <text x="106" y="114" font-size="12.5" font-weight="700" text-anchor="middle" fill="#8A5A00">docs/</text>
-    <text x="156" y="114" font-size="13" font-weight="600" fill="#17202E">Propuesta y apoyo</text>
-    <text x="68" y="150" font-size="12.5" fill="#3A4453">• propuesta/README.md · email.txt</text>
-    <text x="68" y="176" font-size="12.5" fill="#3A4453">• plantilla-md.md</text>
-    <text x="68" y="202" font-size="12.5" fill="#3A4453">• sesiones/revision01.md</text>
-    <text x="68" y="228" font-size="12.5" fill="#5A6577">• sesiones/transcripts/</text>
+    <rect x="48" y="84" width="282" height="168" rx="14" fill="#FFFFFF" stroke="#EFE1D4" stroke-width="1.2" filter="url(#mapShadow)"/>
+    <rect x="68" y="100" width="76" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="106" y="116" font-size="12.5" font-weight="700" text-anchor="middle" fill="#B45309">docs/</text>
+    <text x="156" y="116" font-size="13" font-weight="700" fill="#1E293B">Propuesta y apoyo</text>
+    <text x="68" y="152" font-size="12.5" fill="#334155">• propuesta/README.md · email.txt</text>
+    <text x="68" y="178" font-size="12.5" fill="#334155">• plantilla-md.md</text>
+    <text x="68" y="204" font-size="12.5" fill="#334155">• sesiones/revision01.md</text>
+    <text x="68" y="230" font-size="12.5" fill="#64748B">• sesiones/transcripts/</text>
 
-    <!-- Arrow 1: docs -> RUP -->
-    <line x1="336" y1="163" x2="378" y2="163" stroke="#8A5A00" stroke-width="2"/>
-    <polygon points="384,163 375,158 375,168" fill="#8A5A00"/>
-    <text x="358" y="150" font-size="11" font-weight="600" text-anchor="middle" fill="#8A5A00">evidencia</text>
+    <!-- Arrow 1 -->
+    <line x1="336" y1="168" x2="378" y2="168" stroke="#F59E0B" stroke-width="2.2"/>
+    <polygon points="384,168 375,163 375,173" fill="#F59E0B"/>
+    <text x="358" y="154" font-size="11" font-weight="700" text-anchor="middle" fill="#B45309">evidencia</text>
 
     <!-- Column 2: RUP/ -->
-    <rect x="386" y="82" width="482" height="162" rx="12" fill="#FFFFFF" stroke="#1F4E8C" stroke-opacity="0.45" stroke-width="1.4"/>
-    <rect x="404" y="98" width="68" height="24" rx="12" fill="#DCEAF9"/>
-    <text x="438" y="114" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1F4E8C">RUP/</text>
-    <text x="484" y="114" font-size="13" font-weight="600" fill="#17202E">Artefactos de ingeniería (.puml y .md)</text>
+    <rect x="386" y="84" width="482" height="168" rx="14" fill="#FFFFFF" stroke="#FF6B4A" stroke-opacity="0.4" stroke-width="1.4" filter="url(#mapShadow)"/>
+    <rect x="404" y="100" width="68" height="24" rx="12" fill="#FFF0E8"/>
+    <text x="438" y="116" font-size="12.5" font-weight="700" text-anchor="middle" fill="#D94E34">RUP/</text>
+    <text x="484" y="116" font-size="13" font-weight="700" fill="#1E293B">Artefactos de ingeniería (.puml y .md)</text>
 
-    <rect x="402" y="136" width="148" height="92" rx="8" fill="#F5F7FA" stroke="#D9DFE7"/>
-    <text x="476" y="158" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1F4E8C">00-modelo-del-dominio</text>
-    <text x="476" y="182" font-size="11.5" text-anchor="middle" fill="#17202E">diagramaDeClases*.puml</text>
-    <text x="476" y="202" font-size="11.5" text-anchor="middle" fill="#5A6577">Plan · Actividad (estados)</text>
-    <text x="476" y="219" font-size="11" font-weight="600" text-anchor="middle" fill="#2E6B34">v3 vigente</text>
+    <rect x="402" y="138" width="148" height="96" rx="10" fill="#FFFBF7" stroke="#EFE1D4"/>
+    <text x="476" y="160" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2B3A55">00-modelo-del-dominio</text>
+    <text x="476" y="184" font-size="11.5" text-anchor="middle" fill="#1E293B">diagramaDeClases*.puml</text>
+    <text x="476" y="204" font-size="11" text-anchor="middle" fill="#64748B">Plan · Actividad (estados)</text>
+    <text x="476" y="223" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">v3 vigente</text>
 
-    <rect x="558" y="136" width="148" height="92" rx="8" fill="#F5F7FA" stroke="#D9DFE7"/>
-    <text x="632" y="158" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1F4E8C">01-actores-casos-uso</text>
-    <text x="632" y="182" font-size="11.5" text-anchor="middle" fill="#17202E">5 bloques (41 CdU)</text>
-    <text x="632" y="202" font-size="10.5" text-anchor="middle" fill="#5A6577">Contexto Usuario</text>
-    <text x="632" y="219" font-size="11" font-weight="600" text-anchor="middle" fill="#2E6B34">hecho</text>
+    <rect x="558" y="138" width="148" height="96" rx="10" fill="#FFFBF7" stroke="#EFE1D4"/>
+    <text x="632" y="160" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2B3A55">01-actores-casos-uso</text>
+    <text x="632" y="184" font-size="11.5" text-anchor="middle" fill="#1E293B">5 bloques (48 CdU)</text>
+    <text x="632" y="204" font-size="10.5" text-anchor="middle" fill="#64748B">3 contextos por rol</text>
+    <text x="632" y="223" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">hecho</text>
 
-    <rect x="714" y="136" width="138" height="92" rx="8" fill="#F5F7FA" stroke="#D9DFE7" stroke-dasharray="4 3"/>
-    <text x="783" y="158" font-size="10.5" font-weight="700" text-anchor="middle" fill="#5A6577">03-detalle-casos-uso</text>
-    <text x="783" y="182" font-size="11.5" text-anchor="middle" fill="#5A6577">especificacion.puml</text>
-    <text x="783" y="202" font-size="11.5" text-anchor="middle" fill="#5A6577">wireframes.puml</text>
-    <text x="783" y="219" font-size="11" font-weight="600" text-anchor="middle" fill="#5A6577">preparado</text>
+    <rect x="714" y="138" width="138" height="96" rx="10" fill="#FFF4ED" stroke="#FF6B4A" stroke-opacity="0.45"/>
+    <text x="783" y="160" font-size="10.5" font-weight="700" text-anchor="middle" fill="#D94E34">03-detalle · 04-proto</text>
+    <text x="783" y="184" font-size="11.5" text-anchor="middle" fill="#1E293B">48 especificacion.puml</text>
+    <text x="783" y="204" font-size="11" text-anchor="middle" fill="#1E293B">54 Salt · 98 pantallas</text>
+    <text x="783" y="223" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">48 / 48 hecho</text>
 
-    <!-- Arrow 2: RUP <-> images -->
-    <line x1="876" y1="163" x2="918" y2="163" stroke="#2E6B34" stroke-width="2"/>
-    <polygon points="924,163 915,158 915,168" fill="#2E6B34"/>
-    <polygon points="870,163 879,158 879,168" fill="#2E6B34"/>
-    <text x="897" y="150" font-size="11" font-weight="600" text-anchor="middle" fill="#2E6B34">espejo</text>
+    <!-- Arrow 2 -->
+    <line x1="876" y1="168" x2="918" y2="168" stroke="#10B981" stroke-width="2.2"/>
+    <polygon points="924,168 915,163 915,173" fill="#10B981"/>
+    <polygon points="870,168 879,163 879,173" fill="#10B981"/>
+    <text x="897" y="154" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">espejo</text>
 
     <!-- Column 3: images/ -->
-    <rect x="926" y="82" width="306" height="162" rx="12" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2"/>
-    <rect x="946" y="98" width="84" height="24" rx="12" fill="#E1F3E4"/>
-    <text x="988" y="114" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2E6B34">images/</text>
-    <text x="1042" y="114" font-size="13" font-weight="600" fill="#17202E">Recursos visuales</text>
-    <text x="946" y="150" font-size="12.5" fill="#3A4453">• RUP/ → 10 SVG (espejo 1:1)</text>
-    <text x="946" y="176" font-size="12.5" fill="#3A4453">• pizarras/ → bocetoInicial.jpeg</text>
-    <text x="946" y="202" font-size="12.5" fill="#3A4453">• portada/ → claro y oscuro</text>
-    <text x="946" y="228" font-size="12.5" fill="#5A6577">• Sin binarios dentro de RUP/</text>
+    <rect x="926" y="84" width="306" height="168" rx="14" fill="#FFFFFF" stroke="#EFE1D4" stroke-width="1.2" filter="url(#mapShadow)"/>
+    <rect x="946" y="100" width="84" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="988" y="116" font-size="12.5" font-weight="700" text-anchor="middle" fill="#047857">images/</text>
+    <text x="1042" y="116" font-size="13" font-weight="700" fill="#1E293B">Recursos visuales</text>
+    <text x="946" y="152" font-size="12.5" fill="#334155">• RUP/ → 115 SVG (espejo 1:1)</text>
+    <text x="946" y="178" font-size="12.5" fill="#334155">• pizarras/ → bocetoInicial.jpeg</text>
+    <text x="946" y="204" font-size="12.5" fill="#334155">• portada/ → claro y oscuro</text>
+    <text x="946" y="230" font-size="12.5" fill="#64748B">• Sin binarios dentro de RUP/</text>
 
     <!-- Bottom bar -->
-    <rect x="48" y="260" width="1184" height="38" rx="10" fill="#EBEEF2" stroke="#D9DFE7"/>
-    <text x="640" y="284" font-size="13.5" font-weight="600" text-anchor="middle" fill="#17202E">Puntos de entrada:   README.md (portada)   ·   RUP/README.md (trazabilidad de 41 CdU)   ·   ESTRUCTURA.md (guía completa)</text>
+    <rect x="48" y="268" width="1184" height="40" rx="12" fill="#FFFFFF" stroke="#EFE1D4"/>
+    <text x="640" y="293" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1E293B">Puntos de entrada:   README.md (portada)   ·   RUP/README.md (trazabilidad de 48 CdU)   ·   ESTRUCTURA.md (guía completa)</text>
   </g>
 </svg>

@@ -1,15 +1,21 @@
 @startsalt crearGrupo-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Crear nuevo grupo</b> | [Inicio] | [Volver a Grupos]}
-    ====
-    {
-        <b>Nombre del grupo (*):</b> | "Amigos UNE                    "
-        <b>Orden de prioridad:</b>   | ^Disponibilidad > Distancia > Precio > Preferencias^
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver a Grupos] }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&plus> Crear un nuevo grupo de amigos</b></color>
+        <color:#475569>Define el orden de prioridades para que la IA evalúe las propuestas de este grupo con equidad 1:1.</color>
+        --
+        {^"<b><&people> Identidad y prioridad multicriterio (RN-02)</b>"
+            <b>Nombre del grupo (*):</b> | "Amigos UNE                      "
+            <b>Orden de prioridad:</b>   | ^Disponibilidad > Distancia > Precio > Preferencias^
+            <b>Descripción:</b>          | "Quedadas semanales por Santander y Cantabria     "
+        }
+        <back:#FEF3C7><color:#92400E> <&star> Al crearlo pasarás a ser DuenoGrupo (1) y se generará un código de invitación. </color></back>
+        --
+        {[<&check> Crear grupo] | [<&x> Cancelar]}
     }
-    <b>Descripción:</b>
-    "Grupo para organizar las quedadas semanales en Santander y alrededores.        "
-    <i>(*) Al crear el grupo pasarás a ser su DuenoGrupo (1) y se generará un código de invitación.</i>
-    --
-    {[Crear grupo] | [Cancelar]}
 }
 @endsalt

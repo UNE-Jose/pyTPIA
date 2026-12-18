@@ -1,14 +1,22 @@
 @startsalt invitarGrupo-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Invitar al grupo</b> · Amigos UNE | [Volver al grupo]}
-    ====
-    <b>Código actual:</b> UNE-2026-AMIGOS · <b>Enlace:</b> https://pytpia.app/g/UNE-2026
-    [Regenerar código de invitación]
-    ====
-    {
-        <b>Invitar por correo de usuario:</b> | "cotarelo@uneatlantico.es      "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#E0E7FF><color:#3730A3> AdminGrupo </color></back> }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&share> Invitar amigos a "Amigos UNE" (RF-20)</b></color>
+        --
+        {^"<b><&link-intact> Comparte el código o enlace por WhatsApp</b>"
+            <b>Código de acceso:</b> | <back:#DBEAFE><color:#1E40AF><b> UNE-2026-AMIGOS </b></color></back> | [<&reload> Regenerar código]
+            <b>Enlace directo:</b>   | https://pytpia.app/g/UNE-2026
+        }
+        .
+        {^"<b><&envelope-closed> O invita directamente por correo</b>"
+            <b>Correo del amigo:</b> | "cotarelo@uneatlantico.es        "
+        }
+        --
+        {[<&check> Enviar invitación] | [<&x> Cerrar]}
     }
-    --
-    {[Enviar invitación] | [Cerrar]}
 }
 @endsalt

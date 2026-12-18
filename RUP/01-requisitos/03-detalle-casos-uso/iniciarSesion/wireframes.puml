@@ -1,31 +1,39 @@
 @startsalt iniciarSesion-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Planificador inteligente de planes</b> | [Registrarse]}
-    ====
-    <b>Iniciar sesión</b>
-    ====
-    {
-        <b>Correo (*):</b>     | "jose.luis@uneatlantico.es     "
-        <b>Contraseña (*):</b> | "••••••••••••                  "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&person> Crear cuenta] }
+    ==
+    {+
+        <size:15><color:#0F172A><b><&account-login> ¡Bienvenido de nuevo!</b></color>
+        <color:#475569>Entra para ver las quedadas de tus grupos, confirmar asistencia y revisar recomendaciones de la IA.</color>
+        --
+        {^"<b><&lock-locked> Acceso a tu cuenta</b>"
+            <b>Correo (*):</b>     | "jose.luis@uneatlantico.es       "
+            <b>Contraseña (*):</b> | "••••••••••••                    "
+        }
+        --
+        {[<&check> Acceder al planificador]}
     }
-    --
-    {[Acceder]}
 }
 @endsalt
 
 @startsalt iniciarSesion-wireframe-error
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Planificador inteligente de planes</b> | [Registrarse]}
-    ====
-    <b>Iniciar sesión</b>
-    ====
-    <color:red><b>Error: correo o contraseña incorrectos.</b></color>
-    ====
-    {
-        <b>Correo (*):</b>     | "jose.luis@uneatlantico.es     "
-        <b>Contraseña (*):</b> | "••••••••••••                  "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&person> Crear cuenta] }
+    ==
+    {+
+        <size:15><color:#0F172A><b><&account-login> Iniciar sesión</b></color>
+        <back:#FEE2E2><color:#991B1B><b> <&warning> Error: correo o contraseña incorrectos. </b></color></back>
+        --
+        {^"<b><&lock-locked> Acceso a tu cuenta</b>"
+            <b>Correo (*):</b>     | "jose.luis@uneatlantico.es       "
+            <b>Contraseña (*):</b> | "••••••••••••                    "
+        }
+        --
+        {[<&check> Reintentar acceso]}
     }
-    --
-    {[Acceder]}
 }
 @endsalt

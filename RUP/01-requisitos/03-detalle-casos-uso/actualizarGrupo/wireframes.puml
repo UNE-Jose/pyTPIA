@@ -1,17 +1,23 @@
 @startsalt actualizarGrupo-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Actualizar grupo</b> · Amigos UNE | [Inicio] | [Volver al grupo]}
-    ====
-    {
-        <b>Nombre del grupo (*):</b> | "Amigos UNE                    "
-        <b>1º criterio IA:</b>       | ^Disponibilidad^
-        <b>2º criterio IA:</b>       | ^Distancia^
-        <b>3º criterio IA:</b>       | ^Precio^
-        <b>4º criterio IA:</b>       | ^Preferencias^
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#E0E7FF><color:#3730A3> AdminGrupo </color></back> }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&pencil> Configurar "Amigos UNE"</b></color>
+        <color:#475569>Ajusta el orden de los 4 criterios con los que la IA selecciona el mejor plan semanal (RN-02).</color>
+        --
+        {^"<b><&cog> Datos y prioridades del grupo</b>"
+            <b>Nombre (*):</b>     | "Amigos UNE                      "
+            <b>1º criterio:</b>    | ^Disponibilidad^
+            <b>2º criterio:</b>    | ^Distancia^
+            <b>3º criterio:</b>    | ^Precio^
+            <b>4º criterio:</b>    | ^Preferencias^
+            <b>Descripción:</b>    | "Quedadas semanales del equipo en Santander"
+        }
+        --
+        {[<&check> Guardar cambios] | [<&x> Cancelar]}
     }
-    <b>Descripción:</b>
-    "Quedadas semanales del equipo en Santander y alrededores.                      "
-    --
-    {[Guardar cambios] | [Cancelar]}
 }
 @endsalt

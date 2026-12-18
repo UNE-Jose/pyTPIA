@@ -1,6 +1,6 @@
 <div align="right">
 
-<sub>[Inicio](../../../../README.md) · [Estructura](../../../../ESTRUCTURA.md) · [RUP](../../../README.md) [ [Modelo del dominio](../../../00-modelo-del-dominio/README.md) · [Actores y casos de uso](../../01-actores-casos-uso/README.md) · [Priorización](../../02-priorizar-casos-uso/README.md) · [Detalle](../README.md) [ **`verGrupo()`** ] ] · [Documentación](../../../../docs/README.md)</sub>
+<sub>[Inicio](../../../../README.md) · [Estructura](../../../../ESTRUCTURA.md) · [RUP](../../../README.md) [ [Modelo del dominio](../../../00-modelo-del-dominio/README.md) · [Actores y casos de uso](../../01-actores-casos-uso/README.md) · [Priorización](../../02-priorizar-casos-uso/README.md) · [Detalle](../README.md) [ **`verGrupo()`** ] · [Prototipo navegable](../../04-prototipo-navegable/README.md) ] · [Documentación](../../../../docs/README.md)</sub>
 
 </div>
 
@@ -50,17 +50,18 @@ Especificación y prototipado del caso de uso `verGrupo()` (lote `L2`, estado: `
 
 | Paso | Interacción Actor — Sistema |
 |:-:|-|
-| 1 | `Usuario` selecciona un grupo desde `GRUPOS_ABIERTO` o retorna desde `PLAN_ABIERTO`. |
-| 2 | El sistema presenta los datos del `Grupo`, sus roles internos y el listado pasivo de planes del grupo (`D-07`), habilitando las acciones permitidas al rol del actor. |
+| 1 | `Usuario` selecciona un grupo desde `SESION_INICIADA` (`abrirInicio()`), desde `GRUPOS_ABIERTO` o retorna desde `PLAN_ABIERTO`. |
+| 2 | El sistema presenta los datos del `Grupo`, sus roles internos y el listado pasivo de planes del grupo (`D-07`), habilitando las acciones permitidas al rol del actor (incluido retorno directo a `SESION_INICIADA` vía `abrirInicio()`). |
 
 ## Notas de diseño y trazabilidad
 
 - **Eliminación de `PLANES_ABIERTO` (`D-07`, `Revision01` sección `4.2`)**: `GRUPO_ABIERTO` integra directamente los planes del grupo y el gobierno del mismo.
+- **Acceso directo desde Inicio**: coherente con `abrirInicio()`, un usuario entra directamente a cualquiera de sus grupos (`SESION_INICIADA --> GRUPO_ABIERTO : verGrupo()`) y puede volver directo a `SESION_INICIADA` (`abrirInicio()`).
 - **Separación estricta de roles**: las acciones de administración (`actualizarGrupo()`, `invitarGrupo()`, `responderSolicitudGrupo()`, `asignarAdministrador()`, `retirarAdministrador()`, `eliminarGrupo()`) solo están activas para `AdminGrupo`/`DuenoGrupo`.
 
 ## Referencias
 
-- [Diagrama de contexto de `Usuario`](../../01-actores-casos-uso/diagramaContextoUsuario.puml) — `GRUPOS_ABIERTO` / `PLAN_ABIERTO --> GRUPO_ABIERTO : verGrupo()`
+- [Diagrama de contexto de `Usuario`](../../01-actores-casos-uso/diagramaContextoUsuario.puml) — `SESION_INICIADA` / `GRUPOS_ABIERTO` / `PLAN_ABIERTO --> GRUPO_ABIERTO : verGrupo()` y `GRUPO_ABIERTO --> SESION_INICIADA : abrirInicio()`
 - [Diagrama de contexto de `DuenoGrupo`](../../01-actores-casos-uso/diagramaContextoDuenoGrupo.puml) — acciones de gobierno sobre `GRUPO_ABIERTO`
 - [Revision01](../../../../docs/sesiones/revision01.md) — sección `4.2` y decisión `D-07`
 

@@ -1,15 +1,20 @@
 @startsalt recomendarActividad-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Recomendar actividad por IA</b> · Plan de diciembre | [Volver al listado]}
-    ====
-    <b>Temporada detectada (RF-25):</b> Invierno · <b>Presupuesto margen restante:</b> 10 €
-    ====
-    {#
-    <b>Sugerencia IA</b>           | <b>Temporada</b> | <b>Coste</b> | <b>Motivo (RN-10, RNF-01)</b>                                | <b>Acción</b>
-    Chocolate con churros Áliva   | Invierno         | 6 €          | Afinidad 9.2/10 en quedadas invernales pasadas            | [Añadir al plan]
-    Mercadillo navideño centro    | Invierno         | 0 €          | Cercano al Palacio de Deportes, gratuito                  | [Añadir al plan]
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> | [<&arrow-left> Volver] }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        { <size:14><color:#0F172A><b><&bolt> Ideas de actividad sugeridas por IA</b></color> | <back:#DBEAFE><color:#1E40AF> Invierno · RF-25 </color></back> | <back:#DCFCE7><color:#166534> Margen: 10 € </color></back> }
+        <color:#475569>Sugerencias filtradas por temporada, presupuesto restante y valoraciones históricas (RN-10).</color>
+        --
+        {#
+            <b>Sugerencia IA</b>                | <b>Temporada</b>                                     | <b>Coste</b> | <b>Motivo (RN-10, RNF-01)</b>                         | <b>Acción</b>
+            <b>Chocolate con churros Áliva</b> | <back:#DBEAFE><color:#1E40AF> Invierno </color></back> | 6 €          | Afinidad 9.2/10 en quedadas invernales pasadas     | [<&plus> Añadir al plan]
+            <b>Mercadillo navideño centro</b>    | <back:#DBEAFE><color:#1E40AF> Invierno </color></back> | 0 €          | Junto al Palacio de Deportes, gratuito             | [<&plus> Añadir al plan]
+        }
+        --
+        {[<&x> Cancelar]}
     }
-    --
-    {[Cancelar]}
 }
 @endsalt

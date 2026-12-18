@@ -1,12 +1,19 @@
 @startsalt unirsePlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Unirse al plan</b> · Cena y bolos del viernes | [Volver al grupo]}
-    ====
-    <b>Estado del plan:</b> RECOMENDADO · <b>Fecha:</b> Sáb 20/12 · 21:00–00:00
-    <b>Disponibilidad en tu Calendario:</b> <color:green>Libre</color>
-    ====
-    <b>Asistentes actuales (5):</b> José Luis, Alejandro, Cotarelo, Daniel, Laura
-    --
-    {[Confirmar adhesión al plan] | [Ver calendario]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&calendar> Ver calendario] | [<&arrow-left> Volver al grupo] }
+    ==
+    {+
+        { <size:14><color:#0F172A><b><&plus> Apuntarse a "Cena y bolos del viernes"</b></color> | <back:#DBEAFE><color:#1E40AF> RECOMENDADO </color></back> }
+        --
+        {^"<b><&calendar> Comprobación automática en tu Calendario</b>"
+            <b>Fecha del plan:</b>      | Sáb 20/12 · 21:00–00:00
+            <b>Tu disponibilidad:</b>   | <back:#DCFCE7><color:#166534> <&check> Libre todo el tramo (RN-11) </color></back>
+            <b>Amigos ya apuntados:</b>| José Luis, Alejandro, Cotarelo, Daniel, Laura (5)
+        }
+        --
+        {[<&check> Unirme a esta quedada]}
+    }
 }
 @endsalt

@@ -1,13 +1,18 @@
 @startsalt solicitarUnirseGrupo-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Solicitar acceso a grupo</b> | [Inicio] | [Volver a Grupos]}
-    ====
-    <b>Grupo seleccionado (longitud 1):</b> Senderismo Cantabria
-    <b>Amigos en común:</b> Alejandro de la Peña, Cotarelo
-    ====
-    <b>Mensaje opcional para los administradores:</b>
-    "¡Hola! Me apunto a las salidas de fin de semana con Alejandro.        "
-    --
-    {[Enviar solicitud] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver a Grupos] }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&people> Solicitar acceso al grupo "Senderismo Cantabria" (RF-19)</b></color>
+        <back:#DBEAFE><color:#1E40AF> Longitud 1 · Amigos en común: Alejandro de la Peña, Cotarelo </color></back>
+        --
+        {^"<b><&comment-square> Mensaje para los administradores</b>"
+            <b>Nota opcional:</b> | "¡Hola! Me apunto a las salidas del finde con Alejandro."
+        }
+        --
+        {[<&check> Enviar solicitud] | [<&x> Cancelar]}
+    }
 }
 @endsalt

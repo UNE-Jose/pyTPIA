@@ -1,12 +1,19 @@
 @startsalt confirmarAsistencia-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Confirmar asistencia</b> · Patinar sobre hielo y churros}
-    ====
-    <b>Fecha:</b> Vie 19/12 · 18:00–21:00 · <b>Confirmados actualmente:</b> 3 de 4 mínimo
-    <b>Tu estado en el plan:</b> Adherido (pendiente de confirmación final)
-    ====
-    <color:green>Al confirmar tu asistencia se alcanzará el mínimo requerido (4/4 · RN-07).</color>
-    --
-    {[Confirmar mi asistencia]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver al plan] }
+    ==
+    {+
+        { <size:14><color:#0F172A><b><&check> Confirmar tu asistencia · Patinar sobre hielo y churros</b></color> | <back:#DBEAFE><color:#1E40AF> RF-26 </color></back> }
+        --
+        {^"<b><&people> Estado de confirmación del grupo</b>"
+            <b>Fecha y hora:</b>     | Vie 19/12 · 18:00–21:00
+            <b>Confirmados hoy:</b>  | 3 de 4 mínimo requerido
+            <b>Impacto:</b>          | <back:#DCFCE7><color:#166534> Con tu confirmación se alcanza el mínimo (4/4 · RN-07) </color></back>
+        }
+        --
+        {[<&check> Confirmar mi asistencia definitiva]}
+    }
 }
 @endsalt

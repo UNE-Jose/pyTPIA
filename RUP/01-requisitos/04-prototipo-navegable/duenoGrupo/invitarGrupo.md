@@ -1,0 +1,17 @@
+<div align="right">
+
+<sub>[Inicio](../../../../README.md) · [Estructura](../../../../ESTRUCTURA.md) · [RUP](../../../README.md) [ [Modelo del dominio](../../../00-modelo-del-dominio/README.md) · [Actores y casos de uso](../../01-actores-casos-uso/README.md) · [Priorización](../../02-priorizar-casos-uso/README.md) · [Detalle](../../03-detalle-casos-uso/README.md) · [Prototipo navegable](../README.md) [ [**Dueño de grupo**](iniciarSesion.md) · `invitarGrupo()` ([Ficha](../../03-detalle-casos-uso/invitarGrupo/README.md)) ] ] · [Documentación](../../../../docs/README.md)</sub>
+
+</div>
+
+# Dueño de grupo · `invitarGrupo()`
+
+<div align="center">
+
+![Wireframe de `invitarGrupo()`](../../../../images/RUP/01-requisitos/03-detalle-casos-uso/invitarGrupo/wireframe.svg)
+
+| Botón / acción | Caso de uso |
+|-|-|
+| [**Volver al inicio**](abrirInicio.md) | <sub>`abrirInicio()`</sub> |
+
+</div>

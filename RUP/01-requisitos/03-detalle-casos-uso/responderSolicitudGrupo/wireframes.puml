@@ -1,13 +1,20 @@
 @startsalt responderSolicitudGrupo-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Solicitudes pendientes</b> · Amigos UNE | [Volver al grupo]}
-    ====
-    {#
-    <b>Usuario</b>          | <b>Amigos en común</b> | <b>Mensaje</b>                              | <b>Decisión</b>
-    Daniel Gómez           | Alejandro, José Luis  | "¡Buenas! ¿Me hacéis hueco para el finde?" | [Aceptar] | [Rechazar]
-    Laura Martínez         | Cotarelo              | "Hola, soy compañera de clase"             | [Aceptar] | [Rechazar]
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#E0E7FF><color:#3730A3> AdminGrupo </color></back> }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&inbox> Solicitudes de acceso · "Amigos UNE"</b></color>
+        <color:#475569>Acepta o rechaza a amigos que descubrieron el grupo desde longitud 1 (RF-19).</color>
+        --
+        {#
+            <b>Solicitante</b>        | <b>Amigos en común</b> | <b>Mensaje</b>                              | <b>Decisión</b>
+            <b>Daniel Gómez</b>      | Alejandro, José Luis  | "¡Buenas! ¿Me hacéis hueco para el finde?" | [<&check> Aceptar] | [<&x> Rechazar]
+            <b>Laura Martínez</b>    | Cotarelo              | "Hola, soy compañera de clase"             | [<&check> Aceptar] | [<&x> Rechazar]
+        }
+        --
+        {[<&arrow-left> Volver al grupo]}
     }
-    --
-    {[Volver]}
 }
 @endsalt

@@ -1,11 +1,17 @@
 @startsalt salirsePlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Salirse del plan</b> · Escape Room 4 personas}
-    ====
-    <color:DarkOrange><b>¿Seguro que deseas desapuntarte de este plan?</b></color>
-    Este plan requiere un mínimo estricto de <b>4 asistentes</b> (actualmente hay 4).
-    Al darte de baja se liberará tu Calendario y saltará un aviso al promotor (RN-09).
-    --
-    {[Confirmar baja] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver al plan] }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&minus> Darse de baja de "Escape Room 4 personas"</b></color>
+        --
+        <back:#FEF3C7><color:#92400E><b> <&warning> Atención (RN-09): este plan tiene mínimo estricto de 4 personas. </b></color></back>
+        Actualmente sois exactamente 4 confirmados. Si te das de baja se liberará tu Calendario,
+        pero saltará una alarma al Promotor para valorar si posponer el plan (RF-29).
+        --
+        {[<&check> Confirmar baja] | [<&x> Cancelar]}
+    }
 }
 @endsalt

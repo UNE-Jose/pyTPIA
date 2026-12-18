@@ -1,6 +1,6 @@
 <div align="right">
 
-<sub>[Inicio](../README.md) · [Estructura](../ESTRUCTURA.md) · [RUP](../RUP/README.md) · **Documentación** [ [Propuesta inicial](propuesta/README.md) · [Revision01](sesiones/revision01.md) ]</sub>
+<sub>[Inicio](../README.md) · [Estructura](../ESTRUCTURA.md) · [RUP](../RUP/README.md) · **Documentación** [ [Propuesta inicial](propuesta/README.md) · [Revision01](sesiones/revision01.md) · [Scripts](scripts/README.md) ]</sub>
 
 </div>
 
@@ -15,6 +15,7 @@ Material de origen, actas, transcripciones y plantillas que acompañan a los art
 | **Propuesta inicial** | Correo del equipo (`email.txt`) | Planteamiento del planificador inteligente de planes entre amigos con IA: criterios (disponibilidad, distancia, precio, preferencias), explicabilidad, valoraciones y aprendizaje; requisitos (`RF-01`–`RF-18`, `RNF-01`–`RNF-04`, `RN-01`–`RN-06`), decisiones (`D-01`–`D-05`) y dudas abiertas | [📄 Leer](propuesta/README.md) | [✉️ `email.txt`](propuesta/email.txt) |
 | **Boceto inicial** | Pizarra (`bocetoInicial.jpeg`) | Primer modelo conceptual del dominio (6 entidades) y diagrama inicial de actores (`UsuarioNoRegistrado`, `Usuario`, `Tiempo`) con 28 casos de uso | [📐 Ver modelado](../RUP/00-modelo-del-dominio/README.md) | [🖼️ Ver boceto](../images/pizarras/bocetoInicial.jpeg) |
 | **Revision01** | 16/12/2026 (`21:46`) | Revisión técnica RUP: visibilidad de grupos longitud 1, eliminación de `Día` del dominio, `promotor`, estacionalidad, `confirmarAsistencia()`, `cancelarPlan()`, `posponerPlan()`, mínimos con alerta, valoración contextual y `caracterizarUsuario()` (`RF-19`–`RF-31`, `RN-07`–`RN-12`, `D-06`–`D-11`) | [📄 Leer](sesiones/revision01.md) | [🎙️ transcript](sesiones/transcripts/revision01.md) |
+| **Scripts generadores** | Utilidades de soporte | Generación automática en [`RUP/01-requisitos/04-prototipo-navegable/`](../RUP/01-requisitos/04-prototipo-navegable/README.md) desde los diagramas de contexto y Salt | [⚙️ Ver scripts](scripts/README.md) | [🧭 Ir al prototipo en RUP](../RUP/01-requisitos/04-prototipo-navegable/README.md) |
 
 ## Plantillas y convenciones
 

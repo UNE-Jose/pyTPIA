@@ -1,11 +1,16 @@
 @startsalt eliminarGrupo-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Eliminar grupo</b> · Amigos UNE}
-    ====
-    <color:DarkOrange><b>¿Seguro que deseas eliminar permanentemente el grupo "Amigos UNE"?</b></color>
-    Solo el dueño del grupo puede realizar esta acción. Se perderán sus planes
-    pendientes y se liberarán esas fechas en el calendario de los 7 miembros.
-    --
-    {[Confirmar eliminación] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FEF3C7><color:#92400E> <&star> DuenoGrupo (1) </color></back> }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&trash> Eliminar grupo "Amigos UNE"</b></color>
+        --
+        <back:#FEE2E2><color:#991B1B><b> <&warning> Acción exclusiva del dueño (1): se disolverá el grupo para los 7 miembros. </b></color></back>
+        Se eliminarán los planes pendientes del grupo y se liberarán esas fechas en los calendarios.
+        --
+        {[<&trash> Confirmar eliminación] | [<&x> Cancelar]}
+    }
 }
 @endsalt

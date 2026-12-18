@@ -1,14 +1,19 @@
 @startsalt retirarAdministrador-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Retirar administrador</b> · Amigos UNE | [Volver al grupo]}
-    ====
-    <b>Administradores actuales delegados:</b>
-    {#
-    <b>Administrador</b>      | <b>Rol resultante</b> | <b>Acción</b>
-    Alejandro de la Peña   | Usuario             | [Retirar administrador]
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FEF3C7><color:#92400E> <&star> DuenoGrupo (1) </color></back> }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&ban> Retirar permisos de AdminGrupo · "Amigos UNE"</b></color>
+        <color:#475569>El miembro conservará su pertenencia al grupo con permisos estándar de Usuario.</color>
+        --
+        {#
+            <b>Administrador</b>        | <b>Rol resultante</b>                                      | <b>Acción</b>
+            <b>Alejandro de la Peña</b> | <back:#E2E8F0><color:#334155> Usuario </color></back>   | [<&x> Retirar administrador]
+        }
+        --
+        {[<&x> Cancelar]}
     }
-    <i>El DuenoGrupo (José Luis de la Asunción) no puede retirarse a sí mismo.</i>
-    --
-    {[Cancelar]}
 }
 @endsalt

@@ -1,31 +1,42 @@
 @startsalt recomendarPlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Recomendación multicriterio IA</b> · Amigos UNE | [Volver al grupo]}
-    ====
-    <b>Plan recomendado:</b> Cena y bolos del viernes (tipo: mejor_plan) · <b>Fecha óptima:</b> Sáb 20/12 · 21:00–00:00
-    <b>Criterio aplicado (equidad 100% · RN-01):</b> Disponibilidad > Distancia > Precio > Preferencias
-    ====
-    {#
-    <b>Criterio</b>          | <b>Puntuación</b> | <b>Motivo calculado (RNF-01)</b>
-    1. Disponibilidad     | 9.5 / 10       | Pueden asistir 6 de 7 miembros (Cotarelo libre desde las 20:30)
-    2. Distancia          | 8.8 / 10       | Centro Santander, media de 2.1 km desde ubicaciones habituales
-    3. Precio             | 8.5 / 10       | Coste estimado 19 €, dentro del máximo de todo el grupo (20–30 €)
-    4. Preferencias       | 8.6 / 10       | Alta afinidad con valoraciones previas de bolos y cena informal
-    <b>GLOBAL</b>          | <b>8.9 / 10</b> | <b>Opción más equilibrada del grupo</b>
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> | [<&arrow-left> Volver al grupo] }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        { <size:15><color:#0F172A><b><&bolt> Recomendación IA para "Amigos UNE"</b></color> | <back:#DBEAFE><color:#1E40AF> Puntuación global: 8.9 / 10 </color></back> }
+        <color:#475569>Plan ganador: <b>Cena y bolos del viernes</b> · Sáb 20/12 · 21:00–00:00 · Equidad grupal 1:1 (RN-01).</color>
+        --
+        {^"<b><&star> Explicación transparente de la IA (RNF-01)</b>"
+            {#
+                <b>Criterio (orden grupo)</b> | <b>Nota</b>                                                 | <b>Por qué encaja con tus amigos</b>
+                1. Disponibilidad            | <back:#DCFCE7><color:#166534> 9.5 / 10 </color></back> | Libres 6 de 7 miembros (Cotarelo disponible desde las 20:30)
+                2. Distancia                 | <back:#DCFCE7><color:#166534> 8.8 / 10 </color></back> | Centro Santander, media de 2.1 km desde vuestras casas
+                3. Precio                    | <back:#DBEAFE><color:#1E40AF> 8.5 / 10 </color></back> | ~19 € / amigo, dentro de todos los topes (20–30 €)
+                4. Preferencias              | <back:#DBEAFE><color:#1E40AF> 8.6 / 10 </color></back> | Coincide con altas valoraciones previas en bolos y cena
+            }
+        }
+        --
+        {[<&eye> Abrir plan recomendado] | [<&bolt> Generar nuevo plan IA] | [<&check> Confirmar plan]}
     }
-    --
-    {[Abrir plan recomendado] | [Generar nuevo plan IA] | [Confirmar plan]}
 }
 @endsalt
 
 @startsalt recomendarPlan-wireframe-sin-compatibilidad
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Recomendación multicriterio IA</b> · Amigos UNE | [Volver al grupo]}
-    ====
-    <color:red><b>No se encontró ninguna franja compatible para recomendar esta semana.</b></color>
-    Todos los candidatos tienen fechas marcadas como ocupadas en el Calendario (RN-11)
-    o superan el presupuesto máximo del grupo.
-    --
-    {[Volver al grupo]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver al grupo] }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&bolt> Recomendación IA · "Amigos UNE"</b></color>
+        --
+        <back:#FEE2E2><color:#991B1B><b> <&warning> No hay ninguna franja compatible esta semana. </b></color></back>
+        Las propuestas actuales coinciden con días ocupados en vuestro Calendario (RN-11)
+        o superan el presupuesto máximo de algún miembro del grupo.
+        --
+        {[<&arrow-left> Volver al grupo]}
+    }
 }
 @endsalt

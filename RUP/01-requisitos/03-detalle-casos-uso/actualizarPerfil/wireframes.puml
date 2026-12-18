@@ -1,15 +1,21 @@
 @startsalt actualizarPerfil-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Editar perfil</b> | [Inicio]}
-    ====
-    {
-        <b>Nombre (*):</b>             | "José Luis de la Asunción       "
-        <b>Ubicación habitual (*):</b> | "Santander · Cuatro Caminos     "
-        <b>Presupuesto máximo (€):</b> | "30                             "
-        <b>Preferencias:</b>           | "Ocio invernal, Cine, Bolos     "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver al perfil] }
+    {/ <&home> Inicio | <&people> Grupos | <&calendar> Calendario | <b><&person> Perfil</b> }
+    {+
+        <size:14><color:#0F172A><b><&pencil> Editar mis datos y presupuesto</b></color>
+        <color:#475569>Mantén al día tu zona habitual y tope de gasto para las recomendaciones de grupo (RN-05).</color>
+        --
+        {^"<b><&person> Datos editables</b>"
+            <b>Nombre (*):</b>             | "José Luis de la Asunción        "
+            <b>Ubicación habitual (*):</b> | "Santander · Cuatro Caminos      "
+            <b>Presupuesto máximo (€):</b> | "30                              "
+            <b>Preferencias generales:</b> | "Ocio invernal, Cine, Bolos      "
+        }
+        --
+        {[<&check> Guardar cambios] | [<&x> Cancelar]}
     }
-    <i>(*) Campos obligatorios</i>
-    --
-    {[Guardar cambios] | [Cancelar]}
 }
 @endsalt

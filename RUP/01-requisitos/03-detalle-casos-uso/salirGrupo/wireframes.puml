@@ -1,11 +1,16 @@
 @startsalt salirGrupo-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Salir del grupo</b> · Compañeros Carrera}
-    ====
-    <color:DarkOrange><b>¿Seguro que quieres abandonar este grupo?</b></color>
-    Dejarás de ver los planes propuestos y se cancelará tu asistencia
-    en los planes futuros del grupo.
-    --
-    {[Confirmar salida] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver al grupo] }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&account-logout> Salir del grupo "Compis Carrera"</b></color>
+        --
+        <back:#FEF3C7><color:#92400E><b> <&warning> ¿Seguro que quieres abandonar este grupo de amigos? </b></color></back>
+        Dejarás de ver sus quedadas y se cancelará tu plaza en los planes pendientes del grupo.
+        --
+        {[<&check> Confirmar salida] | [<&x> Cancelar]}
+    }
 }
 @endsalt

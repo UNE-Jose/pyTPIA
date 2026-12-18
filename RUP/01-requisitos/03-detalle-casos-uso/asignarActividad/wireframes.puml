@@ -1,10 +1,17 @@
 @startsalt asignarActividad-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Asignar actividad al plan</b> · Bolos en centro}
-    ====
-    <b>Estado actual:</b> PROPUESTA · <b>Plan destino:</b> Cena y bolos del viernes (PROPUESTO)
-    <b>Acción de ciclo de vida (Opción A):</b> PROPUESTA → ASIGNADA
-    --
-    {[Confirmar asignación al plan] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&check> Asignar actividad al plan</b></color>
+        --
+        {^"<b><&list> Bolos en centro → Cena y bolos del viernes</b>"
+            <b>Transición (Opción A):</b> | <back:#FEF3C7><color:#92400E> PROPUESTA </color></back>  --&gt;  <back:#DCFCE7><color:#166534> ASIGNADA </color></back>
+        }
+        --
+        {[<&check> Confirmar asignación] | [<&x> Cancelar]}
+    }
 }
 @endsalt

@@ -1,38 +1,46 @@
 @startsalt registrarUsuario-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Planificador inteligente de planes</b> | [Iniciar sesión]}
-    ====
-    <b>Crear cuenta de usuario</b>
-    ====
-    {
-        <b>Nombre completo (*):</b>    | "Alejandro de la Peña          "
-        <b>Correo (*):</b>             | "alejandro@uneatlantico.es     "
-        <b>Contraseña (*):</b>         | "••••••••••••                  "
-        <b>Ubicación habitual (*):</b> | "Santander · Centro            "
-        <b>Presupuesto máximo (€):</b> | "25                            "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&account-login> Iniciar sesión] }
+    ==
+    {+
+        { <size:15><color:#0F172A><b><&person> Únete y organiza quedadas con tus amigos</b></color> | <back:#DBEAFE><color:#1E40AF> Nuevo usuario </color></back> }
+        <color:#475569>Configura tu perfil base para que el recomendador IA encuentre planes que encajen contigo y tu grupo.</color>
+        --
+        {^"<b><&info> Tus datos de cuenta y preferencias base</b>"
+            <b>Nombre completo (*):</b>    | "Alejandro de la Peña            "
+            <b>Correo (*):</b>             | "alejandro@uneatlantico.es       "
+            <b>Contraseña (*):</b>         | "••••••••••••                    "
+            <b>Ubicación habitual (*):</b> | "Santander · Centro              "
+            <b>Presupuesto máximo (€):</b> | "25                              "
+        }
+        <back:#EFF6FF><color:#1E3A8A> <&calendar> Tu Calendario personal (1:1) se creará automáticamente. Tras el alta podrás calibrar gustos. </color></back>
+        --
+        {[<&check> Confirmar registro] | [<&x> Cancelar]}
     }
-    <i>(*) Campos obligatorios. Al crear la cuenta se inicializa tu Calendario personal.</i>
-    --
-    {[Confirmar registro] | [Cancelar]}
 }
 @endsalt
 
 @startsalt registrarUsuario-wireframe-error
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Planificador inteligente de planes</b> | [Iniciar sesión]}
-    ====
-    <b>Crear cuenta de usuario</b>
-    ====
-    <color:red><b>Error: el correo indicado ya pertenece a una cuenta registrada.</b></color>
-    ====
-    {
-        <b>Nombre completo (*):</b>    | "Alejandro de la Peña          "
-        <b>Correo (*):</b>             | "alejandro@uneatlantico.es     "
-        <b>Contraseña (*):</b>         | "••••••••••••                  "
-        <b>Ubicación habitual (*):</b> | "Santander · Centro            "
-        <b>Presupuesto máximo (€):</b> | "25                            "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&account-login> Iniciar sesión] }
+    ==
+    {+
+        <size:15><color:#0F172A><b><&person> Crear cuenta de usuario</b></color>
+        <back:#FEE2E2><color:#991B1B><b> <&warning> Error: el correo indicado ya pertenece a una cuenta registrada. </b></color></back>
+        --
+        {^"<b><&info> Tus datos de cuenta y preferencias base</b>"
+            <b>Nombre completo (*):</b>    | "Alejandro de la Peña            "
+            <b>Correo (*):</b>             | "alejandro@uneatlantico.es       "
+            <b>Contraseña (*):</b>         | "••••••••••••                    "
+            <b>Ubicación habitual (*):</b> | "Santander · Centro              "
+            <b>Presupuesto máximo (€):</b> | "25                              "
+        }
+        --
+        {[<&check> Reintentar registro] | [<&x> Cancelar]}
     }
-    --
-    {[Confirmar registro] | [Cancelar]}
 }
 @endsalt

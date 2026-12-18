@@ -1,12 +1,20 @@
 @startsalt seleccionarActividad-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Patinaje sobre hielo</b> | [Consultar actividades] | [Valorar actividad]}
-    ====
-    <b>Plan:</b> Patinar sobre hielo y churros · <b>Estado:</b> ASIGNADA (en ACTIVIDAD ACTIVA)
-    <b>Categoría:</b> Ocio deportivo · <b>Estacionalidad:</b> Invierno (RF-25)
-    <b>Ubicación:</b> Palacio de Deportes · <b>Coste aprox.:</b> 12 € · <b>Duración:</b> 90 min
-    <b>Origen:</b> miembro
-    --
-    {[Editar (Promotor)] | [Desasignar (Promotor)] | [Eliminar (Promotor)]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Consultar actividades] }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        { <size:15><color:#0F172A><b><&star> Patinaje sobre hielo</b></color> | <back:#DCFCE7><color:#166534> ASIGNADA </color></back> | <back:#DBEAFE><color:#1E40AF> Invierno (RF-25) </color></back> }
+        --
+        {^"<b><&info> Ficha de la actividad en el plan</b>"
+            <b>Plan padre:</b>    | Patinar sobre hielo y churros
+            <b>Categoría:</b>     | Ocio deportivo
+            <b>Ubicación:</b>     | <&map-marker> Palacio de Deportes de Santander
+            <b>Coste / Dur.:</b>  | <b>12 €</b> · 90 minutos · Origen: miembro
+        }
+        --
+        {[<&star> Valorar actividad] | [<&pencil> Editar (Promotor)] | [<&arrow-bottom> Desasignar (Promotor)] | [<&trash> Eliminar (Promotor)]}
+    }
 }
 @endsalt

@@ -1,10 +1,16 @@
 @startsalt eliminarActividad-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Eliminar actividad</b> · Bolos en centro}
-    ====
-    <color:DarkOrange><b>¿Seguro que deseas eliminar esta actividad del plan?</b></color>
-    El borrado es directo y definitivo (Opción A · sin estado DESCARTADA).
-    --
-    {[Confirmar eliminación] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&trash> Eliminar actividad · Bolos en centro</b></color>
+        --
+        <back:#FEE2E2><color:#991B1B><b> <&warning> Borrado directo y definitivo (Opción A · sin estado DESCARTADA). </b></color></back>
+        Disponible mientras el plan no esté EN CURSO ni REALIZADO.
+        --
+        {[<&trash> Confirmar eliminación] | [<&x> Cancelar]}
+    }
 }
 @endsalt

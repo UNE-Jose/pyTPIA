@@ -1,16 +1,22 @@
 @startsalt editarActividad-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Editar actividad (Promotor)</b> · Chocolate con churros}
-    ====
-    {
-        <b>Nombre (*):</b>            | "Chocolate con churros        "
-        <b>Categoría (*):</b>         | "Gastronomía                  "
-        <b>Estacionalidad (*):</b>    | ^Invierno^
-        <b>Ubicación (*):</b>         | "Santander · Chocolatería Áliva"
-        <b>Coste aprox. (€):</b>      | "7                            "
-        <b>Duración estimada (min):</b>| "45                          "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&pencil> Editar actividad · Chocolate con churros</b></color>
+        --
+        {^"<b><&list> Campos editables (ACTIVIDAD ACTIVA)</b>"
+            <b>Nombre (*):</b>            | "Chocolate con churros           "
+            <b>Categoría (*):</b>         | "Gastronomía                     "
+            <b>Estacionalidad (*):</b>    | ^Invierno^
+            <b>Ubicación (*):</b>         | "Santander · Chocolatería Áliva  "
+            <b>Coste aprox. (€):</b>      | "7                               "
+            <b>Duración estimada (min):</b>| "45                             "
+        }
+        --
+        {[<&check> Guardar cambios] | [<&x> Cancelar]}
     }
-    --
-    {[Guardar cambios] | [Cancelar]}
 }
 @endsalt

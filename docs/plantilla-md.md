@@ -23,12 +23,14 @@
   · 2 niveles:            usa "../.."             -> [Inicio](../../README.md)
   · 3 niveles:            usa "../../.."          -> [Inicio](../../../README.md)
   · 4 niveles:            usa "../../../.."       -> [Inicio](../../../../README.md)
-  Si el archivo pertenece a RUP/ o docs/, muestra los subenlaces de esa sección entre [ ... ].
+  Si el archivo pertenece a RUP/ o docs/, muestra los subenlaces de esa sección entre [ ... ]:
+  · Dentro de RUP/:           RUP [ [Modelo del dominio](...) · [Actores y casos de uso](...) · [Priorización](...) · [Detalle](...) · [Prototipo navegable](...) ]
+  · Dentro de docs/:          Documentación [ [Propuesta inicial](...) · [Revision01](...) · [Scripts](...) ]
 
   Barra de navegación superior para copiar al crear el documento (no se incluye activa en esta plantilla para que la plantilla no sea navegable):
   <div align="right">
 
-  <sub>[Inicio](<ruta-raiz>/README.md) · [Estructura](<ruta-raiz>/ESTRUCTURA.md) · [RUP](<ruta-raiz>/RUP/README.md) · [Documentación](<ruta-raiz>/docs/README.md) · **<Nombre en barra>**</sub>
+  <sub>[Inicio](<ruta-raiz>/README.md) · [Estructura](<ruta-raiz>/ESTRUCTURA.md) · [RUP](<ruta-raiz>/RUP/README.md) · [Documentación](<ruta-raiz>/docs/README.md) [ **<Nombre en barra>** ]</sub>
 
   </div>
 -->

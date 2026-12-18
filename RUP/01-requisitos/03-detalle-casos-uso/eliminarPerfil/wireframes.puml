@@ -1,23 +1,34 @@
 @startsalt eliminarPerfil-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Eliminar perfil</b> · José Luis de la Asunción}
-    ====
-    <color:DarkOrange><b>¿Seguro que deseas eliminar definitivamente tu cuenta?</b></color>
-    Se eliminarán tu perfil, calendario personal, preferencias e historial de participación.
-    Esta acción no se puede deshacer.
-    --
-    {[Confirmar eliminación] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver al perfil] }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&trash> Eliminar cuenta · José Luis de la Asunción</b></color>
+        --
+        <back:#FEE2E2><color:#991B1B><b> <&warning> Acción irreversible: se eliminarán tu cuenta, calendario y preferencias. </b></color></back>
+        Se dará de baja tu asistencia a las quedadas pendientes y desaparecerá tu historial.
+        --
+        {[<&trash> Confirmar eliminación] | [<&x> Cancelar]}
+    }
 }
 @endsalt
 
 @startsalt eliminarPerfil-wireframe-bloqueada
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Eliminar perfil</b> · José Luis de la Asunción | [Inicio]}
-    ====
-    <color:red><b>No es posible eliminar la cuenta en este momento.</b></color>
-    Eres el dueño (`1`) de al menos un grupo activo con otros miembros ("Amigos UNE").
-    Elimina primero esos grupos desde su gestión antes de dar de baja la cuenta.
-    --
-    {[Volver al perfil]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&home> Inicio] }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&trash> Eliminar cuenta · José Luis de la Asunción</b></color>
+        --
+        <back:#FEE2E2><color:#991B1B><b> <&ban> Bloqueado: eres DueñoGrupo (1) de "Amigos UNE" (7 miembros). </b></color></back>
+        Un grupo activo no puede quedar sin dueño. Elimina primero tus grupos con
+        otros integrantes desde [Grupos] antes de cerrar tu cuenta.
+        --
+        {[<&arrow-left> Volver al perfil]}
+    }
 }
 @endsalt

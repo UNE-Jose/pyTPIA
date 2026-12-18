@@ -14,7 +14,7 @@
   Barra de navegación superior para copiar al crear el transcript (no se incluye activa en esta plantilla para que la plantilla no sea navegable):
   <div align="right">
 
-  <sub>[Inicio](../../../README.md) · [Estructura](../../../ESTRUCTURA.md) · [RUP](../../../RUP/README.md) · [Documentación](../../README.md) [ [Propuesta inicial](../../propuesta/README.md) · [<RevisionNN / SesionNN>](../<archivo>.md) [ **transcript** ] ]</sub>
+  <sub>[Inicio](../../../README.md) · [Estructura](../../../ESTRUCTURA.md) · [RUP](../../../RUP/README.md) · [Documentación](../../README.md) [ [Propuesta inicial](../../propuesta/README.md) · [<RevisionNN / SesionNN>](../<archivo>.md) [ **transcript** ] · [Scripts](../../scripts/README.md) ]</sub>
 
   </div>
 -->

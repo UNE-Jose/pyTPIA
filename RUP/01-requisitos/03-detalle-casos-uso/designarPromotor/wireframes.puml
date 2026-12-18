@@ -1,15 +1,22 @@
 @startsalt designarPromotor-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Designar copromotor</b> · Patinar sobre hielo y churros}
-    ====
-    <b>Promotores actuales:</b> José Luis de la Asunción
-    <b>Miembros del grupo elegibles (RF-22):</b>
-    {#
-    <b>Miembro</b>              | <b>Estado en el plan</b> | <b>Acción</b>
-    Alejandro de la Peña     | Asistente confirmado   | [Designar promotor]
-    Cotarelo                 | Adherido               | [Designar promotor]
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&person> Designar copromotor · Patinar sobre hielo y churros</b></color>
+        <color:#475569>Comparte la organización del plan con otros amigos del grupo para editar o gestionar actividades (RF-22).</color>
+        --
+        {^"<b><&people> Miembros del grupo elegibles</b>"
+            {#
+                <b>Amigo</b>                | <b>Estado actual</b>                                           | <b>Acción</b>
+                <b>Alejandro de la Peña</b> | <back:#DCFCE7><color:#166534> Confirmado </color></back>    | [<&check> Designar promotor]
+                <b>Cotarelo</b>             | <back:#DBEAFE><color:#1E40AF> Adherido </color></back>      | [<&check> Designar promotor]
+            }
+        }
+        --
+        {[<&x> Cancelar]}
     }
-    --
-    {[Cancelar]}
 }
 @endsalt

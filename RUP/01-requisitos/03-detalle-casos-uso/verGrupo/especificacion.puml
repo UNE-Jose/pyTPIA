@@ -1,10 +1,32 @@
 @startuml verGrupo
 
 skinparam linetype polyline
+skinparam BackgroundColor #F8FAFC
+skinparam Shadowing false
+skinparam FontName "Segoe UI"
+skinparam RoundCorner 14
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #64748B
+  FontColor #0F172A
+  FontStyle bold
+}
+skinparam note {
+  BackgroundColor #FEFCE8
+  BorderColor #EAB308
+  FontColor #1E293B
+  FontSize 11
+}
 
+state SESION_INICIADA
 state GRUPOS_ABIERTO
 state PLAN_ABIERTO
 state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+SESION_INICIADA -[#green]-> verGrupo
+note on link
+<b>Usuario</b> selecciona uno de sus Grupos desde Inicio
+end note
 
 GRUPOS_ABIERTO -[#green]-> verGrupo
 note on link
@@ -23,7 +45,7 @@ state verGrupo as "verGrupo()" {
     <b>Sistema</b> muestra nombre, descripción, código de invitación (si procede),
     ordenPrioridad, miembros (roles DuenoGrupo/AdminGrupo/Usuario) y
     listado pasivo de planes del Grupo (consultarPlanes())
-    <b>Sistema</b> permite solicitar crearPlan(), consultarPlan(), salirGrupo(), verGrupos()
+    <b>Sistema</b> permite solicitar abrirInicio(), crearPlan(), consultarPlan(), salirGrupo(), verGrupos()
     y acciones de gobierno según rol (AdminGrupo/DuenoGrupo) o recomendarPlan() [Promotor]
     end note
 }

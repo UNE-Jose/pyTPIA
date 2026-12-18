@@ -1,17 +1,22 @@
 @startsalt verCalendario-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Mi Calendario</b> | [Inicio] | [Actualizar disponibilidad]}
-    ====
-    <b>Zona horaria:</b> Europe/Madrid · Diciembre 2026
-    ====
-    {#
-    <b>Fecha</b>      | <b>Franja</b>    | <b>Estado</b>          | <b>Plan / Motivo</b>              | <b>Acción</b>
-    Vie 19/12/2026 | 18:00–21:00   | Ocupado (Plan)      | Patinar sobre hielo y churros     | [Consultar plan]
-    Sáb 20/12/2026 | 21:00–00:00   | Tentativo (IA)      | Cena y bolos del viernes          | [Consultar plan]
-    Dom 21/12/2026 | Todo el día   | Ocupado (Manual)    | Compromiso familiar               | —
-    Lun 22/12/2026 | Libre         | Disponible          | —                                 | —
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&home> Inicio] }
+    {/ <&home> Inicio | <&people> Grupos | <b><&calendar> Calendario</b> | <&person> Perfil }
+    {+
+        { <size:14><color:#0F172A><b><&calendar> Tu Calendario · Diciembre 2026</b></color> | . | <back:#DBEAFE><color:#1E40AF> Europe/Madrid </color></back> | [<&pencil> Actualizar disponibilidad] }
+        <color:#475569>La IA cruza tu calendario con el de tus amigos sin usar Día aparte (RF-24, RN-11).</color>
+        --
+        {^"<b><&clock> Agenda de quedadas y bloqueos personales</b>"
+            {#
+                <b>Fecha</b>          | <b>Franja</b>    | <b>Disponibilidad</b>                                  | <b>Plan / Motivo</b>            | <b>Acción</b>
+                <b>Vie 19/12/2026</b> | 18:00–21:00   | <back:#DCFCE7><color:#166534> Plan confirmado </color></back> | Patinar sobre hielo y churros | [<&eye> Consultar plan]
+                <b>Sáb 20/12/2026</b> | 21:00–00:00   | <back:#DBEAFE><color:#1E40AF> Plan recomendado </color></back>| Cena y bolos del viernes      | [<&eye> Consultar plan]
+                <b>Dom 21/12/2026</b> | Todo el día   | <back:#FEE2E2><color:#991B1B> Ocupado (RN-11) </color></back>| Compromiso familiar           | —
+                <b>Lun 22/12/2026</b> | Libre         | <back:#DCFCE7><color:#166534> Libre todo el día </color></back>| Disponible para quedadas    | —
+            }
+        }
     }
-    --
-    <i>Los planes creados y las fechas marcadas como ocupadas se reflejan directamente en Calendario (RF-24, RN-11).</i>
 }
 @endsalt

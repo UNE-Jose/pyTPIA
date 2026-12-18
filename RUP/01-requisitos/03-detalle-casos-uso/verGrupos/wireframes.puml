@@ -1,18 +1,27 @@
 @startsalt verGrupos-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Grupos</b> | [Inicio] | [Crear grupo] | [Unirse por código]}
-    ====
-    <b>Mis grupos (longitud 0)</b>
-    {#
-    <b>Grupo</b>              | <b>Rol</b>        | <b>Miembros</b> | <b>Prioridad IA</b>            | <b>Acciones</b>
-    Amigos UNE              | DuenoGrupo     | 7            | Disp > Dist > Prec > Pref   | [Ver grupo] | [Eliminar]
-    Compañeros Carrera      | Usuario        | 5            | Disp > Prec > Dist > Pref   | [Ver grupo]
-    }
-    ====
-    <b>Grupos de tus amigos (longitud 1 · RF-19)</b>
-    {#
-    <b>Grupo</b>              | <b>Amigos en común</b> | <b>Miembros</b> | <b>Estado</b>    | <b>Acción</b>
-    Senderismo Cantabria    | Alejandro, Cotarelo   | 9            | Abierto        | [Solicitar unirse]
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&home> Inicio] }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        { <size:14><color:#0F172A><b><&people> Tus grupos y círculos cercanos</b></color> | . | [<&plus> Crear grupo] | [<&key> Unirse por código] }
+        <color:#475569>Visualiza tus grupos (longitud 0) y descubre los grupos donde están tus amigos (longitud 1 · RF-19).</color>
+        --
+        {^"<b><&star> Mis grupos (longitud 0)</b>"
+            {#
+                <b>Grupo</b>         | <b>Tu rol</b>                                           | <b>Amigos</b> | <b>Prioridad IA</b>            | <b>Acciones</b>
+                <b>Amigos UNE</b>     | <back:#FEF3C7><color:#92400E> DuenoGrupo </color></back>| 7 miembros     | Disp > Dist > Prec > Pref   | [<&eye> Ver grupo] | [<&trash> Eliminar]
+                <b>Compis Carrera</b> | <back:#E2E8F0><color:#334155> Usuario </color></back>   | 5 miembros     | Disp > Prec > Dist > Pref   | [<&eye> Ver grupo]
+            }
+        }
+        .
+        {^"<b><&compass> Grupos de tus amigos (longitud 1 · RF-19)</b>"
+            {#
+                <b>Grupo</b>                | <b>Amigos en común</b> | <b>Miembros</b> | <b>Acción</b>
+                <b>Senderismo Cantabria</b>  | Alejandro, Cotarelo   | 9 miembros     | [<&plus> Solicitar unirse]
+            }
+        }
     }
 }
 @endsalt

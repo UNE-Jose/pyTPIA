@@ -1,14 +1,21 @@
 @startsalt abrirPerfil-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Mi Perfil</b> · José Luis de la Asunción | [Inicio]}
-    ====
-    <b>Nombre:</b> José Luis de la Asunción
-    <b>Correo:</b> jose.luis@uneatlantico.es
-    <b>Ubicación habitual:</b> Santander · El Sardinero
-    <b>Presupuesto máximo:</b> 25 €
-    ====
-    <b>Preferencias calibradas:</b> Ocio invernal, Bolos, Escape Room, Gastronomía informal
-    --
-    {[Actualizar perfil] | [Resetear intereses] | [Eliminar perfil]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&home> Inicio] }
+    {/ <&home> Inicio | <&people> Grupos | <&calendar> Calendario | <b><&person> Perfil</b> }
+    {+
+        { <size:14><color:#0F172A><b><&person> José Luis de la Asunción</b></color> | . | <back:#DCFCE7><color:#166534> Perfil calibrado </color></back> }
+        <color:#475569>Estos datos ayudan a que el recomendador elija sitios cercanos y dentro de tu presupuesto.</color>
+        --
+        {^"<b><&info> Ficha personal y restricciones</b>"
+            <b>Correo electrónico:</b>   | jose.luis@uneatlantico.es
+            <b>Ubicación habitual:</b>   | <&map-marker> Santander · El Sardinero
+            <b>Presupuesto máximo:</b>   | <b>25 €</b> por plan
+            <b>Gustos calibrados:</b>    | <back:#DBEAFE><color:#1E40AF> Ocio invernal </color></back>  <back:#DCFCE7><color:#166534> Bolos </color></back>  <back:#FEF3C7><color:#92400E> Escape Room </color></back>  <back:#EDE9FE><color:#5B21B6> Gastro </color></back>
+        }
+        --
+        {[<&pencil> Actualizar perfil] | [<&reload> Resetear intereses] | [<&trash> Eliminar perfil]}
+    }
 }
 @endsalt

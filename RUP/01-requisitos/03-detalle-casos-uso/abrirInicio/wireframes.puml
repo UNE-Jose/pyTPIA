@@ -1,15 +1,30 @@
 @startsalt abrirInicio-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Inicio</b> | [Grupos] | [Calendario] | [Perfil] | [Cerrar sesión]}
-    ====
-    <b>Hola, José Luis · Tus planes activos y próximos</b>
-    {#
-    <b>Plan</b>                              | <b>Grupo</b>         | <b>Fecha y hora</b>     | <b>Estado</b>    | <b>Acción</b>
-    Patinar sobre hielo y churros          | Amigos UNE         | Vie 19/12 · 18:00     | CONFIRMADO     | [Consultar plan]
-    Cena y bolos del viernes               | Amigos UNE         | Sáb 20/12 · 21:00     | RECOMENDADO    | [Consultar plan]
-    Escape Room 4 personas                 | Compañeros Carrera | Dom 21/12 · 17:30     | PROPUESTO      | [Consultar plan]
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#DCFCE7><color:#166534> JL · José Luis </color></back> | [<&account-logout> Cerrar sesión] }
+    {/ <b><&home> Inicio</b> | <&people> Grupos | <&calendar> Calendario | <&person> Perfil }
+    {+
+        { <size:14><color:#0F172A><b><&star> ¡Hola, José Luis! Tus grupos y planes de esta semana</b></color> | . | <back:#DBEAFE><color:#1E40AF> 2 grupos · 3 quedadas </color></back> }
+        <color:#475569>Accede directamente a tus grupos (longitud 0) o entra en los planes donde estás unido (RF-21).</color>
+        --
+        {^"<b><&people> Tus grupos de amigos</b>"
+            {#
+                <b>Grupo</b>         | <b>Tu rol</b>                                           | <b>Miembros</b> | <b>Prioridad IA</b>          | <b>Acción</b>
+                <b>Amigos UNE</b>     | <back:#FEF3C7><color:#92400E> DuenoGrupo </color></back>| 7 amigos       | Disp > Dist > Prec > Pref | [<&eye> Ver grupo]
+                <b>Compis Carrera</b> | <back:#E2E8F0><color:#334155> Usuario </color></back>   | 5 amigos       | Disp > Prec > Dist > Pref | [<&eye> Ver grupo]
+            }
+        }
+        .
+        {^"<b><&calendar> Próximas quedadas con amigos</b>"
+            {#
+                <b>Plan</b>                                | <b>Grupo</b>          | <b>Cuándo</b>         | <b>Asistentes</b> | <b>Estado</b>                                            | <b>Acción</b>
+                <b>Patinar sobre hielo y churros</b>       | Amigos UNE          | Vie 19/12 · 18:00  | 5 / 7 amigos      | <back:#DCFCE7><color:#166534> CONFIRMADO </color></back> | [<&eye> Consultar plan]
+                <b>Cena y bolos del viernes</b>            | Amigos UNE          | Sáb 20/12 · 21:00  | 6 / 7 amigos      | <back:#DBEAFE><color:#1E40AF> RECOMENDADO </color></back>| [<&eye> Consultar plan]
+                <b>Escape Room 4 personas</b>              | Compis Carrera      | Dom 21/12 · 17:30  | 3 / 5 amigos      | <back:#FEF3C7><color:#92400E> PROPUESTO </color></back>  | [<&eye> Consultar plan]
+            }
+        }
+        <back:#EFF6FF><color:#1E3A8A> <&info> Para crear un grupo, unirte por código o descubrir grupos de longitud 1, abre [Grupos]. </color></back>
     }
-    --
-    <i>Mostrando planes en los que te has unido (RF-21). Para crear o descubrir nuevos planes, entra en [Grupos].</i>
 }
 @endsalt

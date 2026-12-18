@@ -1,16 +1,20 @@
 @startsalt valorarPlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Valorar plan realizado</b> · Patinar sobre hielo y churros}
-    ====
-    <b>Estado del plan:</b> REALIZADO · <b>Fecha:</b> Vie 19/12/2026
-    ====
-    {
-        <b>Valoración global del plan (1–5) (*):</b> | ^5 · Excelente^
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#EDE9FE><color:#5B21B6> REALIZADO </color></back> }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&star> ¿Qué tal salió "Patinar sobre hielo y churros"?</b></color>
+        <color:#475569>Tu valoración posterior entrena a la IA para recomendar mejores planes futuros (RF-15, RF-16).</color>
+        --
+        {^"<b><&thumb-up> Valoración global del plan (RN-03)</b>"
+            <b>Puntuación global (1–5) (*):</b> | ^5 · ¡Planazo!^
+            <b>¿Qué te pareció en conjunto?:</b> | "Gran ambiente y el horario encajó para los 6 amigos."
+        }
+        <back:#EFF6FF><color:#1E3A8A> <&info> Puedes valorar también cada actividad por separado en [Consultar actividades] (RN-10). </color></back>
+        --
+        {[<&check> Guardar valoración] | [<&x> Cancelar]}
     }
-    <b>Comentario sobre el plan en conjunto:</b>
-    "Plan perfecto para invierno, el horario encajó para los 6 asistentes.      "
-    <i>También puedes valorar cada actividad individualmente desde [Consultar actividades] (RN-10).</i>
-    --
-    {[Guardar valoración] | [Cancelar]}
 }
 @endsalt

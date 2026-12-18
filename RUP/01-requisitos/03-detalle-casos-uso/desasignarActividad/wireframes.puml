@@ -1,10 +1,18 @@
 @startsalt desasignarActividad-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Desasignar actividad</b> · Bolos en centro}
-    ====
-    <b>Estado actual:</b> ASIGNADA · <b>Plan:</b> Cena y bolos del viernes (PROPUESTO)
-    <i>La actividad volverá a estado PROPUESTA (Opción A) sin eliminarse del catálogo del plan.</i>
-    --
-    {[Confirmar vuelta a PROPUESTA] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&arrow-bottom> Desasignar actividad sin borrarla</b></color>
+        --
+        {^"<b><&list> Bolos en centro · Plan editable</b>"
+            <b>Transición (Opción A):</b> | <back:#DCFCE7><color:#166534> ASIGNADA </color></back>  --&gt;  <back:#FEF3C7><color:#92400E> PROPUESTA </color></back>
+            <i>La actividad seguirá disponible en el listado por si queréis recuperarla después.</i>
+        }
+        --
+        {[<&check> Devolver a PROPUESTA] | [<&x> Cancelar]}
+    }
 }
 @endsalt

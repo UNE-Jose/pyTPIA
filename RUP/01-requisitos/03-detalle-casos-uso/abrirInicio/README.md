@@ -1,6 +1,6 @@
 <div align="right">
 
-<sub>[Inicio](../../../../README.md) · [Estructura](../../../../ESTRUCTURA.md) · [RUP](../../../README.md) [ [Modelo del dominio](../../../00-modelo-del-dominio/README.md) · [Actores y casos de uso](../../01-actores-casos-uso/README.md) · [Priorización](../../02-priorizar-casos-uso/README.md) · [Detalle](../README.md) [ **`abrirInicio()`** ] ] · [Documentación](../../../../docs/README.md)</sub>
+<sub>[Inicio](../../../../README.md) · [Estructura](../../../../ESTRUCTURA.md) · [RUP](../../../README.md) [ [Modelo del dominio](../../../00-modelo-del-dominio/README.md) · [Actores y casos de uso](../../01-actores-casos-uso/README.md) · [Priorización](../../02-priorizar-casos-uso/README.md) · [Detalle](../README.md) [ **`abrirInicio()`** ] · [Prototipo navegable](../../04-prototipo-navegable/README.md) ] · [Documentación](../../../../docs/README.md)</sub>
 
 </div>
 
@@ -37,7 +37,7 @@ Especificación y prototipado del caso de uso `abrirInicio()` (lote `L0`, estado
 | Atributo | Valor |
 |-|-|
 | **Actor** | `Usuario` (heredado por `AdminGrupo`, `DuenoGrupo` y `Promotor`) |
-| **Objetivo** | Mostrar el panel principal (`SESION_INICIADA`) con los accesos de navegación y el listado personal de planes unidos (`RF-21`) |
+| **Objetivo** | Mostrar el panel principal (`SESION_INICIADA`) con los accesos de navegación, tus grupos propios (`longitud 0`) y el listado personal de planes unidos (`RF-21`) |
 | **Tipo** | Primario, esencial |
 | **Nivel** | Subfunción |
 
@@ -49,13 +49,13 @@ Especificación y prototipado del caso de uso `abrirInicio()` (lote `L0`, estado
 
 | Paso | Interacción Actor — Sistema |
 |:-:|-|
-| 1 | `Usuario` solicita volver al inicio desde `PERFIL_ABIERTO`, `GRUPOS_ABIERTO`, `CALENDARIO_ABIERTO` o `PLAN_ABIERTO` (o aterriza tras `iniciarSesion()`). |
-| 2 | El sistema carga el panel `SESION_INICIADA` mostrando de forma pasiva la lista personal de planes unidos (`consultarPlanes()` implícito) y los accesos directos permitidos. |
+| 1 | `Usuario` solicita volver al inicio desde `PERFIL_ABIERTO`, `GRUPOS_ABIERTO`, `GRUPO_ABIERTO`, `CALENDARIO_ABIERTO` o `PLAN_ABIERTO` (o aterriza tras `iniciarSesion()`). |
+| 2 | El sistema carga el panel `SESION_INICIADA` mostrando tus grupos propios (`verGrupo()` directo en cada fila), el listado pasivo de planes unidos (`consultarPlanes()` implícito) y los accesos directos permitidos. |
 
 ## Notas de diseño y trazabilidad
 
-- **Hub sin auto-bucles (`SDR` / `pyCelda`)**: `SESION_INICIADA` no tiene auto-bucles; `consultarPlanes()` se muestra pasivamente al cargar la vista (`RF-21`, `D-07`) y el usuario abre cada fila con `consultarPlan()`.
-- **Botones estrictamente alineados**: solo muestra `Perfil`, `Grupos`, `Calendario`, `Cerrar sesión` y `Consultar plan` sobre cada fila.
+- **Hub sin auto-bucles (`SDR` / `pyCelda`)**: `SESION_INICIADA` no tiene auto-bucles; presenta directamente tus grupos propios (`longitud 0`) y tus planes unidos (`RF-21`, `D-07`), permitiendo abrir un grupo con `verGrupo()`, un plan con `consultarPlan()`, o expandir el catálogo completo (incluidos grupos de longitud `1`) con `verGrupos()`.
+- **Botones estrictamente alineados**: solo muestra `Perfil`, `Grupos`, `Calendario`, `Cerrar sesión`, `Ver grupo` sobre cada grupo y `Consultar plan` sobre cada fila de plan.
 
 ## Referencias
 

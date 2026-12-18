@@ -1,6 +1,6 @@
 <div align="right">
 
-<sub>[Inicio](../README.md) · [Estructura](../ESTRUCTURA.md) · **RUP** [ [Modelo del dominio](00-modelo-del-dominio/README.md) · [Actores y casos de uso](01-requisitos/01-actores-casos-uso/README.md) · [Priorización](01-requisitos/02-priorizar-casos-uso/README.md) · [Detalle](01-requisitos/03-detalle-casos-uso/README.md) ] · [Documentación](../docs/README.md)</sub>
+<sub>[Inicio](../README.md) · [Estructura](../ESTRUCTURA.md) · **RUP** [ [Modelo del dominio](00-modelo-del-dominio/README.md) · [Actores y casos de uso](01-requisitos/01-actores-casos-uso/README.md) · [Priorización](01-requisitos/02-priorizar-casos-uso/README.md) · [Detalle](01-requisitos/03-detalle-casos-uso/README.md) · [Prototipo navegable](01-requisitos/04-prototipo-navegable/README.md) ] · [Documentación](../docs/README.md)</sub>
 
 </div>
 
@@ -21,12 +21,12 @@ Página concentradora de los artefactos de ingeniería del proyecto **pyTPIA**, 
 
 <div align="center">
 
-| Modelo del dominio | Actores y casos de uso | Contexto | Priorización | Detalle y prototipado | Fases posteriores |
+| Modelo del dominio | Actores y casos de uso | Contexto | Priorización | Detalle y prototipado | Prototipo navegable |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| [Modelo del dominio (v3)](00-modelo-del-dominio/README.md) | [Perfil](01-requisitos/01-actores-casos-uso/README.md#bloque-perfil) | [Contexto (`Usuario`)](01-requisitos/01-actores-casos-uso/README.md#usuario) | [Priorización de casos de uso](01-requisitos/02-priorizar-casos-uso/README.md) | [Catálogo detallado (48 CdU)](01-requisitos/03-detalle-casos-uso/README.md) | Análisis *(pendiente)* |
-| [Estados de Plan](00-modelo-del-dominio/estados-entidades/plan.puml) | [Grupos](01-requisitos/01-actores-casos-uso/README.md#bloque-grupos) | [Contexto (`DuenoGrupo`)](01-requisitos/01-actores-casos-uso/README.md#dueño-de-grupo-duenogrupo) | — | — | Diseño *(pendiente)* |
-| [Estados de Actividad](00-modelo-del-dominio/estados-entidades/actividad.puml) | [Tiempo](01-requisitos/01-actores-casos-uso/README.md#bloque-tiempo) | [Contexto (`Promotor`)](01-requisitos/01-actores-casos-uso/README.md#promotor-promotor) | — | — | Desarrollo *(pendiente)* |
-| [Diagrama de objetos (ejemplo)](00-modelo-del-dominio/README.md#diagrama-de-objetos) | [Planes](01-requisitos/01-actores-casos-uso/README.md#bloque-planes) | — | — | — | — |
+| [Modelo del dominio (v3)](00-modelo-del-dominio/README.md) | [Perfil](01-requisitos/01-actores-casos-uso/README.md#bloque-perfil) | [Contexto (`Usuario`)](01-requisitos/01-actores-casos-uso/README.md#usuario) | [Priorización de casos de uso](01-requisitos/02-priorizar-casos-uso/README.md) | [Catálogo detallado (48 CdU)](01-requisitos/03-detalle-casos-uso/README.md) | [`Usuario`](01-requisitos/04-prototipo-navegable/usuario/iniciarSesion.md) |
+| [Estados de Plan](00-modelo-del-dominio/estados-entidades/plan.puml) | [Grupos](01-requisitos/01-actores-casos-uso/README.md#bloque-grupos) | [Contexto (`DuenoGrupo`)](01-requisitos/01-actores-casos-uso/README.md#dueño-de-grupo-duenogrupo) | — | — | [`DuenoGrupo`](01-requisitos/04-prototipo-navegable/duenoGrupo/iniciarSesion.md) |
+| [Estados de Actividad](00-modelo-del-dominio/estados-entidades/actividad.puml) | [Tiempo](01-requisitos/01-actores-casos-uso/README.md#bloque-tiempo) | [Contexto (`Promotor`)](01-requisitos/01-actores-casos-uso/README.md#promotor-promotor) | — | — | [`Promotor`](01-requisitos/04-prototipo-navegable/promotor/iniciarSesion.md) |
+| [Diagrama de objetos (ejemplo)](00-modelo-del-dominio/README.md#diagrama-de-objetos) | [Planes](01-requisitos/01-actores-casos-uso/README.md#bloque-planes) | — | — | — | [Índice completo](01-requisitos/04-prototipo-navegable/README.md) |
 | — | [Actividades](01-requisitos/01-actores-casos-uso/README.md#bloque-actividades) | — | — | — | — |
 
 </div>
@@ -41,6 +41,7 @@ Página concentradora de los artefactos de ingeniería del proyecto **pyTPIA**, 
 | [`01-requisitos/01-actores-casos-uso/`](01-requisitos/01-actores-casos-uso/README.md) | Actores, casos de uso y diagramas de contexto | ✅ | 5 diagramas de casos de uso (48 CdU) y 3 diagramas de contexto (`Usuario`, `DuenoGrupo`, `Promotor`) |
 | [`01-requisitos/02-priorizar-casos-uso/`](01-requisitos/02-priorizar-casos-uso/README.md) | Priorización de casos de uso | ✅ | Lotes `L0`–`L3` para los 48 casos de uso según relevancia y dependencias |
 | [`01-requisitos/03-detalle-casos-uso/`](01-requisitos/03-detalle-casos-uso/README.md) | Detalle y prototipado de casos de uso | ✅ | 48 carpetas con `especificacion.puml`, `wireframes.puml`, `README.md` y SVG exportados |
+| [`01-requisitos/04-prototipo-navegable/`](01-requisitos/04-prototipo-navegable/README.md) | Prototipo navegable interactivo | ✅ | 98 pantallas Markdown enlazadas por rol (`Usuario`, `DuenoGrupo`, `Promotor`) y estado de contexto |
 
 </div>
 

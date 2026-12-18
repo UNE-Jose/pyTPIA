@@ -1,11 +1,16 @@
 @startsalt cancelarPlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Cancelar convocatoria del plan</b> · Cena y bolos del viernes}
-    ====
-    <color:DarkOrange><b>El plan pasará a SIN PLANIFICAR y se retirará del Calendario.</b></color>
-    El plan y sus actividades asignadas se conservarán en el grupo por si queréis
-    reprogramarlo en otra fecha mediante [Editar plan] o [Posponer plan].
-    --
-    {[Confirmar paso a Sin planificar] | [Volver atrás]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&ban> Cancelar convocatoria · Cena y bolos del viernes</b></color>
+        --
+        <back:#FEF3C7><color:#92400E><b> <&info> El plan pasará a SIN PLANIFICAR y se liberará del Calendario (RF-28). </b></color></back>
+        No se borrará: conservará sus actividades y podréis recuperarlo cuando encontréis nueva fecha.
+        --
+        {[<&check> Pasar a SIN PLANIFICAR] | [<&x> Volver atrás]}
+    }
 }
 @endsalt

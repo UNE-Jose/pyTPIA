@@ -1,9 +1,26 @@
 @startuml abrirInicio
 
 skinparam linetype polyline
+skinparam BackgroundColor #F8FAFC
+skinparam Shadowing false
+skinparam FontName "Segoe UI"
+skinparam RoundCorner 14
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #64748B
+  FontColor #0F172A
+  FontStyle bold
+}
+skinparam note {
+  BackgroundColor #FEFCE8
+  BorderColor #EAB308
+  FontColor #1E293B
+  FontSize 11
+}
 
 state PERFIL_ABIERTO
 state GRUPOS_ABIERTO
+state GRUPO_ABIERTO
 state CALENDARIO_ABIERTO
 state PLAN_ABIERTO
 state SESION_INICIADA_SALIDA as "SESION_INICIADA"
@@ -14,6 +31,11 @@ note on link
 end note
 
 GRUPOS_ABIERTO -[#green]-> abrirInicio
+note on link
+<b>Usuario</b> solicita abrir Inicio
+end note
+
+GRUPO_ABIERTO -[#green]-> abrirInicio
 note on link
 <b>Usuario</b> solicita abrir Inicio
 end note
@@ -33,9 +55,11 @@ state abrirInicio as "abrirInicio()" {
     [*] -[#green]-> [*]
     note on link
     <b>Sistema</b> presenta barra principal con accesos a Perfil, Grupos, Calendario y Cerrar sesión
+    <b>Sistema</b> visualiza listado de grupos propios (longitud 0) con acceso directo a verGrupo()
     <b>Sistema</b> visualiza listado personal de planes en los que el Usuario participa (consultarPlanes())
     <b>Sistema</b> permite solicitar abrir Perfil (abrirPerfil()), ver Grupos (verGrupos()),
-    ver Calendario (verCalendario()), consultar un Plan concreto (consultarPlan()) o cerrar sesión (cerrarSesion())
+    ver un Grupo concreto (verGrupo()), ver Calendario (verCalendario()),
+    consultar un Plan concreto (consultarPlan()) o cerrar sesión (cerrarSesion())
     end note
 }
 

@@ -1,6 +1,6 @@
 <div align="right">
 
-<sub>[Inicio](README.md) · **Estructura del repositorio** · [RUP](RUP/README.md) · [Documentación](docs/README.md)</sub>
+<sub>[Inicio](README.md) · **Estructura** · [RUP](RUP/README.md) · [Documentación](docs/README.md)</sub>
 
 </div>
 
@@ -40,7 +40,7 @@ pyTPIA/
 ├── .gitattributes                                # Configuración de GitHub Linguist (*.md y *.puml)
 │
 ├── RUP/                                          # Artefactos de ingeniería organizados por disciplina RUP
-│   ├── README.md                                 # Concentrador de fases y matriz de trazabilidad (41 CdU)
+│   ├── README.md                                 # Concentrador de fases y matriz de trazabilidad (48 CdU)
 │   ├── 00-modelo-del-dominio/                    # Modelado del dominio
 │   │   ├── README.md                             # Explicación del modelo v3, estados, objetos y decisiones
 │   │   ├── diagramaDeClases.puml                 # Diagrama de clases (sin atributos)
@@ -57,12 +57,20 @@ pyTPIA/
 │       │   ├── actoresCasosUsoTiempo.puml        # Casos de uso del bloque Tiempo (Calendario)
 │       │   ├── actoresCasosUsoPlanes.puml        # Casos de uso del bloque Planes
 │       │   ├── actoresCasosUsoActividades.puml   # Casos de uso del bloque Actividades
-│       │   └── diagramaContextoUsuario.puml      # Diagrama de contexto del actor Usuario
+│       │   ├── diagramaContextoUsuario.puml      # Diagrama de contexto del actor Usuario
+│       │   ├── diagramaContextoDuenoGrupo.puml   # Diagrama de contexto del actor DuenoGrupo
+│       │   └── diagramaContextoPromotor.puml     # Diagrama de contexto del actor Promotor
 │       ├── 02-priorizar-casos-uso/               # Priorización por lotes (L0–L3)
-│       │   └── README.md                         # Criterios y clasificación de los 41 CdU
-│       └── 03-detalle-casos-uso/                 # Detalle y prototipado (pendiente de iniciar)
-│           ├── README.md                         # Convenciones y catálogo preparado de los 41 CdU
-│           └── plantillaFolder/                  # Plantilla base (README.md, especificacion.puml, wireframes.puml)
+│       │   └── README.md                         # Criterios y clasificación de los 48 CdU
+│       ├── 03-detalle-casos-uso/                 # Detalle y prototipado (48/48 completados)
+│       │   ├── README.md                         # Convenciones y catálogo de los 48 CdU
+│       │   ├── plantillaFolder/                  # Plantilla base (README.md, especificacion.puml, wireframes.puml)
+│       │   └── <casoUso>/                        # 48 carpetas con especificación y wireframes Salt
+│       └── 04-prototipo-navegable/               # Prototipo interactivo por rol y estado de contexto
+│           ├── README.md                         # Índice de recorridos por actor (`Usuario`, `DuenoGrupo`, `Promotor`)
+│           ├── usuario/                          # 27 pantallas enlazadas del rol Usuario
+│           ├── duenoGrupo/                       # 32 pantallas enlazadas del rol DuenoGrupo
+│           └── promotor/                         # 39 pantallas enlazadas del rol Promotor
 │
 ├── docs/                                         # Documentación de apoyo fuera de RUP
 │   ├── README.md                                 # Índice de documentación, propuesta y sesiones
@@ -70,6 +78,10 @@ pyTPIA/
 │   ├── propuesta/                                # Origen de la idea del proyecto
 │   │   ├── README.md                             # Análisis estructurado de requisitos, dudas y glosario
 │   │   └── email.txt                             # Texto original del correo de propuesta
+│   ├── scripts/                                  # Generadores auxiliares del prototipo navegable
+│   │   ├── README.md                             # Manual de uso y regeneración del prototipo
+│   │   ├── generar_mockup_navegable.ps1          # Generador PowerShell de pantallas por rol
+│   │   └── generar_mockup_navegable.py           # Versión Python equivalente del generador
 │   └── sesiones/                                 # Actas y transcripciones de revisiones y reuniones
 │       ├── README.md                             # Plantilla oficial para nuevas actas (`sesionNN.md` / `revisionNN.md`)
 │       ├── revision01.md                         # Acta de la primera revisión técnica RUP (16/12/2026)
@@ -96,13 +108,17 @@ pyTPIA/
         │       ├── plan.svg
         │       └── actividad.svg
         └── 01-requisitos/
-            └── 01-actores-casos-uso/
-                ├── actoresCasosUsoPerfil.svg
-                ├── actoresCasosUsoGrupos.svg
-                ├── actoresCasosUsoTiempo.svg
-                ├── actoresCasosUsoPlanes.svg
-                ├── actoresCasosUsoActividades.svg
-                └── diagramaContextoUsuario.svg
+            ├── 01-actores-casos-uso/
+            │   ├── actoresCasosUsoPerfil.svg
+            │   ├── actoresCasosUsoGrupos.svg
+            │   ├── actoresCasosUsoTiempo.svg
+            │   ├── actoresCasosUsoPlanes.svg
+            │   ├── actoresCasosUsoActividades.svg
+            │   ├── diagramaContextoUsuario.svg
+            │   ├── diagramaContextoDuenoGrupo.svg
+            │   └── diagramaContextoPromotor.svg
+            └── 03-detalle-casos-uso/
+                └── <casoUso>/                    # 48 carpetas con especificacion.svg y wireframe*.svg
 ```
 
 ## Cómo funciona cada carpeta
@@ -121,11 +137,12 @@ Sigue directamente la numeración y jerarquía adoptada en `SDR` y `pyCelda`:
 
 | Carpeta | Contenido y reglas |
 |-|-|
-| [`RUP/README.md`](RUP/README.md) | **Índice concentrador**: reúne el estado de cada fase RUP y la matriz completa de trazabilidad de los **41 casos de uso** identificados. |
+| [`RUP/README.md`](RUP/README.md) | **Índice concentrador**: reúne el estado de cada fase RUP y la matriz completa de trazabilidad de los **48 casos de uso** identificados. |
 | [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) | Contiene el modelo del dominio vigente en dos diagramas con las mismas clases y relaciones: `diagramaDeClases.puml` (sin atributos) y `diagramaDeClasesFormal.puml` (con atributos), sin sufijos de versión en el nombre del archivo para no romper enlaces al iterar, un ejemplo de instancias concretas en `diagramaDeObjetos.puml` y `estados-entidades/` con las máquinas de estados (`plan.puml`, `actividad.puml`) expresadas en términos del dominio e independientes de los casos de uso. |
-| [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) | Contiene los diagramas de actores y casos de uso (`actoresCasosUso<Bloque>.puml`) y el diagrama de contexto del actor autenticado (`diagramaContextoUsuario.puml`). El diagrama de contexto fija en qué estado está disponible cada transición y con qué nombre exacto de caso de uso. |
-| [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Contiene la priorización de los 41 casos de uso por lotes (`L0`–`L3`) atendiendo a relevancia funcional y dependencias estructurales. |
-| [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) | Alojará una carpeta por cada caso de uso detallado (`<nombreCasoUso>/`), con exactamente tres ficheros por caso: `especificacion.puml`, `wireframes.puml` y `README.md`. Incluye `plantillaFolder/`. |
+| [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) | Contiene los diagramas de actores y casos de uso (`actoresCasosUso<Bloque>.puml`) y los diagramas de contexto por rol (`diagramaContextoUsuario.puml`, `diagramaContextoDuenoGrupo.puml`, `diagramaContextoPromotor.puml`). Cada diagrama de contexto fija en qué estado está disponible cada transición y con qué nombre exacto de caso de uso. |
+| [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Contiene la priorización de los 48 casos de uso por lotes (`L0`–`L3`) atendiendo a relevancia funcional y dependencias estructurales. |
+| [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) | Aloja una carpeta por cada caso de uso detallado (`<nombreCasoUso>/`), con tres ficheros por caso (`especificacion.puml`, `wireframes.puml`, `README.md`) — 48/48 completados. Incluye `plantillaFolder/`. |
+| [`RUP/01-requisitos/04-prototipo-navegable/`](RUP/01-requisitos/04-prototipo-navegable/README.md) | Prototipo navegable interactivo generado desde los diagramas de contexto y wireframes Salt, organizado por actor (`usuario/`, `duenoGrupo/`, `promotor/`). Conserva en todas sus pantallas la barra superior estándar de `RUP/`. |
 
 <details>
 <summary><b>Cómo escala la estructura a fases posteriores</b> (Análisis, Diseño y Desarrollo)</summary>
@@ -147,6 +164,7 @@ Cuando el proyecto avance hacia la implementación de la aplicación y su motor 
 |-|-|
 | [`docs/README.md`](docs/README.md) | Índice de la documentación de apoyo fuera de `RUP/`. |
 | [`docs/propuesta/README.md`](docs/propuesta/README.md) | Ficha de la propuesta inicial extraída de [`email.txt`](docs/propuesta/email.txt), con requisitos (`RF`, `RNF`, `RN`), decisiones de modelado (`D-xx`), glosario inicial y dudas abiertas. |
+| [`docs/scripts/README.md`](docs/scripts/README.md) | Manual y utilidades (`generar_mockup_navegable.ps1` / `.py`) para regenerar el prototipo en [`RUP/01-requisitos/04-prototipo-navegable/`](RUP/01-requisitos/04-prototipo-navegable/README.md). |
 | [`docs/plantilla-md.md`](docs/plantilla-md.md) | Plantilla común que debe copiarse al crear cualquier nuevo documento `.md` general o índice `README.md`. |
 | [`docs/sesiones/README.md`](docs/sesiones/README.md) | Plantilla común para redactar actas de reunión o revisión (`sesionNN.md` / `revisionNN.md`). |
 | [`docs/sesiones/transcripts/README.md`](docs/sesiones/transcripts/README.md) | Plantilla común para transcripciones literales con marcas temporales `[hh:mm:ss]`. |
@@ -174,6 +192,7 @@ Cuando el proyecto avance hacia la implementación de la aplicación y su motor 
 | Diagrama de contexto | `RUP/01-requisitos/01-actores-casos-uso/diagramaContexto<Actor>.puml` | `images/RUP/01-requisitos/01-actores-casos-uso/diagramaContexto<Actor>.svg` |
 | Detalle de un caso de uso | `RUP/01-requisitos/03-detalle-casos-uso/<casoUso>/especificacion.puml` | `images/RUP/01-requisitos/03-detalle-casos-uso/<casoUso>/especificacion.svg` |
 | Wireframe de un caso de uso | `RUP/01-requisitos/03-detalle-casos-uso/<casoUso>/wireframes.puml` | `images/RUP/01-requisitos/03-detalle-casos-uso/<casoUso>/wireframe*.svg` |
+| Prototipo navegable | `RUP/01-requisitos/04-prototipo-navegable/<actor>/<casoUso>.md` | Consume `wireframe*.svg` de `03-detalle-casos-uso/` |
 | Acta de sesión / revisión | `docs/sesiones/sesionNN.md` · `docs/sesiones/revisionNN.md` | Fotos de pizarra en `images/pizarras/` |
 
 ### Cómo añadir trabajo nuevo sin romper enlaces
@@ -202,7 +221,7 @@ Todos los documentos `.md` del repositorio siguen la misma convención visual qu
 
 | Orden | Bloque | Obligatorio | Cómo debe construirse |
 |:-:|-|:-:|-|
-| **1** | **Barra de navegación superior** | ✅ | Bloque `<div align="right">` con `<sub>` y enlaces relativos a `Inicio`, `Estructura`, `RUP` y `Documentación` separados por ` · `. La página actual va en **negrita sin enlace** (`**Nombre**`). Si pertenece a `RUP/` o `docs/`, muestra sus subpáginas entre corchetes (`[ ... ]`). |
+| **1** | **Barra de navegación superior** | ✅ | Bloque `<div align="right">` con `<sub>` y enlaces relativos a `Inicio`, `Estructura`, `RUP` y `Documentación` separados por ` · `. La página actual va en **negrita sin enlace** (`**Nombre**`). Si pertenece a `RUP/` o `docs/`, muestra sus subpáginas entre corchetes (`[ ... ]`), incluyendo los recorridos de `04-prototipo-navegable/`. |
 | **2** | **Título principal (`# H1`)** | ✅ | Un único encabezado `#` en todo el documento, claro y en español. La portada raíz [`README.md`](README.md) lo sustituye por su cabecera SVG. |
 | **3** | **Índice interno** | Si hay ≥ 3 `##` | Bloque `<div align="center">` con enlaces ancla en negrita separados por `&nbsp;·&nbsp;` hacia las secciones `##` del propio archivo. |
 | **4** | **Resumen introductorio** | ✅ | Párrafo breve (1–3 líneas) que explica qué contiene el documento, su alcance y su estado actual. |

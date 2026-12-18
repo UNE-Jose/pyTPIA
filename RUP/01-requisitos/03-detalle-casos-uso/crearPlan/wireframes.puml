@@ -1,20 +1,29 @@
 @startsalt crearPlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Crear plan en "Amigos UNE"</b> | [Inicio] | [Volver al grupo]}
-    ====
-    {
-        <b>Nombre del plan (*):</b>       | "Patinar sobre hielo y churros   "
-        <b>Ubicación (*):</b>             | "Santander · Palacio Deportes   "
-        <b>Coste aproximado (€):</b>      | "18                              "
-        <b>Fecha (*):</b>                 | "19/12/2026                      "
-        <b>Hora inicio / fin (*):</b>     | "18:00 / 21:00                   "
-        <b>¿Tiene mínimo asistentes?:</b> | (X) Sí   ( ) No
-        <b>Mínimo de asistentes:</b>      | "4                               "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&home> Inicio] | [<&arrow-left> Volver al grupo] }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&plus> Proponer una nueva quedada en "Amigos UNE"</b></color>
+        <color:#475569>Describe el plan para que tus amigos indiquen interés, confirmen asistencia o lo evalúe la IA.</color>
+        --
+        {^"<b><&info> Qué vamos a hacer y dónde</b>"
+            <b>Nombre del plan (*):</b>       | "Patinar sobre hielo y churros   "
+            <b>Ubicación (*):</b>             | "Santander · Palacio de Deportes "
+            <b>Coste aproximado (€):</b>      | "18                              "
+            <b>Descripción:</b>                | "Tarde de patinaje y merienda posterior juntos"
+        }
+        .
+        {^"<b><&calendar> Cuándo y mínimo de personas (RF-24, RF-27)</b>"
+            <b>Fecha (*):</b>                 | "19/12/2026                      "
+            <b>Hora inicio / fin (*):</b>     | "18:00 / 21:00                   "
+            <b>¿Tiene mínimo asistentes?:</b> | (X) Sí, mínimo estricto   ( ) No, libre
+            <b>Mínimo de asistentes:</b>      | "4                               "
+        }
+        <back:#EFF6FF><color:#1E3A8A> <&calendar> Se creará la entrada directa en Calendario y quedarás designado como Promotor. </color></back>
+        --
+        {[<&check> Publicar plan] | [<&x> Cancelar]}
     }
-    <b>Descripción:</b>
-    "Sesión de patinaje sobre hielo por la tarde y chocolate con churros en el centro. "
-    <i>Se registrará automáticamente en el Calendario (RF-24) y quedarás como Promotor.</i>
-    --
-    {[Crear plan] | [Cancelar]}
 }
 @endsalt

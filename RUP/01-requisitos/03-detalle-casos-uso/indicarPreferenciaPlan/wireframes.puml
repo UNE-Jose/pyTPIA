@@ -1,14 +1,19 @@
 @startsalt indicarPreferenciaPlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Indicar preferencia previa</b> · Patinar sobre hielo y churros}
-    ====
-    {
-        <b>Interés previo en este plan (1–5) (*):</b> | ^5 · Me encanta^
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver al plan] }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&heart> ¿Cuánto te apetece este plan? · Patinar sobre hielo y churros</b></color>
+        <color:#475569>Tu interés previo ayuda a la IA a elegir la mejor propuesta para todo el grupo (RF-09).</color>
+        --
+        {^"<b><&star> Preferencia previa (antes de celebrarse)</b>"
+            <b>Nivel de interés (1–5) (*):</b> | ^5 · ¡Me apetece muchísimo!^
+            <b>Comentario para la IA:</b>     | "Genial para diciembre y entra en mi presupuesto"
+        }
+        --
+        {[<&check> Guardar preferencia] | [<&x> Cancelar]}
     }
-    <b>Comentario opcional:</b>
-    "Muy buena idea para diciembre y entra en presupuesto.                         "
-    <i>Se registra como Valoración (tipo = preferencia_previa) antes de celebrar el plan.</i>
-    --
-    {[Guardar preferencia] | [Cancelar]}
 }
 @endsalt

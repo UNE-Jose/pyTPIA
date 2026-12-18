@@ -23,7 +23,7 @@
   Barra de navegación superior para copiar al crear el acta (no se incluye activa en esta plantilla para que la plantilla no sea navegable):
   <div align="right">
 
-  <sub>[Inicio](../../README.md) · [Estructura](../../ESTRUCTURA.md) · [RUP](../../RUP/README.md) · [Documentación](../README.md) [ [Propuesta inicial](../propuesta/README.md) · **<RevisionNN / SesionNN>** [ [transcript](transcripts/<archivo>.md) ] ]</sub>
+  <sub>[Inicio](../../README.md) · [Estructura](../../ESTRUCTURA.md) · [RUP](../../RUP/README.md) · [Documentación](../README.md) [ [Propuesta inicial](../propuesta/README.md) · **<RevisionNN / SesionNN>** [ [transcript](transcripts/<archivo>.md) ] · [Scripts](../scripts/README.md) ]</sub>
 
   </div>
 -->

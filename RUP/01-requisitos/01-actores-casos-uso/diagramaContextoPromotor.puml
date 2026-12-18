@@ -32,6 +32,8 @@ SESION_INICIADA --> GRUPOS_ABIERTO : verGrupos()
 GRUPOS_ABIERTO --> SESION_INICIADA : abrirInicio()
 GRUPOS_ABIERTO --> GRUPOS_ABIERTO : solicitarUnirseGrupo()
 
+SESION_INICIADA --> GRUPO_ABIERTO : verGrupo()
+GRUPO_ABIERTO --> SESION_INICIADA : abrirInicio()
 GRUPOS_ABIERTO --> GRUPO_ABIERTO : crearGrupo()\nverGrupo()\nunirseGrupo()
 GRUPO_ABIERTO --> GRUPOS_ABIERTO : verGrupos()\nsalirGrupo()
 

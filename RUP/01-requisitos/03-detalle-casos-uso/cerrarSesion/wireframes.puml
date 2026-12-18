@@ -1,15 +1,19 @@
 @startsalt cerrarSesion-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Planificador inteligente de planes</b> | [Registrarse]}
-    ====
-    <b>Sesión cerrada</b>
-    Has cerrado sesión correctamente. Introduce tus credenciales para volver a entrar.
-    ====
-    {
-        <b>Correo (*):</b>     | "                              "
-        <b>Contraseña (*):</b> | "                              "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&person> Crear cuenta] }
+    ==
+    {+
+        <size:15><color:#0F172A><b><&account-logout> Has salido de tu sesión</b></color>
+        <back:#DCFCE7><color:#166534> <&check> Sesión cerrada correctamente. ¡Nos vemos en el próximo plan! </color></back>
+        --
+        {^"<b><&lock-locked> Volver a entrar</b>"
+            <b>Correo (*):</b>     | "                                "
+            <b>Contraseña (*):</b> | "                                "
+        }
+        --
+        {[<&check> Acceder]}
     }
-    --
-    {[Acceder]}
 }
 @endsalt

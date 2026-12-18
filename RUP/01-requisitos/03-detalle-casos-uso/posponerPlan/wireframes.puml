@@ -1,16 +1,20 @@
 @startsalt posponerPlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Posponer plan (Alarma de mínimo RN-09)</b> · Escape Room 4 personas}
-    ====
-    <color:red><b>Aviso:</b> tras la última baja quedan 3 confirmados (mínimo requerido: 4).</color>
-    ====
-    {
-        <b>Modo de posposición:</b> | (X) Reprogramar fecha   ( ) Dejar SIN PLANIFICAR
-        <b>Nueva fecha (*):</b>     | "27/12/2026                   "
-        <b>Nueva hora inicio/fin:</b> | "17:30 / 19:30                "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    ==
+    {+
+        <size:14><color:#0F172A><b><&clock> Posponer plan · Escape Room 4 personas</b></color>
+        <back:#FEE2E2><color:#991B1B><b> <&warning> Alarma de mínimo (RN-09): quedan 3 confirmados (mínimo: 4 amigos). </b></color></back>
+        --
+        {^"<b><&calendar> Reprogramación (sincronizada con Calendario · RF-24)</b>"
+            <b>Acción elegida:</b>        | (X) Nueva fecha   ( ) Dejar SIN PLANIFICAR
+            <b>Nueva fecha (*):</b>       | "27/12/2026                      "
+            <b>Nueva franja horaria:</b>  | "17:30 a 19:30                   "
+        }
+        --
+        {[<&check> Confirmar posposición] | [<&x> Cancelar]}
     }
-    <i>El cambio de fecha se reflejará automáticamente en el Calendario de los miembros (RF-24).</i>
-    --
-    {[Confirmar posposición] | [Cancelar]}
 }
 @endsalt

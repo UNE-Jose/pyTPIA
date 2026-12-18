@@ -1,15 +1,19 @@
 @startsalt consultarPlanes-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Planes del grupo "Amigos UNE"</b> | [Crear plan] | [Recomendar plan]}
-    ====
-    <b>Listado integrado de planes (sin estado intermedio PLANES_ABIERTO · D-07)</b>
-    {#
-    <b>Plan</b>                        | <b>Fecha y hora</b>   | <b>Origen</b> | <b>Estado</b>      | <b>Acción</b>
-    Patinar sobre hielo y churros   | Vie 19/12 · 18:00   | miembro     | CONFIRMADO      | [Consultar plan]
-    Cena y bolos del viernes        | Sáb 20/12 · 21:00   | ia          | RECOMENDADO     | [Consultar plan]
-    Ruta gastronómica Santander     | —                   | miembro     | SIN_PLANIFICAR  | [Consultar plan]
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#E2E8F0><color:#334155> Grupo: Amigos UNE </color></back> }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        { <size:14><color:#0F172A><b><&calendar> Quedadas propuestas en "Amigos UNE"</b></color> | . | [<&plus> Crear plan] | [<&bolt> Recomendar plan] }
+        <color:#475569>Listado integrado en Inicio (RF-21) y en Grupo (D-07), sin estado intermedio redundante.</color>
+        --
+        {#
+            <b>Plan</b>                        | <b>Fecha y hora</b> | <b>Origen</b>                                           | <b>Estado</b>                                                | <b>Acción</b>
+            <b>Patinar sobre hielo y churros</b> | Vie 19/12 · 18:00 | <back:#E2E8F0><color:#334155> miembro </color></back> | <back:#DCFCE7><color:#166534> CONFIRMADO </color></back>      | [<&eye> Consultar plan]
+            <b>Cena y bolos del viernes</b>      | Sáb 20/12 · 21:00 | <back:#DBEAFE><color:#1E40AF> ia </color></back>      | <back:#DBEAFE><color:#1E40AF> RECOMENDADO </color></back>     | [<&eye> Consultar plan]
+            <b>Ruta gastronómica</b>             | —                 | <back:#E2E8F0><color:#334155> miembro </color></back> | <back:#E2E8F0><color:#334155> SIN_PLANIFICAR </color></back>  | [<&eye> Consultar plan]
+        }
     }
-    --
-    <i>Vista pasiva integrada en SESION_INICIADA (RF-21) y GRUPO_ABIERTO (Revision01 sección 4.2).</i>
 }
 @endsalt

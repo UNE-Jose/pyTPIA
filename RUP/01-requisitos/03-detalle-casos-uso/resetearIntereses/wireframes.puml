@@ -1,11 +1,17 @@
 @startsalt resetearIntereses-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Mi Perfil · Resetear intereses</b> | [Inicio]}
-    ====
-    <color:DarkOrange><b>¿Seguro que quieres reiniciar tus intereses?</b></color>
-    Se borrarán tus preferencias actuales y se abrirá el asistente
-    de caracterización inicial para recalibrar tus gustos.
-    --
-    {[Confirmar y recalibrar] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | [<&arrow-left> Volver al perfil] }
+    {/ <&home> Inicio | <&people> Grupos | <&calendar> Calendario | <b><&person> Perfil</b> }
+    {+
+        <size:14><color:#0F172A><b><&reload> Reiniciar intereses del recomendador (RF-31)</b></color>
+        --
+        <back:#FEF3C7><color:#92400E><b> <&warning> ¿Seguro que quieres recalibrar tus gustos? </b></color></back>
+        Se limpiarán tus preferencias guardadas y volverás a completar el asistente
+        rápido de caracterización inicial (caracterizarUsuario()) en 3–5 minutos.
+        --
+        {[<&check> Confirmar y recalibrar] | [<&x> Cancelar]}
+    }
 }
 @endsalt

@@ -1,14 +1,20 @@
 @startsalt asignarAdministrador-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Asignar administrador</b> · Amigos UNE | [Volver al grupo]}
-    ====
-    <b>Selecciona un miembro para otorgarle rol de AdminGrupo:</b>
-    {#
-    <b>Miembro</b>            | <b>Rol actual</b> | <b>Acción</b>
-    Alejandro de la Peña   | Usuario        | [Designar administrador]
-    Cotarelo               | Usuario        | [Designar administrador]
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FEF3C7><color:#92400E> <&star> DuenoGrupo (1) </color></back> }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&key> Delegar permisos de AdminGrupo en "Amigos UNE"</b></color>
+        <color:#475569>Los administradores pueden editar el grupo, invitar amigos y aprobar solicitudes de acceso.</color>
+        --
+        {#
+            <b>Miembro</b>              | <b>Rol actual</b>                                         | <b>Acción</b>
+            <b>Alejandro de la Peña</b> | <back:#E2E8F0><color:#334155> Usuario </color></back>   | [<&check> Designar administrador]
+            <b>Cotarelo</b>             | <back:#E2E8F0><color:#334155> Usuario </color></back>   | [<&check> Designar administrador]
+        }
+        --
+        {[<&x> Cancelar]}
     }
-    --
-    {[Cancelar]}
 }
 @endsalt

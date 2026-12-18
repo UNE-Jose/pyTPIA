@@ -1,6 +1,6 @@
 <div align="right">
 
-<sub>[Inicio](../../../README.md) · [Estructura](../../../ESTRUCTURA.md) · [RUP](../../README.md) [ [Modelo del dominio](../../00-modelo-del-dominio/README.md) · [Actores y casos de uso](../01-actores-casos-uso/README.md) · [Priorización](../02-priorizar-casos-uso/README.md) · **Detalle** ] · [Documentación](../../../docs/README.md)</sub>
+<sub>[Inicio](../../../README.md) · [Estructura](../../../ESTRUCTURA.md) · [RUP](../../README.md) [ [Modelo del dominio](../../00-modelo-del-dominio/README.md) · [Actores y casos de uso](../01-actores-casos-uso/README.md) · [Priorización](../02-priorizar-casos-uso/README.md) · **Detalle** · [Prototipo navegable](../04-prototipo-navegable/README.md) ] · [Documentación](../../../docs/README.md)</sub>
 
 </div>
 
@@ -13,6 +13,9 @@
 </div>
 
 Especificación detallada y prototipado Salt de los **48 casos de uso** del planificador inteligente de planes siguiendo la referencia de `26-27-IdSw1-SDR` y `pyCelda`, alineados con los [tres diagramas de contexto](../01-actores-casos-uso/README.md#diagramas-de-contexto) (`Usuario`, `DuenoGrupo`, `Promotor`), el [modelo del dominio v3](../../00-modelo-del-dominio/README.md) y [`Revision01`](../../../docs/sesiones/revision01.md).
+
+> [!TIP]
+> **Prototipo navegable interactivo:** puedes recorrer las pantallas conectadas según los permisos de cada rol en [`04-prototipo-navegable/`](../04-prototipo-navegable/README.md) ([`Usuario`](../04-prototipo-navegable/usuario/iniciarSesion.md) · [`DuenoGrupo`](../04-prototipo-navegable/duenoGrupo/iniciarSesion.md) · [`Promotor`](../04-prototipo-navegable/promotor/iniciarSesion.md)).
 
 ## Catálogo de casos de uso
 

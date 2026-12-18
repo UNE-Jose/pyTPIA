@@ -1,12 +1,18 @@
 @startsalt confirmarPlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Confirmar plan</b> · Patinar sobre hielo y churros}
-    ====
-    <b>Estado actual:</b> RECOMENDADO · <b>Fecha:</b> Vie 19/12 · 18:00–21:00
-    <b>Asistentes confirmados:</b> 5 (mínimo requerido: 4 · <color:green>Cumplido RN-07</color>)
-    ====
-    <i>Al confirmar, las actividades PROPUESTA no asignadas quedarán cerradas automáticamente.</i>
-    --
-    {[Confirmar plan definitivamente] | [Volver al plan]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    ==
+    {+
+        { <size:14><color:#0F172A><b><&check> Confirmar quedada definitiva</b></color> | <back:#DBEAFE><color:#1E40AF> RECOMENDADO </color></back> }
+        --
+        {^"<b><&people> Patinar sobre hielo y churros · Vie 19/12 · 18:00–21:00</b>"
+            <b>Asistentes confirmados:</b> | <back:#DCFCE7><color:#166534> <&check> 5 de 4 mínimo (Cumplido RN-07) </color></back>
+            <b>Efecto en actividades:</b>  | Se consolidan las ASIGNADAS; las PROPUESTAS sin asignar se cierran.
+        }
+        --
+        {[<&check> Confirmar plan] | [<&arrow-left> Volver al plan]}
+    }
 }
 @endsalt

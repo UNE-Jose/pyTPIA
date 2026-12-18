@@ -1,56 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-label="Planificador de planes · pyTPIA">
-  <rect x="1" y="1" width="1278" height="378" rx="18" fill="#F5F7FA" stroke="#D9DFE7" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Planificador inteligente de planes entre amigos · pyTPIA">
+  <defs>
+    <linearGradient id="bgLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFBF7"/>
+      <stop offset="55%" stop-color="#FFF6EE"/>
+      <stop offset="100%" stop-color="#F6F8FC"/>
+    </linearGradient>
+    <linearGradient id="coralGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B4A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1278" height="398" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="1278" height="398" rx="22" fill="url(#bgLight)"/>
+    <!-- Soft warm decorative blobs -->
+    <circle cx="1190" cy="40" r="190" fill="#FF6B4A" fill-opacity="0.07"/>
+    <circle cx="660" cy="390" r="160" fill="#F59E0B" fill-opacity="0.08"/>
+    <circle cx="80" cy="360" r="120" fill="#2B3A55" fill-opacity="0.04"/>
+  </g>
+  <rect x="1" y="1" width="1278" height="398" rx="22" fill="none" stroke="#EFE1D4" stroke-width="1.5"/>
+
   <g font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif">
-    <!-- Left column -->
-    <text x="56" y="68" font-size="14" font-weight="700" letter-spacing="2.0" fill="#1F4E8C">PROYECTO CON INTELIGENCIA ARTIFICIAL · PYTPIA</text>
-    <text x="54" y="134" font-size="56" font-weight="700" fill="#17202E">Planificador</text>
-    <text x="54" y="196" font-size="56" font-weight="700" fill="#17202E">de planes</text>
-    <text x="56" y="240" font-size="19" fill="#5A6577">Quedadas entre amigos organizadas con IA y equidad grupal.</text>
+    <!-- Left Column -->
+    <rect x="54" y="42" width="332" height="28" rx="14" fill="#FFF0E8" stroke="#FF6B4A" stroke-opacity="0.35"/>
+    <circle cx="72" cy="56" r="5" fill="#FF6B4A"/>
+    <text x="86" y="61" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#D94E34">PYTPIA · PLANIFICADOR DE AMIGOS</text>
 
-    <!-- Status pills -->
-    <rect x="56" y="266" width="104" height="28" rx="14" fill="#DCEAF9" stroke="#1F4E8C" stroke-opacity="0.35"/>
-    <text x="108" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#1F4E8C">Modelo v3</text>
+    <text x="54" y="128" font-size="50" font-weight="800" fill="#1E293B">Quedadas con tus</text>
+    <text x="54" y="186" font-size="50" font-weight="800" fill="#1E293B">amigos, sin líos</text>
+    <text x="54" y="226" font-size="18.5" fill="#475569">Propuestas reales, calendario común y decisiones justas con IA.</text>
 
-    <rect x="170" y="266" width="146" height="28" rx="14" fill="#E1F3E4" stroke="#2E6B34" stroke-opacity="0.35"/>
-    <text x="243" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#2E6B34">41 casos de uso</text>
+    <!-- Friend Avatar Stack -->
+    <g transform="translate(54, 248)">
+      <circle cx="16" cy="16" r="16" fill="#FF6B4A" stroke="#FFFBF7" stroke-width="2.5"/>
+      <text x="16" y="20.5" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">JL</text>
+      <circle cx="40" cy="16" r="16" fill="#F59E0B" stroke="#FFFBF7" stroke-width="2.5"/>
+      <text x="40" y="20.5" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">AP</text>
+      <circle cx="64" cy="16" r="16" fill="#2B3A55" stroke="#FFFBF7" stroke-width="2.5"/>
+      <text x="64" y="20.5" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">CR</text>
+      <circle cx="88" cy="16" r="16" fill="#10B981" stroke="#FFFBF7" stroke-width="2.5"/>
+      <text x="88" y="20.5" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">DG</text>
+      <circle cx="112" cy="16" r="16" fill="#F1E5D8" stroke="#FFFBF7" stroke-width="2.5"/>
+      <text x="112" y="20" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748B">+3</text>
+      <text x="140" y="20.5" font-size="13.5" font-weight="600" fill="#334155">Amigos UNE · Equidad 1:1 para todo el grupo</text>
+    </g>
 
-    <rect x="326" y="266" width="116" height="28" rx="14" fill="#FFEFD2" stroke="#8A5A00" stroke-opacity="0.35"/>
-    <text x="384" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#8A5A00">5 bloques CdU</text>
+    <!-- Status Pills -->
+    <rect x="54" y="298" width="102" height="28" rx="14" fill="#EEF2F9" stroke="#2B3A55" stroke-opacity="0.25"/>
+    <text x="105" y="317" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2B3A55">Modelo v3</text>
 
-    <rect x="452" y="266" width="136" height="28" rx="14" fill="#EBEEF2" stroke="#5A6577" stroke-opacity="0.35"/>
-    <text x="520" y="285" font-size="13" font-weight="600" text-anchor="middle" fill="#3A4453">Contexto Usuario</text>
+    <rect x="166" y="298" width="144" height="28" rx="14" fill="#FFF0E8" stroke="#FF6B4A" stroke-opacity="0.35"/>
+    <text x="238" y="317" font-size="12.5" font-weight="700" text-anchor="middle" fill="#D94E34">48 casos de uso</text>
 
-    <text x="56" y="334" font-size="14" fill="#5A6577">UNEATLANTICO · Curso 2026–2027 · Estructura basada en SDR / pyCelda</text>
+    <rect x="320" y="298" width="122" height="28" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-opacity="0.35"/>
+    <text x="381" y="317" font-size="12.5" font-weight="700" text-anchor="middle" fill="#B45309">5 bloques CdU</text>
 
-    <!-- Right recommendation card -->
-    <rect x="680" y="28" width="544" height="324" rx="14" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2"/>
-    <text x="708" y="62" font-size="17" font-weight="700" fill="#17202E">Semana</text>
-    <text x="778" y="62" font-size="14" fill="#5A6577">· recomendación IA</text>
-    <rect x="1076" y="43" width="120" height="26" rx="13" fill="#DCEAF9"/>
-    <text x="1136" y="60" font-size="12" font-weight="600" text-anchor="middle" fill="#1F4E8C">Grupo Amigos</text>
-    <line x1="708" y1="78" x2="1196" y2="78" stroke="#D9DFE7"/>
+    <rect x="452" y="298" width="146" height="28" rx="14" fill="#E7F7F0" stroke="#10B981" stroke-opacity="0.35"/>
+    <text x="525" y="317" font-size="12.5" font-weight="700" text-anchor="middle" fill="#047857">3 contextos rol</text>
 
-    <text x="708" y="118" font-size="14" font-weight="700" fill="#2E6B34">1º</text>
-    <rect x="742" y="92" width="454" height="44" rx="8" fill="#E1F3E4" stroke="#2E6B34" stroke-opacity="0.35"/>
-    <text x="756" y="112" font-size="14" font-weight="600" fill="#2E6B34">Cena y bolos · Viernes 21:00</text>
-    <text x="756" y="128" font-size="11.5" fill="#2E6B34" opacity="0.88">6/6 disponibles · ~18 € · 1,4 km distancia media</text>
-    <text x="1182" y="118" font-size="12" font-weight="600" text-anchor="end" fill="#2E6B34">Recomendado</text>
+    <text x="54" y="362" font-size="13" fill="#64748B">UNEATLANTICO · Curso 2026–2027 · Requisitos RUP + Prototipos Salt</text>
 
-    <text x="708" y="174" font-size="14" font-weight="700" fill="#8A5A00">2º</text>
-    <rect x="742" y="148" width="454" height="44" rx="8" fill="#FFEFD2" stroke="#8A5A00" stroke-opacity="0.35"/>
-    <text x="756" y="168" font-size="14" font-weight="600" fill="#8A5A00">Ruta de senderismo · Sábado 10:00</text>
-    <text x="756" y="184" font-size="11.5" fill="#8A5A00" opacity="0.88">5/6 disponibles · ~8 € · 14 km distancia media</text>
-    <text x="1182" y="174" font-size="12" font-weight="600" text-anchor="end" fill="#8A5A00">Alternativa</text>
+    <!-- Right Social Planner Mockup Card -->
+    <rect x="668" y="28" width="558" height="344" rx="18" fill="#FFFFFF" stroke="#EFE1D4" stroke-width="1.2" filter="url(#cardShadow)"/>
+    <rect x="668" y="28" width="558" height="6" rx="3" fill="url(#coralGrad)"/>
 
-    <text x="708" y="230" font-size="14" font-weight="700" fill="#5A6577">3º</text>
-    <rect x="742" y="204" width="454" height="44" rx="8" fill="#F1F3F6" stroke="#3A4453" stroke-opacity="0.35"/>
-    <text x="756" y="224" font-size="14" font-weight="600" fill="#3A4453">Cine y tapas · Domingo 19:00</text>
-    <text x="756" y="240" font-size="11.5" fill="#5A6577">4/6 disponibles · ~22 € · 2,1 km distancia media</text>
-    <text x="1182" y="230" font-size="12" font-weight="600" text-anchor="end" fill="#3A4453">Propuesto</text>
+    <text x="698" y="66" font-size="17" font-weight="700" fill="#1E293B">Tu finde con el grupo</text>
+    <text x="884" y="66" font-size="13.5" fill="#64748B">· Top IA</text>
+    <rect x="1078" y="46" width="122" height="28" rx="14" fill="#FFF0E8" stroke="#FF6B4A" stroke-opacity="0.3"/>
+    <text x="1139" y="65" font-size="12.5" font-weight="700" text-anchor="middle" fill="#D94E34">Amigos UNE</text>
+    <line x1="698" y1="84" x2="1200" y2="84" stroke="#F1E7DC"/>
 
-    <rect x="708" y="264" width="488" height="68" rx="10" fill="#F5F7FA" stroke="#D9DFE7"/>
-    <text x="724" y="286" font-size="12.5" font-weight="700" fill="#1F4E8C">Motivo IA (equidad 1:1 para todos los miembros)</text>
-    <text x="724" y="306" font-size="12" fill="#3A4453">Asisten 6/6 personas, encaja en el presupuesto máximo y reduce desplazamientos.</text>
-    <text x="724" y="322" font-size="11" fill="#5A6577">Prioridad aplicada: Disponibilidad &gt; Distancia &gt; Precio &gt; Preferencias</text>
+    <!-- Card 1 -->
+    <rect x="698" y="98" width="502" height="56" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-opacity="0.38"/>
+    <circle cx="722" cy="126" r="13" fill="#10B981"/>
+    <text x="722" y="130.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">1º</text>
+    <text x="748" y="121" font-size="14.5" font-weight="700" fill="#065F46">Patinar sobre hielo y churros · Vie 19:00</text>
+    <text x="748" y="140" font-size="12" fill="#047857">6/7 libres · ~18 € · Palacio Deportes (1,4 km)</text>
+    <rect x="1090" y="113" width="94" height="24" rx="12" fill="#10B981"/>
+    <text x="1137" y="129" font-size="11.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Confirmado</text>
+
+    <!-- Card 2 -->
+    <rect x="698" y="164" width="502" height="56" rx="12" fill="#FFF4ED" stroke="#FF6B4A" stroke-opacity="0.38"/>
+    <circle cx="722" cy="192" r="13" fill="#FF6B4A"/>
+    <text x="722" y="196.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">2º</text>
+    <text x="748" y="187" font-size="14.5" font-weight="700" fill="#9A3412">Cena y bolos del viernes · Sáb 21:00</text>
+    <text x="748" y="206" font-size="12" fill="#C2410C">6/7 libres · ~19 € · 8.9/10 afinidad grupal</text>
+    <rect x="1084" y="179" width="100" height="24" rx="12" fill="#FF6B4A"/>
+    <text x="1134" y="195" font-size="11.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">Recomendado</text>
+
+    <!-- Card 3 -->
+    <rect x="698" y="230" width="502" height="52" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-opacity="0.38"/>
+    <circle cx="722" cy="256" r="13" fill="#F59E0B"/>
+    <text x="722" y="260.5" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">3º</text>
+    <text x="748" y="252" font-size="14" font-weight="700" fill="#92400E">Escape Room 4 personas · Dom 17:30</text>
+    <text x="748" y="269" font-size="12" fill="#B45309">4/5 libres · ~16 € · mínimo estricto 4 pers.</text>
+    <rect x="1096" y="244" width="88" height="24" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-opacity="0.4"/>
+    <text x="1140" y="260" font-size="11.5" font-weight="700" text-anchor="middle" fill="#B45309">Propuesto</text>
+
+    <!-- AI Explanation Box -->
+    <rect x="698" y="294" width="502" height="62" rx="12" fill="#F4F6FA" stroke="#DCE2EC"/>
+    <rect x="698" y="294" width="5" height="62" rx="2.5" fill="url(#coralGrad)"/>
+    <text x="716" y="316" font-size="12.5" font-weight="700" fill="#1E293B">Por qué decide esto la IA (equidad 1:1 para todos)</text>
+    <text x="716" y="335" font-size="12" fill="#475569">Prioridad del grupo: Disponibilidad &gt; Distancia &gt; Precio &gt; Preferencias.</text>
+    <text x="716" y="349" font-size="11" fill="#64748B">Nadie queda excluido por presupuesto ni días ocupados en Calendario.</text>
   </g>
 </svg>

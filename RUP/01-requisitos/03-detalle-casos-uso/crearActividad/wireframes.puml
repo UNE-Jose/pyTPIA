@@ -1,17 +1,23 @@
 @startsalt crearActividad-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Crear actividad (Promotor)</b> · Patinar sobre hielo y churros}
-    ====
-    {
-        <b>Nombre (*):</b>            | "Chocolate con churros        "
-        <b>Categoría (*):</b>         | "Gastronomía                  "
-        <b>Estacionalidad (*):</b>    | ^Invierno^
-        <b>Ubicación (*):</b>         | "Santander · Plaza Pombo      "
-        <b>Coste aprox. (€):</b>      | "6                            "
-        <b>Duración estimada (min):</b>| "60                          "
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    {/ <&home> Inicio | <b><&people> Grupos</b> | <&calendar> Calendario | <&person> Perfil }
+    {+
+        <size:14><color:#0F172A><b><&plus> Añadir actividad al plan</b></color>
+        <color:#475569>Nacerá en estado PROPUESTA dentro de ACTIVIDAD ACTIVA (Opción A) con temporada asignada (RF-25).</color>
+        --
+        {^"<b><&list> Datos de la actividad</b>"
+            <b>Nombre (*):</b>            | "Chocolate con churros           "
+            <b>Categoría (*):</b>         | "Gastronomía                     "
+            <b>Estacionalidad (*):</b>    | ^Invierno^
+            <b>Ubicación (*):</b>         | "Santander · Plaza Pombo         "
+            <b>Coste aprox. (€):</b>      | "6                               "
+            <b>Duración estimada (min):</b>| "60                             "
+        }
+        --
+        {[<&check> Crear actividad] | [<&x> Cancelar]}
     }
-    <i>Se crea con origen = miembro y estado = PROPUESTA (Opción A de ACTIVIDAD ACTIVA).</i>
-    --
-    {[Crear actividad] | [Cancelar]}
 }
 @endsalt

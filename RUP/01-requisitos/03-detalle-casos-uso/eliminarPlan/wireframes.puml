@@ -1,13 +1,17 @@
 @startsalt eliminarPlan-wireframe
+skinparam BackgroundColor #F8FAFC
+skinparam FontName "Segoe UI"
 {
-    {<b>pyTPIA · Eliminar plan</b> · Escape Room 4 personas}
-    ====
-    <b>Estado actual:</b> PROPUESTO (en PLAN PENDIENTE) · <b>Asistentes:</b> 0 confirmados
-    ====
-    <color:DarkOrange><b>¿Seguro que deseas eliminar definitivamente este plan?</b></color>
-    Se eliminarán sus actividades propuestas y se retirará del Calendario del grupo.
-    <i>Para conservarlo reutilizable en recámara, usa [Cancelar plan] en lugar de eliminar.</i>
-    --
-    {[Confirmar eliminación] | [Cancelar]}
+    { <color:#1E3A8A><size:15><b><&compass> pyTPIA · Planificador de amigos</b></color> | . | <back:#FCE7F3><color:#9D174D> Promotor </color></back> }
+    ==
+    {+
+        { <size:14><color:#0F172A><b><&trash> Eliminar plan · Escape Room 4 personas</b></color> | <back:#FEF3C7><color:#92400E> PROPUESTO </color></back> }
+        --
+        <back:#FEE2E2><color:#991B1B><b> <&warning> ¿Seguro que deseas eliminar definitivamente esta propuesta? </b></color></back>
+        Permitido porque está en PLAN PENDIENTE (RN-08). Se borrarán sus actividades y saldrá del Calendario.
+        <i>Si solo queréis guardarlo en recámara para otro día, usa [Cancelar plan] en su lugar.</i>
+        --
+        {[<&trash> Confirmar eliminación] | [<&x> Cancelar]}
+    }
 }
 @endsalt
