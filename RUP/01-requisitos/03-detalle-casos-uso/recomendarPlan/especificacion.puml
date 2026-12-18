@@ -1,0 +1,63 @@
+@startuml recomendarPlan
+
+skinparam linetype polyline
+
+state GRUPO_ABIERTO
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPO_ABIERTO -[#green]-> recomendarPlan
+note on link
+<b>Promotor</b> solicita recomendar mejor o nuevo Plan del Grupo
+o <b>Tiempo</b> dispara evaluación semanal programada
+end note
+
+PLAN_ABIERTO -[#green]-> recomendarPlan
+note on link
+<b>Promotor</b> solicita recomendar Plan actual (por IA o manualmente)
+end note
+
+state recomendarPlan as "recomendarPlan()" {
+
+    state " " as EvaluandoCriterios
+    state c <<choice>>
+
+    [*] -[#green]-> EvaluandoCriterios
+    note on link
+    <b>Sistema</b> consulta perfiles de Usuario (ubicación, presupuesto, preferencias),
+    Calendarios (disponibilidad, RN-11), Valoraciones previas y estacionalidad
+    <b>Sistema</b> ordena según Grupo.ordenPrioridad ponderando por igual a todos (RN-01)
+    <b>Sistema</b> permite también al Promotor recomendar manualmente su plan con actividades
+    end note
+
+    EvaluandoCriterios -[#green]-> c
+    note on link
+    <b>Promotor</b> (o <b>Tiempo</b>) solicita confirmar generación de Recomendación
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [existe opción compatible con disponibilidad del grupo]
+    <b>Sistema</b> crea Recomendacion con puntuación desglosada y explicación legible (RNF-01)
+    <b>Sistema</b> promociona Plan seleccionado a estado RECOMENDADO
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [ningún miembro coincide en fechas o sin propuestas viables]
+    <b>Sistema</b> presenta aviso de incompatibilidad horaria/presupuestaria del grupo
+    end note
+}
+
+recomendarPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Plan pasa a RECOMENDADO con explicación IA en PLAN_ABIERTO
+end note
+
+recomendarPlan -[#red]-> GRUPO_ABIERTO_SALIDA
+note on link
+Sin recomendación viable; sugiere ajustar fechas en Calendario
+end note
+
+@enduml

@@ -1,0 +1,44 @@
+@startuml finalizarPlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> finalizarPlan
+note on link
+<b>Tiempo</b> alcanza fecha y horaFin de un Plan en estado EN_CURSO
+end note
+
+state finalizarPlan as "finalizarPlan()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [Plan en estado EN_CURSO y reloj del sistema >= horaFin]
+    <b>Sistema</b> cambia Plan a estado REALIZADO
+    <b>Sistema</b> cambia actividades ASIGNADA a REALIZADA y cierra PROPUESTA
+    <b>Sistema</b> envía notificación "¿Qué tal te ha parecido el plan?" a los asistentes (RF-23)
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan no está EN_CURSO]
+    <b>Sistema</b> omite transición sin efectos
+    end note
+}
+
+finalizarPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Plan en estado REALIZADO; habilitadas valorarPlan() y valorarActividad()
+end note
+
+finalizarPlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Sin efecto
+end note
+
+@enduml

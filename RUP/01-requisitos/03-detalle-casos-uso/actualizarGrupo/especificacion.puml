@@ -1,0 +1,63 @@
+@startuml actualizarGrupo
+
+skinparam linetype polyline
+
+state GRUPO_ABIERTO
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPO_ABIERTO -[#green]-> actualizarGrupo
+note on link
+<b>AdminGrupo</b> solicita actualizar la configuración del Grupo
+end note
+
+state actualizarGrupo as "actualizarGrupo()" {
+
+    state " " as EditandoGrupo
+    state c <<choice>>
+
+    [*] -[#green]-> EditandoGrupo
+    note on link
+    <b>Sistema</b> muestra nombre, descripción y ordenPrioridad actuales
+    <b>Sistema</b> permite introducir nuevos valores y guardar o cancelar
+    end note
+
+    EditandoGrupo -[#green]-> c
+    note on link
+    <b>AdminGrupo</b> introduce los cambios de configuración
+    <b>AdminGrupo</b> solicita guardar cambios
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [nombre no vacío y ordenPrioridad completo]
+    <b>Sistema</b> presenta la configuración del Grupo actualizada
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [nombre vacío o criterios duplicados/incompletos]
+    <b>Sistema</b> presenta mensaje de error en configuración
+    end note
+
+    EditandoGrupo -[#blue]-> [*]
+    note on link
+    <b>AdminGrupo</b> solicita cancelar edición
+    end note
+}
+
+actualizarGrupo -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Grupo actualizado en GRUPO_ABIERTO
+end note
+
+actualizarGrupo -[#red]-> GRUPO_ABIERTO_SALIDA
+note on link
+Error de validación, sin cambios
+end note
+
+actualizarGrupo -[#blue]-> GRUPO_ABIERTO_SALIDA
+note on link
+Edición cancelada, sin cambios
+end note
+
+@enduml

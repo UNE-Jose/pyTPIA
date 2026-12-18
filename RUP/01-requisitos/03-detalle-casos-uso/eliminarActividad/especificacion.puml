@@ -1,0 +1,73 @@
+@startuml eliminarActividad
+
+skinparam linetype polyline
+
+state ACTIVIDADES_ABIERTO
+state ACTIVIDAD_ABIERTO
+state ACTIVIDADES_ABIERTO_SALIDA as "ACTIVIDADES_ABIERTO"
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+state ACTIVIDAD_ABIERTO_SALIDA as "ACTIVIDAD_ABIERTO"
+
+ACTIVIDADES_ABIERTO -[#green]-> eliminarActividad
+note on link
+<b>Promotor</b> solicita eliminar Actividad desde el listado
+end note
+
+ACTIVIDAD_ABIERTO -[#green]-> eliminarActividad
+note on link
+<b>Promotor</b> solicita eliminar Actividad desde su ficha
+end note
+
+state eliminarActividad as "eliminarActividad()" {
+
+    state " " as SolicitandoConfirmacion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoConfirmacion
+    note on link
+    [Actividad en ACTIVIDAD ACTIVA y Plan no está EN_CURSO ni REALIZADO]
+    <b>Sistema</b> presenta confirmación de borrado directo sin estado DESCARTADA
+    <b>Sistema</b> permite solicitar confirmar eliminación o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Actividad REALIZADA o Plan EN_CURSO/REALIZADO]
+    <b>Sistema</b> presenta bloqueo de eliminación sobre plan en curso o realizado
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Promotor</b> solicita confirmar eliminación
+    <b>Sistema</b> elimina la Actividad definitivamente ([*])
+    end note
+
+    SolicitandoConfirmacion -[#blue]-> [*]
+    note on link
+    <b>Promotor</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarActividad -[#green]-> ACTIVIDADES_ABIERTO_SALIDA
+note on link
+Actividad eliminada ([*]); vuelve a ACTIVIDADES_ABIERTO
+end note
+
+eliminarActividad -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Actividad eliminada ([*]); retorno alternativo a PLAN_ABIERTO
+end note
+
+eliminarActividad -[#red]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Eliminación bloqueada por estado, sin cambios
+end note
+
+eliminarActividad -[#blue]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Eliminación cancelada, sin cambios
+end note
+
+@enduml

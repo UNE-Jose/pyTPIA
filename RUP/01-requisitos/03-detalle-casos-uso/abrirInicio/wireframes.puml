@@ -1,0 +1,15 @@
+@startsalt abrirInicio-wireframe
+{
+    {<b>pyTPIA · Inicio</b> | [Grupos] | [Calendario] | [Perfil] | [Cerrar sesión]}
+    ====
+    <b>Hola, José Luis · Tus planes activos y próximos</b>
+    {#
+    <b>Plan</b>                              | <b>Grupo</b>         | <b>Fecha y hora</b>     | <b>Estado</b>    | <b>Acción</b>
+    Patinar sobre hielo y churros          | Amigos UNE         | Vie 19/12 · 18:00     | CONFIRMADO     | [Consultar plan]
+    Cena y bolos del viernes               | Amigos UNE         | Sáb 20/12 · 21:00     | RECOMENDADO    | [Consultar plan]
+    Escape Room 4 personas                 | Compañeros Carrera | Dom 21/12 · 17:30     | PROPUESTO      | [Consultar plan]
+    }
+    --
+    <i>Mostrando planes en los que te has unido (RF-21). Para crear o descubrir nuevos planes, entra en [Grupos].</i>
+}
+@endsalt

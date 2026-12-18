@@ -1,0 +1,60 @@
+@startuml responderSolicitudGrupo
+
+skinparam linetype polyline
+
+state GRUPO_ABIERTO
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPO_ABIERTO -[#green]-> responderSolicitudGrupo
+note on link
+<b>AdminGrupo</b> solicita revisar solicitudes de acceso al Grupo
+end note
+
+state responderSolicitudGrupo as "responderSolicitudGrupo()" {
+
+    state " " as RevisandoSolicitudes
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> RevisandoSolicitudes
+    note on link
+    [existen solicitudes pendientes]
+    <b>Sistema</b> presenta listado de solicitantes y mensajes
+    <b>Sistema</b> permite seleccionar aceptar o rechazar cada solicitud
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [no hay solicitudes pendientes]
+    <b>Sistema</b> muestra aviso de bandeja vacía
+    end note
+
+    RevisandoSolicitudes -[#green]-> [*]
+    note on link
+    <b>AdminGrupo</b> selecciona aceptar o rechazar solicitud
+    <b>Sistema</b> presenta resultado (si acepta, añade al Usuario al Grupo)
+    end note
+
+    RevisandoSolicitudes -[#blue]-> [*]
+    note on link
+    <b>AdminGrupo</b> solicita volver sin responder
+    end note
+}
+
+responderSolicitudGrupo -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Solicitud resuelta en GRUPO_ABIERTO
+end note
+
+responderSolicitudGrupo -[#red]-> GRUPO_ABIERTO_SALIDA
+note on link
+Sin solicitudes pendientes
+end note
+
+responderSolicitudGrupo -[#blue]-> GRUPO_ABIERTO_SALIDA
+note on link
+Volvió sin cambios
+end note
+
+@enduml

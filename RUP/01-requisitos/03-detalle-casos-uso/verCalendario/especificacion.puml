@@ -1,0 +1,35 @@
+@startuml verCalendario
+
+skinparam linetype polyline
+
+state SESION_INICIADA
+state PLAN_ABIERTO
+state CALENDARIO_ABIERTO_SALIDA as "CALENDARIO_ABIERTO"
+
+SESION_INICIADA -[#green]-> verCalendario
+note on link
+<b>Usuario</b> solicita ver su Calendario
+end note
+
+PLAN_ABIERTO -[#green]-> verCalendario
+note on link
+<b>Usuario</b> solicita volver a su Calendario
+end note
+
+state verCalendario as "verCalendario()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra zona horaria, fechas ocupadas manualmente y planes registrados
+    en el Calendario del Usuario (sin entidad Día separada)
+    <b>Sistema</b> permite solicitar actualizar calendario (actualizarCalendario()),
+    consultar un Plan concreto (consultarPlan()) o abrir Inicio (abrirInicio())
+    end note
+}
+
+verCalendario -[#green]-> CALENDARIO_ABIERTO_SALIDA
+note on link
+Calendario mostrado en CALENDARIO_ABIERTO
+end note
+
+@enduml

@@ -1,0 +1,45 @@
+@startuml resetearIntereses
+
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> resetearIntereses
+note on link
+<b>Usuario</b> solicita resetear sus intereses
+end note
+
+state resetearIntereses as "resetearIntereses()" {
+
+    state " " as SolicitandoConfirmacion
+
+    [*] -[#green]-> SolicitandoConfirmacion
+    note on link
+    <b>Sistema</b> presenta advertencia de reinicio de preferencias actuales
+    <b>Sistema</b> permite solicitar confirmar reseteo o cancelar
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Usuario</b> solicita confirmar reseteo
+    <b>Sistema</b> borra preferencias previas e incluye caracterizarUsuario()
+    end note
+
+    SolicitandoConfirmacion -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar reseteo
+    end note
+}
+
+resetearIntereses -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+Intereses reiniciados tras caracterizarUsuario()
+end note
+
+resetearIntereses -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+Reseteo cancelado, sin cambios
+end note
+
+@enduml

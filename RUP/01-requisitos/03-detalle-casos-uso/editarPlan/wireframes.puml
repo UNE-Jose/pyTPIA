@@ -1,0 +1,19 @@
+@startsalt editarPlan-wireframe
+{
+    {<b>pyTPIA · Editar plan (Promotor)</b> · Patinar sobre hielo y churros}
+    ====
+    {
+        <b>Nombre (*):</b>                | "Patinar sobre hielo y churros   "
+        <b>Ubicación (*):</b>             | "Santander · Centro              "
+        <b>Coste aproximado (€):</b>      | "20                              "
+        <b>Fecha (*):</b>                 | "19/12/2026                      "
+        <b>Hora inicio / fin (*):</b>     | "18:30 / 21:30                   "
+        <b>¿Tiene mínimo asistentes?:</b> | (X) Sí   ( ) No
+        <b>Mínimo de asistentes:</b>      | "4                               "
+    }
+    <b>Descripción:</b>
+    "Patinaje y merienda posterior; cambios de fecha sincronizados en Calendario."
+    --
+    {[Guardar cambios] | [Cancelar]}
+}
+@endsalt

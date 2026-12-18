@@ -1,0 +1,14 @@
+@startsalt invitarGrupo-wireframe
+{
+    {<b>pyTPIA · Invitar al grupo</b> · Amigos UNE | [Volver al grupo]}
+    ====
+    <b>Código actual:</b> UNE-2026-AMIGOS · <b>Enlace:</b> https://pytpia.app/g/UNE-2026
+    [Regenerar código de invitación]
+    ====
+    {
+        <b>Invitar por correo de usuario:</b> | "cotarelo@uneatlantico.es      "
+    }
+    --
+    {[Enviar invitación] | [Cerrar]}
+}
+@endsalt

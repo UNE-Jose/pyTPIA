@@ -1,0 +1,15 @@
+@startsalt crearGrupo-wireframe
+{
+    {<b>pyTPIA · Crear nuevo grupo</b> | [Inicio] | [Volver a Grupos]}
+    ====
+    {
+        <b>Nombre del grupo (*):</b> | "Amigos UNE                    "
+        <b>Orden de prioridad:</b>   | ^Disponibilidad > Distancia > Precio > Preferencias^
+    }
+    <b>Descripción:</b>
+    "Grupo para organizar las quedadas semanales en Santander y alrededores.        "
+    <i>(*) Al crear el grupo pasarás a ser su DuenoGrupo (1) y se generará un código de invitación.</i>
+    --
+    {[Crear grupo] | [Cancelar]}
+}
+@endsalt

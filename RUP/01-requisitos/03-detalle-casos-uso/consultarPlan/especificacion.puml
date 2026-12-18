@@ -1,0 +1,54 @@
+@startuml consultarPlan
+
+skinparam linetype polyline
+
+state SESION_INICIADA
+state GRUPO_ABIERTO
+state CALENDARIO_ABIERTO
+state ACTIVIDADES_ABIERTO
+state ACTIVIDAD_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+SESION_INICIADA -[#green]-> consultarPlan
+note on link
+<b>Usuario</b> selecciona Plan desde Inicio
+end note
+
+GRUPO_ABIERTO -[#green]-> consultarPlan
+note on link
+<b>Usuario</b> selecciona Plan del Grupo
+end note
+
+CALENDARIO_ABIERTO -[#green]-> consultarPlan
+note on link
+<b>Usuario</b> selecciona Plan en Calendario
+end note
+
+ACTIVIDADES_ABIERTO -[#green]-> consultarPlan
+note on link
+<b>Usuario</b> solicita volver al Plan
+end note
+
+ACTIVIDAD_ABIERTO -[#green]-> consultarPlan
+note on link
+<b>Promotor</b> solicita volver al Plan
+end note
+
+state consultarPlan as "consultarPlan()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra atributos del Plan (estado, ubicación, coste, fecha, horario, mínimo),
+    promotores, asistentes, explicación de Recomendación (si existe), preferencias/valoraciones y actividades
+    <b>Sistema</b> permite solicitar unirsePlan(), salirsePlan(), confirmarAsistencia(),
+    indicarPreferenciaPlan(), valorarPlan(), consultarActividades(), volver (Inicio/Grupo/Calendario)
+    y acciones de Promotor según rol y estado del Plan
+    end note
+}
+
+consultarPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Ficha completa del Plan presentada en PLAN_ABIERTO
+end note
+
+@enduml

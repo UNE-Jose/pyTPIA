@@ -1,0 +1,14 @@
+@startsalt retirarAdministrador-wireframe
+{
+    {<b>pyTPIA · Retirar administrador</b> · Amigos UNE | [Volver al grupo]}
+    ====
+    <b>Administradores actuales delegados:</b>
+    {#
+    <b>Administrador</b>      | <b>Rol resultante</b> | <b>Acción</b>
+    Alejandro de la Peña   | Usuario             | [Retirar administrador]
+    }
+    <i>El DuenoGrupo (José Luis de la Asunción) no puede retirarse a sí mismo.</i>
+    --
+    {[Cancelar]}
+}
+@endsalt

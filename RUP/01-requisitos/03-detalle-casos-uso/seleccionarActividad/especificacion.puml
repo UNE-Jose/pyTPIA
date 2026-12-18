@@ -1,0 +1,29 @@
+@startuml seleccionarActividad
+
+skinparam linetype polyline
+
+state ACTIVIDADES_ABIERTO
+state ACTIVIDAD_ABIERTO_SALIDA as "ACTIVIDAD_ABIERTO"
+
+ACTIVIDADES_ABIERTO -[#green]-> seleccionarActividad
+note on link
+<b>Usuario</b> selecciona una Actividad del listado
+end note
+
+state seleccionarActividad as "seleccionarActividad()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra ficha de la Actividad (nombre, categoría, estacionalidad,
+    ubicación, costeAproximado, duracionEstimada, origen y estado)
+    <b>Sistema</b> muestra valoraciones ligadas al Plan y permite valorarActividad()
+    o acciones de Promotor (editar/asignar/desasignar/eliminar) y volver (consultarActividades())
+    end note
+}
+
+seleccionarActividad -[#green]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Detalle de la Actividad presentado en ACTIVIDAD_ABIERTO
+end note
+
+@enduml

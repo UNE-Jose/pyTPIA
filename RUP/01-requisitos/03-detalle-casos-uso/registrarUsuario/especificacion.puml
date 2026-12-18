@@ -1,0 +1,66 @@
+@startuml registrarUsuario
+
+skinparam linetype polyline
+
+state SESION_CERRADA
+state SESION_CERRADA_SALIDA as "SESION_CERRADA"
+
+SESION_CERRADA -[#green]-> registrarUsuario
+note on link
+<b>UsuarioNoRegistrado</b> solicita registrarse
+end note
+
+state registrarUsuario as "registrarUsuario()" {
+
+    state " " as IntroduciendoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> IntroduciendoDatos
+    note on link
+    <b>Sistema</b> permite introducir nombre, correo, contraseña,
+    ubicación habitual y presupuesto máximo
+    <b>Sistema</b> permite solicitar confirmar registro o cancelar
+    end note
+
+    IntroduciendoDatos -[#green]-> c
+    note on link
+    <b>UsuarioNoRegistrado</b> introduce datos personales
+    <b>UsuarioNoRegistrado</b> solicita confirmar registro
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [correo no registrado y datos obligatorios válidos]
+    <b>Sistema</b> presenta confirmación de cuenta y Calendario creados
+    (permite extender a caracterizarUsuario())
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [correo ya registrado o formato inválido]
+    <b>Sistema</b> presenta mensaje de error en los datos de registro
+    end note
+
+    IntroduciendoDatos -[#blue]-> [*]
+    note on link
+    <b>UsuarioNoRegistrado</b> solicita cancelar registro
+    end note
+}
+
+registrarUsuario -[#green]-> SESION_CERRADA_SALIDA
+note on link
+Cuenta registrada; habilitada extensión
+caracterizarUsuario() e iniciarSesion()
+end note
+
+registrarUsuario -[#red]-> SESION_CERRADA_SALIDA
+note on link
+Registro fallido, sin cambios
+end note
+
+registrarUsuario -[#blue]-> SESION_CERRADA_SALIDA
+note on link
+Registro cancelado, sin cambios
+end note
+
+@enduml

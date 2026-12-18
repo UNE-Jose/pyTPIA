@@ -1,0 +1,31 @@
+@startsalt iniciarSesion-wireframe
+{
+    {<b>pyTPIA · Planificador inteligente de planes</b> | [Registrarse]}
+    ====
+    <b>Iniciar sesión</b>
+    ====
+    {
+        <b>Correo (*):</b>     | "jose.luis@uneatlantico.es     "
+        <b>Contraseña (*):</b> | "••••••••••••                  "
+    }
+    --
+    {[Acceder]}
+}
+@endsalt
+
+@startsalt iniciarSesion-wireframe-error
+{
+    {<b>pyTPIA · Planificador inteligente de planes</b> | [Registrarse]}
+    ====
+    <b>Iniciar sesión</b>
+    ====
+    <color:red><b>Error: correo o contraseña incorrectos.</b></color>
+    ====
+    {
+        <b>Correo (*):</b>     | "jose.luis@uneatlantico.es     "
+        <b>Contraseña (*):</b> | "••••••••••••                  "
+    }
+    --
+    {[Acceder]}
+}
+@endsalt

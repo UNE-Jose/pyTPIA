@@ -1,0 +1,66 @@
+@startuml crearGrupo
+
+skinparam linetype polyline
+
+state GRUPOS_ABIERTO
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+state GRUPOS_ABIERTO_SALIDA as "GRUPOS_ABIERTO"
+
+GRUPOS_ABIERTO -[#green]-> crearGrupo
+note on link
+<b>Usuario</b> solicita crear un nuevo Grupo
+end note
+
+state crearGrupo as "crearGrupo()" {
+
+    state " " as IntroduciendoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> IntroduciendoDatos
+    note on link
+    <b>Sistema</b> permite introducir nombre, descripción y
+    orden de prioridad (disponibilidad, distancia, precio, preferencias)
+    <b>Sistema</b> permite solicitar crear grupo o cancelar
+    end note
+
+    IntroduciendoDatos -[#green]-> c
+    note on link
+    <b>Usuario</b> introduce datos y prioridad de criterios
+    <b>Usuario</b> solicita guardar Grupo
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [nombre no vacío]
+    <b>Sistema</b> genera codigoInvitacion, asigna al Usuario como DuenoGrupo (1)
+    y presenta el Grupo creado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [nombre vacío o prioridad incompleta]
+    <b>Sistema</b> presenta error de validación en datos del grupo
+    end note
+
+    IntroduciendoDatos -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar creación
+    end note
+}
+
+crearGrupo -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Grupo creado; disponible actualizarGrupo() e invitarGrupo()
+end note
+
+crearGrupo -[#red]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Creación fallida, sin cambios
+end note
+
+crearGrupo -[#blue]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Creación cancelada, sin cambios
+end note
+
+@enduml

@@ -1,0 +1,35 @@
+@startuml verGrupos
+
+skinparam linetype polyline
+
+state SESION_INICIADA
+state GRUPO_ABIERTO
+state GRUPOS_ABIERTO_SALIDA as "GRUPOS_ABIERTO"
+
+SESION_INICIADA -[#green]-> verGrupos
+note on link
+<b>Usuario</b> solicita ver Grupos
+end note
+
+GRUPO_ABIERTO -[#green]-> verGrupos
+note on link
+<b>Usuario</b> solicita volver a Grupos
+end note
+
+state verGrupos as "verGrupos()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta grupos de longitud 0 (donde participa el Usuario)
+    <b>Sistema</b> presenta grupos de longitud 1 (grupos de contactos de sus grupos)
+    <b>Sistema</b> permite solicitar crearGrupo(), verGrupo(), unirseGrupo() por código/enlace,
+    solicitarUnirseGrupo(), eliminarGrupo() [solo DuenoGrupo] o abrirInicio()
+    end note
+}
+
+verGrupos -[#green]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Directorio de grupos presentado en GRUPOS_ABIERTO
+end note
+
+@enduml

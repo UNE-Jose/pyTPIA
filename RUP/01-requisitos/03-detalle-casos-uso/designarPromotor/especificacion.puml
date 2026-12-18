@@ -1,0 +1,60 @@
+@startuml designarPromotor
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> designarPromotor
+note on link
+<b>Promotor</b> solicita designar un nuevo promotor del Plan
+end note
+
+state designarPromotor as "designarPromotor()" {
+
+    state " " as SeleccionandoMiembro
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SeleccionandoMiembro
+    note on link
+    [Plan no finalizado y existen miembros del Grupo que aún no promueven este Plan]
+    <b>Sistema</b> presenta selección de miembros candidatos del Grupo
+    <b>Sistema</b> permite solicitar confirmar designación o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan finalizado o todos los miembros ya son promotores]
+    <b>Sistema</b> presenta aviso de imposibilidad de designación
+    end note
+
+    SeleccionandoMiembro -[#green]-> [*]
+    note on link
+    <b>Promotor</b> selecciona miembro y confirma designación
+    <b>Sistema</b> añade relación Usuario -- Plan : promueve
+    end note
+
+    SeleccionandoMiembro -[#blue]-> [*]
+    note on link
+    <b>Promotor</b> solicita cancelar
+    end note
+}
+
+designarPromotor -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Nuevo copromotor asignado en PLAN_ABIERTO
+end note
+
+designarPromotor -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Designación no disponible, sin cambios
+end note
+
+designarPromotor -[#blue]-> PLAN_ABIERTO_SALIDA
+note on link
+Designación cancelada
+end note
+
+@enduml

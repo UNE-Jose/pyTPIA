@@ -1,0 +1,23 @@
+@startsalt eliminarPerfil-wireframe
+{
+    {<b>pyTPIA · Eliminar perfil</b> · José Luis de la Asunción}
+    ====
+    <color:DarkOrange><b>¿Seguro que deseas eliminar definitivamente tu cuenta?</b></color>
+    Se eliminarán tu perfil, calendario personal, preferencias e historial de participación.
+    Esta acción no se puede deshacer.
+    --
+    {[Confirmar eliminación] | [Cancelar]}
+}
+@endsalt
+
+@startsalt eliminarPerfil-wireframe-bloqueada
+{
+    {<b>pyTPIA · Eliminar perfil</b> · José Luis de la Asunción | [Inicio]}
+    ====
+    <color:red><b>No es posible eliminar la cuenta en este momento.</b></color>
+    Eres el dueño (`1`) de al menos un grupo activo con otros miembros ("Amigos UNE").
+    Elimina primero esos grupos desde su gestión antes de dar de baja la cuenta.
+    --
+    {[Volver al perfil]}
+}
+@endsalt

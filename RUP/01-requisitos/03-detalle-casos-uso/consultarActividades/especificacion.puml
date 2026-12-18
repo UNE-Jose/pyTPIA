@@ -1,0 +1,35 @@
+@startuml consultarActividades
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state ACTIVIDAD_ABIERTO
+state ACTIVIDADES_ABIERTO_SALIDA as "ACTIVIDADES_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> consultarActividades
+note on link
+<b>Usuario</b> solicita consultar actividades del Plan
+end note
+
+ACTIVIDAD_ABIERTO -[#green]-> consultarActividades
+note on link
+<b>Usuario</b> solicita volver al listado de actividades
+end note
+
+state consultarActividades as "consultarActividades()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra actividades del Plan con categoría, estacionalidad,
+    ubicación, coste, duración, origen (miembro/ia) y estado (PROPUESTA/ASIGNADA/REALIZADA)
+    <b>Sistema</b> permite seleccionar una Actividad (seleccionarActividad()),
+    volver al Plan (consultarPlan()) y acciones de Promotor según rol y estado
+    end note
+}
+
+consultarActividades -[#green]-> ACTIVIDADES_ABIERTO_SALIDA
+note on link
+Listado de actividades presentado en ACTIVIDADES_ABIERTO
+end note
+
+@enduml

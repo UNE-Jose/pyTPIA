@@ -1,0 +1,73 @@
+@startuml editarActividad
+
+skinparam linetype polyline
+
+state ACTIVIDAD_ABIERTO
+state ACTIVIDAD_ABIERTO_SALIDA as "ACTIVIDAD_ABIERTO"
+
+ACTIVIDAD_ABIERTO -[#green]-> editarActividad
+note on link
+<b>Promotor</b> solicita editar la Actividad
+end note
+
+state editarActividad as "editarActividad()" {
+
+    state " " as EditandoDatos
+    state cPre <<choice>>
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> EditandoDatos
+    note on link
+    [Actividad en ACTIVIDAD ACTIVA (PROPUESTA o ASIGNADA) y Plan no EN_CURSO/REALIZADO]
+    <b>Sistema</b> muestra atributos vigentes de la Actividad
+    <b>Sistema</b> permite editar nombre, categoría, estacionalidad, ubicación, coste y duración
+    <b>Sistema</b> permite solicitar guardar cambios o cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Actividad REALIZADA o Plan EN_CURSO/REALIZADO]
+    <b>Sistema</b> presenta mensaje de bloqueo de edición
+    end note
+
+    EditandoDatos -[#green]-> cVal
+    note on link
+    <b>Promotor</b> introduce cambios y solicita guardar
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> actualiza la Actividad
+    end note
+
+    cVal -[#red]-> [*]
+    note on link
+    [campos obligatorios vacíos o valores negativos]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    EditandoDatos -[#blue]-> [*]
+    note on link
+    <b>Promotor</b> solicita cancelar edición
+    end note
+}
+
+editarActividad -[#green]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Actividad actualizada en ACTIVIDAD_ABIERTO
+end note
+
+editarActividad -[#red]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Edición rechazada o bloqueada, sin cambios
+end note
+
+editarActividad -[#blue]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Edición cancelada, sin cambios
+end note
+
+@enduml

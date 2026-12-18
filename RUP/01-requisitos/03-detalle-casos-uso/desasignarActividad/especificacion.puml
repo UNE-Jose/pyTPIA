@@ -1,0 +1,50 @@
+@startuml desasignarActividad
+
+skinparam linetype polyline
+
+state ACTIVIDADES_ABIERTO
+state ACTIVIDAD_ABIERTO
+state ACTIVIDADES_ABIERTO_SALIDA as "ACTIVIDADES_ABIERTO"
+state ACTIVIDAD_ABIERTO_SALIDA as "ACTIVIDAD_ABIERTO"
+
+ACTIVIDADES_ABIERTO -[#green]-> desasignarActividad
+note on link
+<b>Promotor</b> solicita desasignar Actividad desde el listado
+end note
+
+ACTIVIDAD_ABIERTO -[#green]-> desasignarActividad
+note on link
+<b>Promotor</b> solicita desasignar esta Actividad del Plan
+end note
+
+state desasignarActividad as "desasignarActividad()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [Actividad en estado ASIGNADA y Plan editable (PROPUESTO/RECOMENDADO/SIN_PLANIFICAR)]
+    <b>Sistema</b> devuelve Actividad de ASIGNADA a PROPUESTA sin eliminarla
+    <b>Sistema</b> presenta confirmación de desasignación
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan CONFIRMADO/EN_CURSO/REALIZADO o Actividad no ASIGNADA]
+    <b>Sistema</b> presenta mensaje de bloqueo de desasignación
+    end note
+}
+
+desasignarActividad -[#green]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Actividad devuelta a PROPUESTA sin perderse
+end note
+
+desasignarActividad -[#red]-> ACTIVIDADES_ABIERTO_SALIDA
+note on link
+No se pudo desasignar, sin cambios
+end note
+
+@enduml

@@ -1,0 +1,18 @@
+@startsalt verGrupos-wireframe
+{
+    {<b>pyTPIA · Grupos</b> | [Inicio] | [Crear grupo] | [Unirse por código]}
+    ====
+    <b>Mis grupos (longitud 0)</b>
+    {#
+    <b>Grupo</b>              | <b>Rol</b>        | <b>Miembros</b> | <b>Prioridad IA</b>            | <b>Acciones</b>
+    Amigos UNE              | DuenoGrupo     | 7            | Disp > Dist > Prec > Pref   | [Ver grupo] | [Eliminar]
+    Compañeros Carrera      | Usuario        | 5            | Disp > Prec > Dist > Pref   | [Ver grupo]
+    }
+    ====
+    <b>Grupos de tus amigos (longitud 1 · RF-19)</b>
+    {#
+    <b>Grupo</b>              | <b>Amigos en común</b> | <b>Miembros</b> | <b>Estado</b>    | <b>Acción</b>
+    Senderismo Cantabria    | Alejandro, Cotarelo   | 9            | Abierto        | [Solicitar unirse]
+    }
+}
+@endsalt

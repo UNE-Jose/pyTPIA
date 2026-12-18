@@ -1,0 +1,47 @@
+@startuml abrirInicio
+
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state GRUPOS_ABIERTO
+state CALENDARIO_ABIERTO
+state PLAN_ABIERTO
+state SESION_INICIADA_SALIDA as "SESION_INICIADA"
+
+PERFIL_ABIERTO -[#green]-> abrirInicio
+note on link
+<b>Usuario</b> solicita abrir Inicio
+end note
+
+GRUPOS_ABIERTO -[#green]-> abrirInicio
+note on link
+<b>Usuario</b> solicita abrir Inicio
+end note
+
+CALENDARIO_ABIERTO -[#green]-> abrirInicio
+note on link
+<b>Usuario</b> solicita abrir Inicio
+end note
+
+PLAN_ABIERTO -[#green]-> abrirInicio
+note on link
+<b>Usuario</b> solicita abrir Inicio
+end note
+
+state abrirInicio as "abrirInicio()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta barra principal con accesos a Perfil, Grupos, Calendario y Cerrar sesión
+    <b>Sistema</b> visualiza listado personal de planes en los que el Usuario participa (consultarPlanes())
+    <b>Sistema</b> permite solicitar abrir Perfil (abrirPerfil()), ver Grupos (verGrupos()),
+    ver Calendario (verCalendario()), consultar un Plan concreto (consultarPlan()) o cerrar sesión (cerrarSesion())
+    end note
+}
+
+abrirInicio -[#green]-> SESION_INICIADA_SALIDA
+note on link
+Panel de inicio cargado
+end note
+
+@enduml

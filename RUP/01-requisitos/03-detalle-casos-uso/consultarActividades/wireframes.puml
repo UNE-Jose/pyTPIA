@@ -1,0 +1,14 @@
+@startsalt consultarActividades-wireframe
+{
+    {<b>pyTPIA · Actividades del plan: Patinar sobre hielo y churros</b> | [Volver al plan]}
+    ====
+    {#
+    <b>Actividad</b>            | <b>Categoría</b> | <b>Temporada</b> | <b>Coste</b> | <b>Duración</b> | <b>Estado</b>   | <b>Acción</b>
+    Patinaje sobre hielo     | Ocio             | Invierno         | 12 €         | 90 min          | ASIGNADA      | [Seleccionar]
+    Chocolate con churros    | Gastronomía      | Invierno         | 6 €          | 60 min          | ASIGNADA      | [Seleccionar]
+    Bolos en centro          | Social           | Todo el año      | 8 €          | 60 min          | PROPUESTA     | [Seleccionar]
+    }
+    --
+    {[Crear actividad (Promotor)] | [Recomendar actividad IA (Promotor)]}
+}
+@endsalt

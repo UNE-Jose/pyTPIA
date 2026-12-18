@@ -1,0 +1,11 @@
+@startsalt resetearIntereses-wireframe
+{
+    {<b>pyTPIA · Mi Perfil · Resetear intereses</b> | [Inicio]}
+    ====
+    <color:DarkOrange><b>¿Seguro que quieres reiniciar tus intereses?</b></color>
+    Se borrarán tus preferencias actuales y se abrirá el asistente
+    de caracterización inicial para recalibrar tus gustos.
+    --
+    {[Confirmar y recalibrar] | [Cancelar]}
+}
+@endsalt

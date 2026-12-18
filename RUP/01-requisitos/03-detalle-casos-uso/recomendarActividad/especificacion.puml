@@ -1,0 +1,71 @@
+@startuml recomendarActividad
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state ACTIVIDADES_ABIERTO
+state ACTIVIDAD_ABIERTO_SALIDA as "ACTIVIDAD_ABIERTO"
+state ACTIVIDADES_ABIERTO_SALIDA as "ACTIVIDADES_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> recomendarActividad
+note on link
+<b>Promotor</b> solicita recomendar Actividad IA para el Plan
+end note
+
+ACTIVIDADES_ABIERTO -[#green]-> recomendarActividad
+note on link
+<b>Promotor</b> solicita recomendar Actividad IA desde el listado
+end note
+
+state recomendarActividad as "recomendarActividad()" {
+
+    state " " as EvaluandoOpciones
+    state c <<choice>>
+
+    [*] -[#green]-> EvaluandoOpciones
+    note on link
+    <b>Sistema</b> consulta perfiles del Grupo, valoraciones por Actividad (RN-10)
+    y estacionalidad según la fecha del Plan (RF-25)
+    <b>Sistema</b> genera sugerencia(s) de Actividad con explicación legible (RNF-01)
+    end note
+
+    EvaluandoOpciones -[#green]-> c
+    note on link
+    <b>Sistema</b> permite seleccionar sugerencia para añadirla al Plan o cancelar
+    <b>Promotor</b> selecciona Actividad recomendada y confirma añadirla
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [Plan editable y sugerencia seleccionada]
+    <b>Sistema</b> crea Actividad (origen=ia, estado=propuesta) en el Plan
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan EN_CURSO/REALIZADO o sin candidatos compatibles por temporada/presupuesto]
+    <b>Sistema</b> presenta aviso de falta de sugerencias aplicables
+    end note
+
+    EvaluandoOpciones -[#blue]-> [*]
+    note on link
+    <b>Promotor</b> solicita cancelar recomendación
+    end note
+}
+
+recomendarActividad -[#green]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Actividad sugerida por IA creada (PROPUESTA) en ACTIVIDAD_ABIERTO
+end note
+
+recomendarActividad -[#red]-> ACTIVIDADES_ABIERTO_SALIDA
+note on link
+Sin sugerencias compatibles, sin cambios
+end note
+
+recomendarActividad -[#blue]-> ACTIVIDADES_ABIERTO_SALIDA
+note on link
+Recomendación cancelada, sin cambios
+end note
+
+@enduml

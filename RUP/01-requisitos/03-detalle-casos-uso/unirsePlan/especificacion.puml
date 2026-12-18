@@ -1,0 +1,43 @@
+@startuml unirsePlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> unirsePlan
+note on link
+<b>Usuario</b> solicita unirse al Plan
+end note
+
+state unirsePlan as "unirsePlan()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [Plan en PLAN PENDIENTE, Usuario aún no unido y fecha libre en su Calendario]
+    <b>Sistema</b> añade al Usuario como asistente, registra el Plan en su Calendario
+    <b>Sistema</b> presenta confirmación de adhesión
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [fecha ocupada en Calendario (RN-11), Plan ya realizado/sin planificar o ya unido]
+    <b>Sistema</b> presenta mensaje de bloqueo de disponibilidad o estado
+    end note
+}
+
+unirsePlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Adhesión registrada en PLAN_ABIERTO y Calendario
+end note
+
+unirsePlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Adhesión bloqueada, sin cambios
+end note
+
+@enduml

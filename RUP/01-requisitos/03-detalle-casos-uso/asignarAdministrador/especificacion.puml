@@ -1,0 +1,60 @@
+@startuml asignarAdministrador
+
+skinparam linetype polyline
+
+state GRUPO_ABIERTO
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPO_ABIERTO -[#green]-> asignarAdministrador
+note on link
+<b>DuenoGrupo</b> solicita asignar un administrador del Grupo
+end note
+
+state asignarAdministrador as "asignarAdministrador()" {
+
+    state " " as SeleccionandoMiembro
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SeleccionandoMiembro
+    note on link
+    [existen miembros sin rol AdminGrupo]
+    <b>Sistema</b> presenta selección de miembros candidatos del Grupo
+    <b>Sistema</b> permite solicitar confirmar designación o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [no hay miembros elegibles (todos ya son administradores o solo está el dueño)]
+    <b>Sistema</b> presenta aviso de falta de miembros elegibles
+    end note
+
+    SeleccionandoMiembro -[#green]-> [*]
+    note on link
+    <b>DuenoGrupo</b> selecciona un miembro y solicita asignar AdminGrupo
+    <b>Sistema</b> presenta confirmación del nuevo AdminGrupo
+    end note
+
+    SeleccionandoMiembro -[#blue]-> [*]
+    note on link
+    <b>DuenoGrupo</b> solicita cancelar designación
+    end note
+}
+
+asignarAdministrador -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Rol AdminGrupo asignado en GRUPO_ABIERTO
+end note
+
+asignarAdministrador -[#red]-> GRUPO_ABIERTO_SALIDA
+note on link
+Sin miembros elegibles, sin cambios
+end note
+
+asignarAdministrador -[#blue]-> GRUPO_ABIERTO_SALIDA
+note on link
+Designación cancelada
+end note
+
+@enduml

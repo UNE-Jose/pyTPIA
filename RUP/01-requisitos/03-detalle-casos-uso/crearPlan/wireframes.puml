@@ -1,0 +1,20 @@
+@startsalt crearPlan-wireframe
+{
+    {<b>pyTPIA · Crear plan en "Amigos UNE"</b> | [Inicio] | [Volver al grupo]}
+    ====
+    {
+        <b>Nombre del plan (*):</b>       | "Patinar sobre hielo y churros   "
+        <b>Ubicación (*):</b>             | "Santander · Palacio Deportes   "
+        <b>Coste aproximado (€):</b>      | "18                              "
+        <b>Fecha (*):</b>                 | "19/12/2026                      "
+        <b>Hora inicio / fin (*):</b>     | "18:00 / 21:00                   "
+        <b>¿Tiene mínimo asistentes?:</b> | (X) Sí   ( ) No
+        <b>Mínimo de asistentes:</b>      | "4                               "
+    }
+    <b>Descripción:</b>
+    "Sesión de patinaje sobre hielo por la tarde y chocolate con churros en el centro. "
+    <i>Se registrará automáticamente en el Calendario (RF-24) y quedarás como Promotor.</i>
+    --
+    {[Crear plan] | [Cancelar]}
+}
+@endsalt

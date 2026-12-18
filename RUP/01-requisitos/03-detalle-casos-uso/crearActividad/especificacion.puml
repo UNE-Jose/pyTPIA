@@ -1,0 +1,80 @@
+@startuml crearActividad
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state ACTIVIDADES_ABIERTO
+state ACTIVIDAD_ABIERTO_SALIDA as "ACTIVIDAD_ABIERTO"
+state ACTIVIDADES_ABIERTO_SALIDA as "ACTIVIDADES_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> crearActividad
+note on link
+<b>Promotor</b> solicita crear Actividad desde el Plan
+end note
+
+ACTIVIDADES_ABIERTO -[#green]-> crearActividad
+note on link
+<b>Promotor</b> solicita crear Actividad desde listado
+end note
+
+state crearActividad as "crearActividad()" {
+
+    state " " as IntroduciendoDatos
+    state cPre <<choice>>
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> IntroduciendoDatos
+    note on link
+    [Plan no está EN_CURSO ni REALIZADO]
+    <b>Sistema</b> permite introducir nombre, categoría, estacionalidad (invierno/primavera/verano/otoño/todo_el_año),
+    ubicación, costeAproximado y duracionEstimada
+    <b>Sistema</b> permite solicitar crear actividad o cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Plan EN_CURSO o REALIZADO]
+    <b>Sistema</b> presenta bloqueo de creación sobre plan cerrado
+    end note
+
+    IntroduciendoDatos -[#green]-> cVal
+    note on link
+    <b>Promotor</b> introduce datos de la Actividad y solicita guardar
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [datos válidos, coste >= 0 y duración > 0]
+    <b>Sistema</b> crea Actividad (origen=miembro, estado=propuesta) en el Plan
+    end note
+
+    cVal -[#red]-> [*]
+    note on link
+    [nombre vacío o valores numéricos inválidos]
+    <b>Sistema</b> presenta error de validación
+    end note
+
+    IntroduciendoDatos -[#blue]-> [*]
+    note on link
+    <b>Promotor</b> solicita cancelar creación
+    end note
+}
+
+crearActividad -[#green]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Actividad PROPUESTA creada; disponible editarActividad() y asignarActividad()
+end note
+
+crearActividad -[#red]-> ACTIVIDADES_ABIERTO_SALIDA
+note on link
+Creación bloqueada o inválida, sin cambios
+end note
+
+crearActividad -[#blue]-> ACTIVIDADES_ABIERTO_SALIDA
+note on link
+Creación cancelada, sin cambios
+end note
+
+@enduml

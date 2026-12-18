@@ -1,0 +1,62 @@
+@startuml salirGrupo
+
+skinparam linetype polyline
+
+state GRUPO_ABIERTO
+state GRUPOS_ABIERTO_SALIDA as "GRUPOS_ABIERTO"
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPO_ABIERTO -[#green]-> salirGrupo
+note on link
+<b>Usuario</b> solicita salir del Grupo
+end note
+
+state salirGrupo as "salirGrupo()" {
+
+    state " " as SolicitandoConfirmacion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoConfirmacion
+    note on link
+    [Usuario no es DuenoGrupo exclusivo con otros miembros]
+    <b>Sistema</b> presenta confirmación de abandono del Grupo y baja en sus planes pendientes
+    <b>Sistema</b> permite solicitar confirmar salida o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Usuario es DuenoGrupo de un Grupo con otros miembros]
+    <b>Sistema</b> presenta mensaje de bloqueo: el dueño (1) no puede abandonar
+    un grupo activo sin eliminarlo primero
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Usuario</b> solicita confirmar salida
+    <b>Sistema</b> presenta confirmación de baja del Grupo
+    end note
+
+    SolicitandoConfirmacion -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar salida
+    end note
+}
+
+salirGrupo -[#green]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Baja completada; vuelve a GRUPOS_ABIERTO
+end note
+
+salirGrupo -[#red]-> GRUPO_ABIERTO_SALIDA
+note on link
+Salida bloqueada por ser DuenoGrupo, sin cambios
+end note
+
+salirGrupo -[#blue]-> GRUPO_ABIERTO_SALIDA
+note on link
+Salida cancelada, sin cambios
+end note
+
+@enduml

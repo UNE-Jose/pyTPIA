@@ -1,0 +1,31 @@
+@startsalt recomendarPlan-wireframe
+{
+    {<b>pyTPIA · Recomendación multicriterio IA</b> · Amigos UNE | [Volver al grupo]}
+    ====
+    <b>Plan recomendado:</b> Cena y bolos del viernes (tipo: mejor_plan) · <b>Fecha óptima:</b> Sáb 20/12 · 21:00–00:00
+    <b>Criterio aplicado (equidad 100% · RN-01):</b> Disponibilidad > Distancia > Precio > Preferencias
+    ====
+    {#
+    <b>Criterio</b>          | <b>Puntuación</b> | <b>Motivo calculado (RNF-01)</b>
+    1. Disponibilidad     | 9.5 / 10       | Pueden asistir 6 de 7 miembros (Cotarelo libre desde las 20:30)
+    2. Distancia          | 8.8 / 10       | Centro Santander, media de 2.1 km desde ubicaciones habituales
+    3. Precio             | 8.5 / 10       | Coste estimado 19 €, dentro del máximo de todo el grupo (20–30 €)
+    4. Preferencias       | 8.6 / 10       | Alta afinidad con valoraciones previas de bolos y cena informal
+    <b>GLOBAL</b>          | <b>8.9 / 10</b> | <b>Opción más equilibrada del grupo</b>
+    }
+    --
+    {[Abrir plan recomendado] | [Generar nuevo plan IA] | [Confirmar plan]}
+}
+@endsalt
+
+@startsalt recomendarPlan-wireframe-sin-compatibilidad
+{
+    {<b>pyTPIA · Recomendación multicriterio IA</b> · Amigos UNE | [Volver al grupo]}
+    ====
+    <color:red><b>No se encontró ninguna franja compatible para recomendar esta semana.</b></color>
+    Todos los candidatos tienen fechas marcadas como ocupadas en el Calendario (RN-11)
+    o superan el presupuesto máximo del grupo.
+    --
+    {[Volver al grupo]}
+}
+@endsalt

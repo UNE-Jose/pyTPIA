@@ -1,0 +1,65 @@
+@startuml actualizarPerfil
+
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> actualizarPerfil
+note on link
+<b>Usuario</b> solicita actualizar su perfil
+end note
+
+state actualizarPerfil as "actualizarPerfil()" {
+
+    state " " as EditandoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> EditandoDatos
+    note on link
+    <b>Sistema</b> muestra datos actuales del Usuario
+    <b>Sistema</b> permite introducir nombre, ubicación habitual,
+    presupuesto máximo y preferencias
+    <b>Sistema</b> permite solicitar guardar cambios o cancelar
+    end note
+
+    EditandoDatos -[#green]-> c
+    note on link
+    <b>Usuario</b> introduce los datos modificados
+    <b>Usuario</b> solicita guardar cambios
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos válidos y presupuesto >= 0]
+    <b>Sistema</b> presenta el perfil actualizado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [campos obligatorios vacíos o presupuesto negativo]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    EditandoDatos -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar edición
+    end note
+}
+
+actualizarPerfil -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+Perfil actualizado en PERFIL_ABIERTO
+end note
+
+actualizarPerfil -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+Error de validación, sin cambios
+end note
+
+actualizarPerfil -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+Edición cancelada, sin cambios
+end note
+
+@enduml

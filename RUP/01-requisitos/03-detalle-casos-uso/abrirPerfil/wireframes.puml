@@ -1,0 +1,14 @@
+@startsalt abrirPerfil-wireframe
+{
+    {<b>pyTPIA · Mi Perfil</b> · José Luis de la Asunción | [Inicio]}
+    ====
+    <b>Nombre:</b> José Luis de la Asunción
+    <b>Correo:</b> jose.luis@uneatlantico.es
+    <b>Ubicación habitual:</b> Santander · El Sardinero
+    <b>Presupuesto máximo:</b> 25 €
+    ====
+    <b>Preferencias calibradas:</b> Ocio invernal, Bolos, Escape Room, Gastronomía informal
+    --
+    {[Actualizar perfil] | [Resetear intereses] | [Eliminar perfil]}
+}
+@endsalt

@@ -1,0 +1,13 @@
+@startsalt eliminarPlan-wireframe
+{
+    {<b>pyTPIA · Eliminar plan</b> · Escape Room 4 personas}
+    ====
+    <b>Estado actual:</b> PROPUESTO (en PLAN PENDIENTE) · <b>Asistentes:</b> 0 confirmados
+    ====
+    <color:DarkOrange><b>¿Seguro que deseas eliminar definitivamente este plan?</b></color>
+    Se eliminarán sus actividades propuestas y se retirará del Calendario del grupo.
+    <i>Para conservarlo reutilizable en recámara, usa [Cancelar plan] en lugar de eliminar.</i>
+    --
+    {[Confirmar eliminación] | [Cancelar]}
+}
+@endsalt

@@ -1,0 +1,65 @@
+@startuml posponerPlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> posponerPlan
+note on link
+<b>Promotor</b> solicita posponer el Plan (p. ej. tras alarma RN-09)
+end note
+
+state posponerPlan as "posponerPlan()" {
+
+    state " " as SeleccionandoNuevaFecha
+    state c <<choice>>
+
+    [*] -[#green]-> SeleccionandoNuevaFecha
+    note on link
+    <b>Sistema</b> muestra aviso actual de asistencia y fecha vigente del Plan
+    <b>Sistema</b> permite introducir nueva fecha y horario (o dejar fecha pendiente / SIN_PLANIFICAR)
+    <b>Sistema</b> permite solicitar confirmar posposición o cancelar
+    end note
+
+    SeleccionandoNuevaFecha -[#green]-> c
+    note on link
+    <b>Promotor</b> introduce nueva fecha/horario (u opción sin fecha fija)
+    <b>Promotor</b> solicita posponer Plan
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [Plan en PLAN PENDIENTE y nueva fecha válida o sin fecha]
+    <b>Sistema</b> actualiza Calendario (RF-24) y pasa Plan a PROPUESTO (con nueva fecha)
+    o a SIN_PLANIFICAR (si queda sin fecha)
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan EN CURSO/REALIZADO o nueva fecha en el pasado]
+    <b>Sistema</b> presenta mensaje de error o estado bloqueado
+    end note
+
+    SeleccionandoNuevaFecha -[#blue]-> [*]
+    note on link
+    <b>Promotor</b> solicita cancelar posposición
+    end note
+}
+
+posponerPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Plan pospuesto y Calendario actualizado
+end note
+
+posponerPlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+No se pudo posponer, sin cambios
+end note
+
+posponerPlan -[#blue]-> PLAN_ABIERTO_SALIDA
+note on link
+Posposición cancelada
+end note
+
+@enduml

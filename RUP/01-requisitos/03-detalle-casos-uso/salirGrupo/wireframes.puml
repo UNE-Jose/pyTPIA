@@ -1,0 +1,11 @@
+@startsalt salirGrupo-wireframe
+{
+    {<b>pyTPIA · Salir del grupo</b> · Compañeros Carrera}
+    ====
+    <color:DarkOrange><b>¿Seguro que quieres abandonar este grupo?</b></color>
+    Dejarás de ver los planes propuestos y se cancelará tu asistencia
+    en los planes futuros del grupo.
+    --
+    {[Confirmar salida] | [Cancelar]}
+}
+@endsalt

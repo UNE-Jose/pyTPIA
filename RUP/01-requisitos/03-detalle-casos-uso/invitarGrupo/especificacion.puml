@@ -1,0 +1,64 @@
+@startuml invitarGrupo
+
+skinparam linetype polyline
+
+state GRUPO_ABIERTO
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPO_ABIERTO -[#green]-> invitarGrupo
+note on link
+<b>AdminGrupo</b> solicita invitar al Grupo
+end note
+
+state invitarGrupo as "invitarGrupo()" {
+
+    state " " as GestionandoInvitacion
+    state c <<choice>>
+
+    [*] -[#green]-> GestionandoInvitacion
+    note on link
+    <b>Sistema</b> muestra codigoInvitacion y enlace directo del Grupo
+    <b>Sistema</b> permite introducir correo del invitado o regenerar código
+    <b>Sistema</b> permite solicitar enviar invitación o cerrar
+    end note
+
+    GestionandoInvitacion -[#green]-> c
+    note on link
+    <b>AdminGrupo</b> introduce correo del invitado (o solicita regenerar código)
+    <b>AdminGrupo</b> solicita confirmar envío
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [usuario invitado válido y no miembro o código regenerado]
+    <b>Sistema</b> presenta confirmación de invitación enviada / código actualizado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [correo inexistente o el usuario ya pertenece al Grupo]
+    <b>Sistema</b> presenta aviso de invitación no válida
+    end note
+
+    GestionandoInvitacion -[#blue]-> [*]
+    note on link
+    <b>AdminGrupo</b> solicita cancelar / cerrar
+    end note
+}
+
+invitarGrupo -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Invitación gestionada; vuelve a GRUPO_ABIERTO
+end note
+
+invitarGrupo -[#red]-> GRUPO_ABIERTO_SALIDA
+note on link
+Invitación rechazada, sin cambios
+end note
+
+invitarGrupo -[#blue]-> GRUPO_ABIERTO_SALIDA
+note on link
+Operación cancelada
+end note
+
+@enduml

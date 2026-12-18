@@ -1,0 +1,13 @@
+@startsalt solicitarUnirseGrupo-wireframe
+{
+    {<b>pyTPIA · Solicitar acceso a grupo</b> | [Inicio] | [Volver a Grupos]}
+    ====
+    <b>Grupo seleccionado (longitud 1):</b> Senderismo Cantabria
+    <b>Amigos en común:</b> Alejandro de la Peña, Cotarelo
+    ====
+    <b>Mensaje opcional para los administradores:</b>
+    "¡Hola! Me apunto a las salidas de fin de semana con Alejandro.        "
+    --
+    {[Enviar solicitud] | [Cancelar]}
+}
+@endsalt

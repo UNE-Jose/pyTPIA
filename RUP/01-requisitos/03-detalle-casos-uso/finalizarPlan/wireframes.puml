@@ -1,0 +1,14 @@
+@startsalt finalizarPlan-wireframe
+{
+    {<b>pyTPIA · Notificación automática tras finalizar el plan (RF-23)</b>}
+    ====
+    <b>El plan "Patinar sobre hielo y churros" ha finalizado (Vie 19/12 · 21:00).</b>
+    <b>Estado actualizado:</b> REALIZADO
+    ====
+    <b>¿Qué tal te ha parecido el plan?</b>
+    Tu opinión permite que la IA aprenda de vuestros gustos para recomendar
+    mejores quedadas y nuevas actividades (RF-16, RN-10).
+    --
+    {[Ir a valorar plan] | [Valorar actividades]}
+}
+@endsalt

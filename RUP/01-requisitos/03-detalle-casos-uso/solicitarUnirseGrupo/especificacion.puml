@@ -1,0 +1,61 @@
+@startuml solicitarUnirseGrupo
+
+skinparam linetype polyline
+
+state GRUPOS_ABIERTO
+state GRUPOS_ABIERTO_SALIDA as "GRUPOS_ABIERTO"
+
+GRUPOS_ABIERTO -[#green]-> solicitarUnirseGrupo
+note on link
+<b>Usuario</b> selecciona Grupo de longitud 1 y solicita unirse
+end note
+
+state solicitarUnirseGrupo as "solicitarUnirseGrupo()" {
+
+    state " " as IntroduciendoMensaje
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> IntroduciendoMensaje
+    note on link
+    [Grupo de longitud 1 y sin solicitud pendiente ni pertenencia previa]
+    <b>Sistema</b> muestra datos básicos del Grupo seleccionado
+    <b>Sistema</b> permite introducir mensaje opcional para los administradores
+    <b>Sistema</b> permite solicitar enviar solicitud o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [solicitud ya enviada o Usuario ya miembro]
+    <b>Sistema</b> presenta aviso de solicitud duplicada
+    end note
+
+    IntroduciendoMensaje -[#green]-> [*]
+    note on link
+    <b>Usuario</b> introduce mensaje opcional y solicita enviar solicitud
+    <b>Sistema</b> presenta confirmación de solicitud registrada para AdminGrupo
+    end note
+
+    IntroduciendoMensaje -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar solicitud
+    end note
+}
+
+solicitarUnirseGrupo -[#green]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Solicitud enviada; queda pendiente de responderSolicitudGrupo()
+end note
+
+solicitarUnirseGrupo -[#red]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Solicitud rechazada por duplicidad, sin cambios
+end note
+
+solicitarUnirseGrupo -[#blue]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Solicitud cancelada, sin cambios
+end note
+
+@enduml

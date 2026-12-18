@@ -1,0 +1,74 @@
+@startuml editarPlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> editarPlan
+note on link
+<b>Promotor</b> solicita editar el Plan
+end note
+
+state editarPlan as "editarPlan()" {
+
+    state " " as EditandoPlan
+    state cPre <<choice>>
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> EditandoPlan
+    note on link
+    [Plan en PLAN PENDIENTE o SIN_PLANIFICAR]
+    <b>Sistema</b> muestra atributos actuales del Plan
+    <b>Sistema</b> permite introducir cambios de nombre, descripción, ubicación, coste,
+    fecha, horario y mínimo de asistentes
+    <b>Sistema</b> permite solicitar guardar cambios o cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Plan EN CURSO o REALIZADO]
+    <b>Sistema</b> presenta bloqueo de edición sobre plan en marcha o finalizado
+    end note
+
+    EditandoPlan -[#green]-> cVal
+    note on link
+    <b>Promotor</b> introduce datos modificados y solicita guardar
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [datos válidos (si estaba en SIN_PLANIFICAR con nueva fecha, pasa a PROPUESTO)]
+    <b>Sistema</b> actualiza Plan y sincroniza fecha/horario en Calendario (RF-24)
+    end note
+
+    cVal -[#red]-> [*]
+    note on link
+    [datos obligatorios vacíos o franja horaria inválida]
+    <b>Sistema</b> presenta error de validación
+    end note
+
+    EditandoPlan -[#blue]-> [*]
+    note on link
+    <b>Promotor</b> solicita cancelar edición
+    end note
+}
+
+editarPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Plan y Calendario actualizados en PLAN_ABIERTO
+end note
+
+editarPlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Edición rechazada o bloqueada, sin cambios
+end note
+
+editarPlan -[#blue]-> PLAN_ABIERTO_SALIDA
+note on link
+Edición cancelada, sin cambios
+end note
+
+@enduml

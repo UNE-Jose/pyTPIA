@@ -1,0 +1,15 @@
+@startsalt consultarPlanes-wireframe
+{
+    {<b>pyTPIA · Planes del grupo "Amigos UNE"</b> | [Crear plan] | [Recomendar plan]}
+    ====
+    <b>Listado integrado de planes (sin estado intermedio PLANES_ABIERTO · D-07)</b>
+    {#
+    <b>Plan</b>                        | <b>Fecha y hora</b>   | <b>Origen</b> | <b>Estado</b>      | <b>Acción</b>
+    Patinar sobre hielo y churros   | Vie 19/12 · 18:00   | miembro     | CONFIRMADO      | [Consultar plan]
+    Cena y bolos del viernes        | Sáb 20/12 · 21:00   | ia          | RECOMENDADO     | [Consultar plan]
+    Ruta gastronómica Santander     | —                   | miembro     | SIN_PLANIFICAR  | [Consultar plan]
+    }
+    --
+    <i>Vista pasiva integrada en SESION_INICIADA (RF-21) y GRUPO_ABIERTO (Revision01 sección 4.2).</i>
+}
+@endsalt

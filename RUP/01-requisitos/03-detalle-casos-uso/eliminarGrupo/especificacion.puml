@@ -1,0 +1,68 @@
+@startuml eliminarGrupo
+
+skinparam linetype polyline
+
+state GRUPOS_ABIERTO
+state GRUPO_ABIERTO
+state GRUPOS_ABIERTO_SALIDA as "GRUPOS_ABIERTO"
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPOS_ABIERTO -[#green]-> eliminarGrupo
+note on link
+<b>DuenoGrupo</b> solicita eliminar Grupo desde listado
+end note
+
+GRUPO_ABIERTO -[#green]-> eliminarGrupo
+note on link
+<b>DuenoGrupo</b> solicita eliminar Grupo desde su ficha
+end note
+
+state eliminarGrupo as "eliminarGrupo()" {
+
+    state " " as SolicitandoConfirmacion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoConfirmacion
+    note on link
+    [actor es DuenoGrupo (1) del Grupo]
+    <b>Sistema</b> presenta advertencia irreversible sobre eliminación del Grupo
+    y retirada de sus planes pendientes del Calendario de los miembros
+    <b>Sistema</b> permite solicitar confirmar eliminación o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [no hay planes bloqueantes o falta permiso de DuenoGrupo]
+    <b>Sistema</b> presenta mensaje de permiso denegado
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>DuenoGrupo</b> solicita confirmar eliminación
+    <b>Sistema</b> presenta confirmación de Grupo disuelto
+    end note
+
+    SolicitandoConfirmacion -[#blue]-> [*]
+    note on link
+    <b>DuenoGrupo</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarGrupo -[#green]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Grupo eliminado; retorna a GRUPOS_ABIERTO
+end note
+
+eliminarGrupo -[#red]-> GRUPO_ABIERTO_SALIDA
+note on link
+Operación denegada, sin cambios
+end note
+
+eliminarGrupo -[#blue]-> GRUPO_ABIERTO_SALIDA
+note on link
+Eliminación cancelada, sin cambios
+end note
+
+@enduml

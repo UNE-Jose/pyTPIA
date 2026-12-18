@@ -1,0 +1,17 @@
+@startsalt verCalendario-wireframe
+{
+    {<b>pyTPIA · Mi Calendario</b> | [Inicio] | [Actualizar disponibilidad]}
+    ====
+    <b>Zona horaria:</b> Europe/Madrid · Diciembre 2026
+    ====
+    {#
+    <b>Fecha</b>      | <b>Franja</b>    | <b>Estado</b>          | <b>Plan / Motivo</b>              | <b>Acción</b>
+    Vie 19/12/2026 | 18:00–21:00   | Ocupado (Plan)      | Patinar sobre hielo y churros     | [Consultar plan]
+    Sáb 20/12/2026 | 21:00–00:00   | Tentativo (IA)      | Cena y bolos del viernes          | [Consultar plan]
+    Dom 21/12/2026 | Todo el día   | Ocupado (Manual)    | Compromiso familiar               | —
+    Lun 22/12/2026 | Libre         | Disponible          | —                                 | —
+    }
+    --
+    <i>Los planes creados y las fechas marcadas como ocupadas se reflejan directamente en Calendario (RF-24, RN-11).</i>
+}
+@endsalt

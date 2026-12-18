@@ -1,0 +1,16 @@
+@startsalt valorarActividad-wireframe
+{
+    {<b>pyTPIA · Valorar actividad (en contexto del Plan · RN-10)</b>}
+    ====
+    <b>Actividad:</b> Patinaje sobre hielo · <b>Plan:</b> Patinar sobre hielo y churros (REALIZADO)
+    ====
+    {
+        <b>Puntuación de esta actividad (1–5) (*):</b> | ^5 · Muy buena^
+    }
+    <b>Comentario individual:</b>
+    "La pista de hielo fue genial aunque la merienda de después flojeó.       "
+    <i>Esta valoración independiente evita penalizar actividades buenas dentro de planes irregulares.</i>
+    --
+    {[Guardar valoración] | [Cancelar]}
+}
+@endsalt

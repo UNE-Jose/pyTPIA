@@ -1,0 +1,54 @@
+@startuml iniciarSesion
+
+skinparam linetype polyline
+
+state SESION_CERRADA
+state SESION_INICIADA_SALIDA as "SESION_INICIADA"
+state SESION_CERRADA_SALIDA as "SESION_CERRADA"
+
+SESION_CERRADA -[#green]-> iniciarSesion
+note on link
+<b>UsuarioNoRegistrado</b> solicita iniciar sesión
+end note
+
+state iniciarSesion as "iniciarSesion()" {
+
+    state " " as IntroduciendoCredenciales
+    state c <<choice>>
+
+    [*] -[#green]-> IntroduciendoCredenciales
+    note on link
+    <b>Sistema</b> permite introducir correo y contraseña
+    <b>Sistema</b> permite solicitar acceso
+    end note
+
+    IntroduciendoCredenciales -[#green]-> c
+    note on link
+    <b>UsuarioNoRegistrado</b> introduce correo y contraseña
+    <b>UsuarioNoRegistrado</b> solicita acceder
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [credenciales válidas]
+    <b>Sistema</b> extiende hacia abrirInicio()
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [credenciales inválidas]
+    <b>Sistema</b> presenta error de autenticación
+    end note
+}
+
+iniciarSesion -[#green]-> SESION_INICIADA_SALIDA
+note on link
+Sesión iniciada; muestra inicio
+end note
+
+iniciarSesion -[#red]-> SESION_CERRADA_SALIDA
+note on link
+Acceso denegado, permanece en SESION_CERRADA
+end note
+
+@enduml

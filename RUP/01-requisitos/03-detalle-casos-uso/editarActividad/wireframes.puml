@@ -1,0 +1,16 @@
+@startsalt editarActividad-wireframe
+{
+    {<b>pyTPIA · Editar actividad (Promotor)</b> · Chocolate con churros}
+    ====
+    {
+        <b>Nombre (*):</b>            | "Chocolate con churros        "
+        <b>Categoría (*):</b>         | "Gastronomía                  "
+        <b>Estacionalidad (*):</b>    | ^Invierno^
+        <b>Ubicación (*):</b>         | "Santander · Chocolatería Áliva"
+        <b>Coste aprox. (€):</b>      | "7                            "
+        <b>Duración estimada (min):</b>| "45                          "
+    }
+    --
+    {[Guardar cambios] | [Cancelar]}
+}
+@endsalt

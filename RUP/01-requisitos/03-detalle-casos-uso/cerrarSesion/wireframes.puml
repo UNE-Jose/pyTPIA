@@ -1,0 +1,15 @@
+@startsalt cerrarSesion-wireframe
+{
+    {<b>pyTPIA · Planificador inteligente de planes</b> | [Registrarse]}
+    ====
+    <b>Sesión cerrada</b>
+    Has cerrado sesión correctamente. Introduce tus credenciales para volver a entrar.
+    ====
+    {
+        <b>Correo (*):</b>     | "                              "
+        <b>Contraseña (*):</b> | "                              "
+    }
+    --
+    {[Acceder]}
+}
+@endsalt

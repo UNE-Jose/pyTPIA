@@ -1,0 +1,63 @@
+@startuml eliminarPlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> eliminarPlan
+note on link
+<b>Promotor</b> solicita eliminar el Plan
+end note
+
+state eliminarPlan as "eliminarPlan()" {
+
+    state " " as SolicitandoConfirmacion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoConfirmacion
+    note on link
+    [Plan en estado PLAN PENDIENTE o SIN_PLANIFICAR]
+    <b>Sistema</b> presenta advertencia irreversible de eliminación del Plan,
+    sus actividades asociadas y retirada del Calendario
+    <b>Sistema</b> permite solicitar confirmar eliminación o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan en estado EN_CURSO o REALIZADO]
+    <b>Sistema</b> presenta mensaje de bloqueo: un plan en curso o realizado
+    no puede eliminarse (RN-08)
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Promotor</b> solicita confirmar eliminación
+    <b>Sistema</b> presenta confirmación de Plan eliminado
+    end note
+
+    SolicitandoConfirmacion -[#blue]-> [*]
+    note on link
+    <b>Promotor</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarPlan -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Plan eliminado; retorna a GRUPO_ABIERTO
+end note
+
+eliminarPlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Eliminación bloqueada por estado, sin cambios
+end note
+
+eliminarPlan -[#blue]-> PLAN_ABIERTO_SALIDA
+note on link
+Eliminación cancelada, sin cambios
+end note
+
+@enduml

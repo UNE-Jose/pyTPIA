@@ -1,0 +1,64 @@
+@startuml unirseGrupo
+
+skinparam linetype polyline
+
+state GRUPOS_ABIERTO
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+state GRUPOS_ABIERTO_SALIDA as "GRUPOS_ABIERTO"
+
+GRUPOS_ABIERTO -[#green]-> unirseGrupo
+note on link
+<b>Usuario</b> solicita unirse a un Grupo mediante código o enlace
+end note
+
+state unirseGrupo as "unirseGrupo()" {
+
+    state " " as IntroduciendoCodigo
+    state c <<choice>>
+
+    [*] -[#green]-> IntroduciendoCodigo
+    note on link
+    <b>Sistema</b> permite introducir codigoInvitacion o enlace de invitación
+    <b>Sistema</b> permite solicitar confirmar acceso o cancelar
+    end note
+
+    IntroduciendoCodigo -[#green]-> c
+    note on link
+    <b>Usuario</b> introduce código de invitación
+    <b>Usuario</b> solicita unirse al Grupo
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [código válido y Usuario no pertenece aún al Grupo]
+    <b>Sistema</b> vincula al Usuario en el Grupo y presenta el Grupo
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [código inexistente o Usuario ya miembro]
+    <b>Sistema</b> presenta mensaje de código inválido o pertenencia previa
+    end note
+
+    IntroduciendoCodigo -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar acceso
+    end note
+}
+
+unirseGrupo -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Incorporación completada en GRUPO_ABIERTO
+end note
+
+unirseGrupo -[#red]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Acceso rechazado, permanece en GRUPOS_ABIERTO
+end note
+
+unirseGrupo -[#blue]-> GRUPOS_ABIERTO_SALIDA
+note on link
+Acceso cancelado, sin cambios
+end note
+
+@enduml

@@ -1,0 +1,14 @@
+@startsalt asignarAdministrador-wireframe
+{
+    {<b>pyTPIA · Asignar administrador</b> · Amigos UNE | [Volver al grupo]}
+    ====
+    <b>Selecciona un miembro para otorgarle rol de AdminGrupo:</b>
+    {#
+    <b>Miembro</b>            | <b>Rol actual</b> | <b>Acción</b>
+    Alejandro de la Peña   | Usuario        | [Designar administrador]
+    Cotarelo               | Usuario        | [Designar administrador]
+    }
+    --
+    {[Cancelar]}
+}
+@endsalt

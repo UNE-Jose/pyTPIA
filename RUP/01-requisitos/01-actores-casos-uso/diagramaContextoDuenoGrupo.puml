@@ -1,0 +1,65 @@
+@startuml diagramaContextoDuenoGrupo
+
+left to right direction
+skinparam linetype polyline
+
+' Estados del Diagrama de Contexto de DuenoGrupo (hereda de AdminGrupo y Usuario)
+state SESION_CERRADA
+state SESION_INICIADA
+state PERFIL_ABIERTO
+state GRUPOS_ABIERTO
+state GRUPO_ABIERTO
+state CALENDARIO_ABIERTO
+state PLAN_ABIERTO
+state ACTIVIDADES_ABIERTO
+state ACTIVIDAD_ABIERTO
+
+[*] --> SESION_CERRADA
+
+' === Flujo de sesion (heredado de Usuario) ===
+SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
+SESION_CERRADA --> SESION_INICIADA : iniciarSesion()
+SESION_INICIADA --> SESION_CERRADA : cerrarSesion()
+
+' === Flujo de perfil (heredado de Usuario) ===
+SESION_INICIADA --> PERFIL_ABIERTO : abrirPerfil()
+PERFIL_ABIERTO --> SESION_INICIADA : abrirInicio()
+PERFIL_ABIERTO --> PERFIL_ABIERTO : actualizarPerfil()\nresetearIntereses()
+PERFIL_ABIERTO --> SESION_CERRADA : eliminarPerfil()
+
+' === Flujo de grupos (Usuario + AdminGrupo + DuenoGrupo) ===
+SESION_INICIADA --> GRUPOS_ABIERTO : verGrupos()
+GRUPOS_ABIERTO --> SESION_INICIADA : abrirInicio()
+GRUPOS_ABIERTO --> GRUPOS_ABIERTO : solicitarUnirseGrupo()\neliminarGrupo()
+
+GRUPOS_ABIERTO --> GRUPO_ABIERTO : crearGrupo()\nverGrupo()\nunirseGrupo()
+GRUPO_ABIERTO --> GRUPOS_ABIERTO : verGrupos()\nsalirGrupo()\neliminarGrupo()
+' Gobierno propio de AdminGrupo (actualizar, invitar, responder) y DuenoGrupo (asignar/retirar admin)
+GRUPO_ABIERTO --> GRUPO_ABIERTO : actualizarGrupo()\ninvitarGrupo()\nresponderSolicitudGrupo()\nasignarAdministrador()\nretirarAdministrador()
+
+' === Flujo de calendario (heredado de Usuario) ===
+SESION_INICIADA --> CALENDARIO_ABIERTO : verCalendario()
+CALENDARIO_ABIERTO --> SESION_INICIADA : abrirInicio()
+CALENDARIO_ABIERTO --> CALENDARIO_ABIERTO : actualizarCalendario()
+
+' === Flujo de planes (heredado de Usuario) ===
+SESION_INICIADA --> PLAN_ABIERTO : consultarPlan()
+PLAN_ABIERTO --> SESION_INICIADA : abrirInicio()
+
+GRUPO_ABIERTO --> PLAN_ABIERTO : crearPlan()\nconsultarPlan()
+PLAN_ABIERTO --> GRUPO_ABIERTO : verGrupo()
+
+CALENDARIO_ABIERTO --> PLAN_ABIERTO : consultarPlan()
+PLAN_ABIERTO --> CALENDARIO_ABIERTO : verCalendario()
+
+PLAN_ABIERTO --> PLAN_ABIERTO : unirsePlan()\nsalirsePlan()\nconfirmarAsistencia()\nindicarPreferenciaPlan()\nvalorarPlan()
+
+' === Flujo de actividades (heredado de Usuario) ===
+PLAN_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()
+ACTIVIDADES_ABIERTO --> PLAN_ABIERTO : consultarPlan()
+
+ACTIVIDADES_ABIERTO --> ACTIVIDAD_ABIERTO : seleccionarActividad()
+ACTIVIDAD_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()
+ACTIVIDAD_ABIERTO --> ACTIVIDAD_ABIERTO : valorarActividad()
+
+@enduml

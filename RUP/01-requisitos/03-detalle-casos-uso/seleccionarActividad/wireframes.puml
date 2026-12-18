@@ -1,0 +1,12 @@
+@startsalt seleccionarActividad-wireframe
+{
+    {<b>pyTPIA · Patinaje sobre hielo</b> | [Consultar actividades] | [Valorar actividad]}
+    ====
+    <b>Plan:</b> Patinar sobre hielo y churros · <b>Estado:</b> ASIGNADA (en ACTIVIDAD ACTIVA)
+    <b>Categoría:</b> Ocio deportivo · <b>Estacionalidad:</b> Invierno (RF-25)
+    <b>Ubicación:</b> Palacio de Deportes · <b>Coste aprox.:</b> 12 € · <b>Duración:</b> 90 min
+    <b>Origen:</b> miembro
+    --
+    {[Editar (Promotor)] | [Desasignar (Promotor)] | [Eliminar (Promotor)]}
+}
+@endsalt

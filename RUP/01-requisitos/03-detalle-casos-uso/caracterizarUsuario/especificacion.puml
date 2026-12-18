@@ -1,0 +1,84 @@
+@startuml caracterizarUsuario
+
+skinparam linetype polyline
+
+state SESION_CERRADA
+state PERFIL_ABIERTO
+state SESION_CERRADA_SALIDA as "SESION_CERRADA"
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+SESION_CERRADA -[#green]-> caracterizarUsuario
+note on link
+extensión tras <b>registrarUsuario()</b>
+end note
+
+PERFIL_ABIERTO -[#green]-> caracterizarUsuario
+note on link
+inclusión tras <b>resetearIntereses()</b>
+end note
+
+state caracterizarUsuario as "caracterizarUsuario()" {
+
+    state " " as SeleccionandoPlanes
+    state " " as ReordenandoSugerencia
+    state c <<choice>>
+
+    [*] -[#green]-> SeleccionandoPlanes
+    note on link
+    <b>Sistema</b> presenta catálogo inicial de planes y actividades por temporada
+    <b>Sistema</b> permite seleccionar opciones preferidas o construir plan ideal
+    end note
+
+    SeleccionandoPlanes -[#green]-> ReordenandoSugerencia
+    note on link
+    <b>Actor</b> selecciona hasta 3 planes favoritos
+    <b>Actor</b> solicita sugerencia inicial de IA
+    <b>Sistema</b> presenta lista sugerida ordenada por afinidad
+    <b>Sistema</b> permite reordenar prioridades y confirmar caracterización
+    end note
+
+    ReordenandoSugerencia -[#green]-> c
+    note on link
+    <b>Actor</b> introduce orden definitivo de intereses
+    <b>Actor</b> solicita guardar caracterización
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [al menos una preferencia seleccionada]
+    <b>Sistema</b> presenta perfil de preferencias inicializado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [selección vacía]
+    <b>Sistema</b> presenta aviso de selección mínima requerida
+    end note
+
+    SeleccionandoPlanes -[#blue]-> [*]
+    note on link
+    <b>Actor</b> solicita omitir caracterización
+    end note
+
+    ReordenandoSugerencia -[#blue]-> [*]
+    note on link
+    <b>Actor</b> solicita omitir caracterización
+    end note
+}
+
+caracterizarUsuario -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+Preferencias calibradas en Usuario
+end note
+
+caracterizarUsuario -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+Caracterización incompleta, sin cambios
+end note
+
+caracterizarUsuario -[#blue]-> SESION_CERRADA_SALIDA
+note on link
+Caracterización omitida en alta, listo para iniciarSesion()
+end note
+
+@enduml

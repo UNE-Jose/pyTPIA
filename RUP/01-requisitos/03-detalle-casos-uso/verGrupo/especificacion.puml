@@ -1,0 +1,36 @@
+@startuml verGrupo
+
+skinparam linetype polyline
+
+state GRUPOS_ABIERTO
+state PLAN_ABIERTO
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPOS_ABIERTO -[#green]-> verGrupo
+note on link
+<b>Usuario</b> solicita ver un Grupo
+end note
+
+PLAN_ABIERTO -[#green]-> verGrupo
+note on link
+<b>Usuario</b> solicita volver al Grupo del Plan
+end note
+
+state verGrupo as "verGrupo()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra nombre, descripción, código de invitación (si procede),
+    ordenPrioridad, miembros (roles DuenoGrupo/AdminGrupo/Usuario) y
+    listado pasivo de planes del Grupo (consultarPlanes())
+    <b>Sistema</b> permite solicitar crearPlan(), consultarPlan(), salirGrupo(), verGrupos()
+    y acciones de gobierno según rol (AdminGrupo/DuenoGrupo) o recomendarPlan() [Promotor]
+    end note
+}
+
+verGrupo -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Detalle y planes del Grupo presentados en GRUPO_ABIERTO
+end note
+
+@enduml

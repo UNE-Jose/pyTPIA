@@ -1,0 +1,11 @@
+@startsalt salirsePlan-wireframe
+{
+    {<b>pyTPIA · Salirse del plan</b> · Escape Room 4 personas}
+    ====
+    <color:DarkOrange><b>¿Seguro que deseas desapuntarte de este plan?</b></color>
+    Este plan requiere un mínimo estricto de <b>4 asistentes</b> (actualmente hay 4).
+    Al darte de baja se liberará tu Calendario y saltará un aviso al promotor (RN-09).
+    --
+    {[Confirmar baja] | [Cancelar]}
+}
+@endsalt

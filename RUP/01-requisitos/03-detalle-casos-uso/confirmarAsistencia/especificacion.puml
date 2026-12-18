@@ -1,0 +1,43 @@
+@startuml confirmarAsistencia
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> confirmarAsistencia
+note on link
+<b>Usuario</b> solicita confirmar su asistencia al Plan
+end note
+
+state confirmarAsistencia as "confirmarAsistencia()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [Plan en PLAN PENDIENTE y fecha no ocupada en Calendario]
+    <b>Sistema</b> registra asistencia confirmada del Usuario (actualiza Calendario)
+    <b>Sistema</b> evalúa si se alcanza minimoAsistentes (RN-07) y presenta confirmación
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan en SIN_PLANIFICAR/EN_CURSO/REALIZADO o fecha bloqueada en Calendario]
+    <b>Sistema</b> presenta mensaje de bloqueo de confirmación
+    end note
+}
+
+confirmarAsistencia -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Asistencia individual confirmada en PLAN_ABIERTO
+end note
+
+confirmarAsistencia -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+No se pudo confirmar asistencia, sin cambios
+end note
+
+@enduml

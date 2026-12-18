@@ -1,0 +1,29 @@
+@startuml abrirPerfil
+
+skinparam linetype polyline
+
+state SESION_INICIADA
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+SESION_INICIADA -[#green]-> abrirPerfil
+note on link
+<b>Usuario</b> solicita abrir su Perfil
+end note
+
+state abrirPerfil as "abrirPerfil()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra nombre, correo, ubicación habitual,
+    presupuesto máximo y preferencias del Usuario
+    <b>Sistema</b> permite solicitar actualizar perfil (actualizarPerfil()),
+    resetear intereses (resetearIntereses()), eliminar perfil (eliminarPerfil()) o abrir Inicio (abrirInicio())
+    end note
+}
+
+abrirPerfil -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+Perfil presentado en PERFIL_ABIERTO
+end note
+
+@enduml

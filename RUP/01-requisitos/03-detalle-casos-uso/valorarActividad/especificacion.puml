@@ -1,0 +1,61 @@
+@startuml valorarActividad
+
+skinparam linetype polyline
+
+state ACTIVIDAD_ABIERTO
+state ACTIVIDAD_ABIERTO_SALIDA as "ACTIVIDAD_ABIERTO"
+
+ACTIVIDAD_ABIERTO -[#green]-> valorarActividad
+note on link
+<b>Usuario</b> solicita valorar la Actividad dentro del Plan
+end note
+
+state valorarActividad as "valorarActividad()" {
+
+    state " " as IntroduciendoValoracion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> IntroduciendoValoracion
+    note on link
+    [Actividad en estado REALIZADA (Plan REALIZADO) y Usuario asistió al Plan (RN-03, RN-10)]
+    <b>Sistema</b> muestra datos de la Actividad y del Plan en que se realizó
+    <b>Sistema</b> permite introducir puntuación individual (1..5) y comentario
+    <b>Sistema</b> permite solicitar guardar valoración o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Actividad no REALIZADA o Usuario no asistió al Plan]
+    <b>Sistema</b> presenta bloqueo: solo se valora tras realizarse dentro del Plan (RN-10)
+    end note
+
+    IntroduciendoValoracion -[#green]-> [*]
+    note on link
+    <b>Usuario</b> introduce puntuación y comentario, y solicita guardar
+    <b>Sistema</b> registra Valoracion (tipo=valoracion_posterior) vinculada a Usuario, Plan y Actividad
+    end note
+
+    IntroduciendoValoracion -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar valoración
+    end note
+}
+
+valorarActividad -[#green]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Valoración individual registrada en ACTIVIDAD_ABIERTO (RN-10)
+end note
+
+valorarActividad -[#red]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Valoración bloqueada, sin cambios
+end note
+
+valorarActividad -[#blue]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Valoración cancelada
+end note
+
+@enduml

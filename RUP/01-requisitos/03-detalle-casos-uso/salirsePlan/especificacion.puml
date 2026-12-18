@@ -1,0 +1,61 @@
+@startuml salirsePlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> salirsePlan
+note on link
+<b>Usuario</b> solicita salirse del Plan
+end note
+
+state salirsePlan as "salirsePlan()" {
+
+    state " " as SolicitandoConfirmacion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoConfirmacion
+    note on link
+    [Usuario adherido y Plan no está EN CURSO ni REALIZADO]
+    <b>Sistema</b> presenta advertencia (e indica si bajaría del mínimo de asistentes)
+    <b>Sistema</b> permite solicitar confirmar baja o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan ya EN CURSO o REALIZADO, o Usuario no adherido]
+    <b>Sistema</b> presenta mensaje de operación no permitida
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Usuario</b> solicita confirmar baja
+    <b>Sistema</b> retira al Usuario del Plan, libera su Calendario y emite alarma
+    al Promotor si asistentes confirmados < minimoAsistentes (RF-29, RN-09)
+    end note
+
+    SolicitandoConfirmacion -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar baja
+    end note
+}
+
+salirsePlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Baja aplicada (con posible alarma RN-09 para posponerPlan())
+end note
+
+salirsePlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Baja denegada, sin cambios
+end note
+
+salirsePlan -[#blue]-> PLAN_ABIERTO_SALIDA
+note on link
+Baja cancelada, sin cambios
+end note
+
+@enduml

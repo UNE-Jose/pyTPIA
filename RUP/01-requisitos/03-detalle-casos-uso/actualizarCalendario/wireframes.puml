@@ -1,0 +1,19 @@
+@startsalt actualizarCalendario-wireframe
+{
+    {<b>pyTPIA · Actualizar Calendario</b> | [Inicio] | [Ver Calendario]}
+    ====
+    {
+        <b>Zona horaria:</b>              | ^Europe/Madrid^
+        <b>Añadir fecha ocupada (*):</b> | "22/12/2026                   "
+        <b>Motivo / nota:</b>             | "Turno de tarde               "
+    }
+    <b>Fechas ocupadas actuales:</b>
+    {#
+    <b>Fecha</b>      | <b>Motivo</b>             | <b>Acción</b>
+    Dom 21/12/2026 | Compromiso familiar    | [Liberar]
+    }
+    <i>Las fechas marcadas como ocupadas bloquean inscripciones y recomendaciones IA en ese día (RN-11).</i>
+    --
+    {[Guardar disponibilidad] | [Cancelar]}
+}
+@endsalt

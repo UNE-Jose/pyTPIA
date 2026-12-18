@@ -1,0 +1,64 @@
+@startuml actualizarCalendario
+
+skinparam linetype polyline
+
+state CALENDARIO_ABIERTO
+state CALENDARIO_ABIERTO_SALIDA as "CALENDARIO_ABIERTO"
+
+CALENDARIO_ABIERTO -[#green]-> actualizarCalendario
+note on link
+<b>Usuario</b> solicita actualizar disponibilidad en Calendario
+o <b>Tiempo</b> dispara cierre de fecha vencida
+end note
+
+state actualizarCalendario as "actualizarCalendario()" {
+
+    state " " as EditandoDisponibilidad
+    state c <<choice>>
+
+    [*] -[#green]-> EditandoDisponibilidad
+    note on link
+    <b>Sistema</b> muestra fechas actuales de Calendario y planes registrados
+    <b>Sistema</b> permite introducir nuevas fechas ocupadas, liberar fechas o ajustar zona horaria
+    end note
+
+    EditandoDisponibilidad -[#green]-> c
+    note on link
+    <b>Usuario</b> introduce cambios de disponibilidad (o <b>Tiempo</b> vence fechas pasadas)
+    <b>Usuario</b> solicita guardar disponibilidad
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [fechas válidas sin solape bloqueante]
+    <b>Sistema</b> presenta el Calendario actualizado (planes vencidos en SIN_PLANIFICAR)
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [fecha inválida o conflicto con Plan confirmado al que asiste]
+    <b>Sistema</b> presenta mensaje de conflicto horario
+    end note
+
+    EditandoDisponibilidad -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar cambios
+    end note
+}
+
+actualizarCalendario -[#green]-> CALENDARIO_ABIERTO_SALIDA
+note on link
+Calendario actualizado (RN-11, RF-24)
+end note
+
+actualizarCalendario -[#red]-> CALENDARIO_ABIERTO_SALIDA
+note on link
+Conflicto detectado, sin cambios
+end note
+
+actualizarCalendario -[#blue]-> CALENDARIO_ABIERTO_SALIDA
+note on link
+Edición cancelada, sin cambios
+end note
+
+@enduml

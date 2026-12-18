@@ -1,0 +1,15 @@
+@startsalt actualizarPerfil-wireframe
+{
+    {<b>pyTPIA · Editar perfil</b> | [Inicio]}
+    ====
+    {
+        <b>Nombre (*):</b>             | "José Luis de la Asunción       "
+        <b>Ubicación habitual (*):</b> | "Santander · Cuatro Caminos     "
+        <b>Presupuesto máximo (€):</b> | "30                             "
+        <b>Preferencias:</b>           | "Ocio invernal, Cine, Bolos     "
+    }
+    <i>(*) Campos obligatorios</i>
+    --
+    {[Guardar cambios] | [Cancelar]}
+}
+@endsalt

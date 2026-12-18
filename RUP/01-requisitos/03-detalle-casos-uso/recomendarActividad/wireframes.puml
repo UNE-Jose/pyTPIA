@@ -1,0 +1,15 @@
+@startsalt recomendarActividad-wireframe
+{
+    {<b>pyTPIA · Recomendar actividad por IA</b> · Plan de diciembre | [Volver al listado]}
+    ====
+    <b>Temporada detectada (RF-25):</b> Invierno · <b>Presupuesto margen restante:</b> 10 €
+    ====
+    {#
+    <b>Sugerencia IA</b>           | <b>Temporada</b> | <b>Coste</b> | <b>Motivo (RN-10, RNF-01)</b>                                | <b>Acción</b>
+    Chocolate con churros Áliva   | Invierno         | 6 €          | Afinidad 9.2/10 en quedadas invernales pasadas            | [Añadir al plan]
+    Mercadillo navideño centro    | Invierno         | 0 €          | Cercano al Palacio de Deportes, gratuito                  | [Añadir al plan]
+    }
+    --
+    {[Cancelar]}
+}
+@endsalt

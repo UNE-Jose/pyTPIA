@@ -1,0 +1,10 @@
+@startsalt asignarActividad-wireframe
+{
+    {<b>pyTPIA · Asignar actividad al plan</b> · Bolos en centro}
+    ====
+    <b>Estado actual:</b> PROPUESTA · <b>Plan destino:</b> Cena y bolos del viernes (PROPUESTO)
+    <b>Acción de ciclo de vida (Opción A):</b> PROPUESTA → ASIGNADA
+    --
+    {[Confirmar asignación al plan] | [Cancelar]}
+}
+@endsalt

@@ -1,0 +1,62 @@
+@startuml cancelarPlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> cancelarPlan
+note on link
+<b>Promotor</b> solicita cancelar la convocatoria del Plan
+o <b>Tiempo</b> vence fecha de cierre sin confirmación
+end note
+
+state cancelarPlan as "cancelarPlan()" {
+
+    state " " as SolicitandoConfirmacion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoConfirmacion
+    note on link
+    [Plan en estado PLAN PENDIENTE (PROPUESTO, RECOMENDADO o CONFIRMADO)]
+    <b>Sistema</b> advierte que el Plan pasará a SIN_PLANIFICAR y saldrá del Calendario,
+    conservando sus actividades asignadas para poder reprogramarlo después
+    <b>Sistema</b> permite solicitar confirmar cancelación o volver
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan ya SIN_PLANIFICAR, EN_CURSO o REALIZADO]
+    <b>Sistema</b> presenta bloqueo por estado del Plan
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Promotor</b> confirma (o <b>Tiempo</b> ejecuta vencimiento)
+    <b>Sistema</b> retira fecha de Calendario y cambia Plan a SIN_PLANIFICAR
+    end note
+
+    SolicitandoConfirmacion -[#blue]-> [*]
+    note on link
+    <b>Promotor</b> solicita no cancelar
+    end note
+}
+
+cancelarPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Plan en SIN_PLANIFICAR (reutilizable)
+end note
+
+cancelarPlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Cancelación bloqueada por estado
+end note
+
+cancelarPlan -[#blue]-> PLAN_ABIERTO_SALIDA
+note on link
+Operación cancelada, sin cambios
+end note
+
+@enduml

@@ -1,0 +1,17 @@
+@startsalt crearActividad-wireframe
+{
+    {<b>pyTPIA · Crear actividad (Promotor)</b> · Patinar sobre hielo y churros}
+    ====
+    {
+        <b>Nombre (*):</b>            | "Chocolate con churros        "
+        <b>Categoría (*):</b>         | "Gastronomía                  "
+        <b>Estacionalidad (*):</b>    | ^Invierno^
+        <b>Ubicación (*):</b>         | "Santander · Plaza Pombo      "
+        <b>Coste aprox. (€):</b>      | "6                            "
+        <b>Duración estimada (min):</b>| "60                          "
+    }
+    <i>Se crea con origen = miembro y estado = PROPUESTA (Opción A de ACTIVIDAD ACTIVA).</i>
+    --
+    {[Crear actividad] | [Cancelar]}
+}
+@endsalt

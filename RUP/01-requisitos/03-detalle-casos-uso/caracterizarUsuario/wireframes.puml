@@ -1,0 +1,17 @@
+@startsalt caracterizarUsuario-wireframe
+{
+    {<b>pyTPIA · Caracterización inicial (3–5 min)</b> | [Omitir]}
+    ====
+    <b>1. Elige hasta 3 planes que encajen contigo · 2. Reordena la propuesta de la IA</b>
+    ====
+    {#
+    <b>Selección</b> | <b>Plan ejemplo</b>                  | <b>Categoría</b> | <b>Temporada</b>  | <b>Orden IA</b>
+    [X]             | Patinar sobre hielo y churros       | Ocio / Gastro    | Invierno          | 1º (Arriba/Abajo)
+    [X]             | Cena y bolos del viernes            | Social           | Todo el año       | 2º (Arriba/Abajo)
+    [X]             | Escape Room 4 personas              | Aventura         | Todo el año       | 3º (Arriba/Abajo)
+    [ ]             | Ruta en bici por la bahía           | Deporte          | Primavera/Verano  | —
+    }
+    --
+    {[Solicitar sugerencia IA] | [Guardar caracterización] | [Omitir]}
+}
+@endsalt

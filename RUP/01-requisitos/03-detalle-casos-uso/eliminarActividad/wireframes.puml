@@ -1,0 +1,10 @@
+@startsalt eliminarActividad-wireframe
+{
+    {<b>pyTPIA · Eliminar actividad</b> · Bolos en centro}
+    ====
+    <color:DarkOrange><b>¿Seguro que deseas eliminar esta actividad del plan?</b></color>
+    El borrado es directo y definitivo (Opción A · sin estado DESCARTADA).
+    --
+    {[Confirmar eliminación] | [Cancelar]}
+}
+@endsalt

@@ -1,0 +1,45 @@
+@startuml confirmarPlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> confirmarPlan
+note on link
+<b>Promotor</b> solicita confirmar el Plan
+o <b>Tiempo</b> evalúa cierre en fecha límite
+end note
+
+state confirmarPlan as "confirmarPlan()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [Plan en PROPUESTO o RECOMENDADO y (no tiene mínimo o confirmados >= minimoAsistentes)]
+    <b>Sistema</b> cambia estado del Plan a CONFIRMADO
+    <b>Sistema</b> cierra actividades PROPUESTA no asignadas del Plan
+    <b>Sistema</b> presenta confirmación definitiva del Plan en Calendario
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [confirmados < minimoAsistentes (RN-07) o estado incompatible]
+    <b>Sistema</b> presenta mensaje de mínimo de asistentes no alcanzado
+    end note
+}
+
+confirmarPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Plan CONFIRMADO en PLAN_ABIERTO
+end note
+
+confirmarPlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Confirmación rechazada, permanece en estado previo
+end note
+
+@enduml

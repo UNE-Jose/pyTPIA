@@ -1,0 +1,12 @@
+@startsalt confirmarAsistencia-wireframe
+{
+    {<b>pyTPIA · Confirmar asistencia</b> · Patinar sobre hielo y churros}
+    ====
+    <b>Fecha:</b> Vie 19/12 · 18:00–21:00 · <b>Confirmados actualmente:</b> 3 de 4 mínimo
+    <b>Tu estado en el plan:</b> Adherido (pendiente de confirmación final)
+    ====
+    <color:green>Al confirmar tu asistencia se alcanzará el mínimo requerido (4/4 · RN-07).</color>
+    --
+    {[Confirmar mi asistencia]}
+}
+@endsalt

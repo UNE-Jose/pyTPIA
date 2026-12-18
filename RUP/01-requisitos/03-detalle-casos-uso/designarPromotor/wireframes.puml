@@ -1,0 +1,15 @@
+@startsalt designarPromotor-wireframe
+{
+    {<b>pyTPIA · Designar copromotor</b> · Patinar sobre hielo y churros}
+    ====
+    <b>Promotores actuales:</b> José Luis de la Asunción
+    <b>Miembros del grupo elegibles (RF-22):</b>
+    {#
+    <b>Miembro</b>              | <b>Estado en el plan</b> | <b>Acción</b>
+    Alejandro de la Peña     | Asistente confirmado   | [Designar promotor]
+    Cotarelo                 | Adherido               | [Designar promotor]
+    }
+    --
+    {[Cancelar]}
+}
+@endsalt

@@ -1,0 +1,65 @@
+@startuml indicarPreferenciaPlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> indicarPreferenciaPlan
+note on link
+<b>Usuario</b> solicita indicar preferencia previa sobre el Plan
+end note
+
+state indicarPreferenciaPlan as "indicarPreferenciaPlan()" {
+
+    state " " as IntroduciendoPreferencia
+    state c <<choice>>
+
+    [*] -[#green]-> IntroduciendoPreferencia
+    note on link
+    <b>Sistema</b> muestra descripción y coste del Plan
+    <b>Sistema</b> permite introducir puntuación de interés previo (1..5) y comentario
+    <b>Sistema</b> permite solicitar guardar preferencia o cancelar
+    end note
+
+    IntroduciendoPreferencia -[#green]-> c
+    note on link
+    <b>Usuario</b> introduce puntuación de preferencia previa y comentario opcional
+    <b>Usuario</b> solicita guardar preferencia
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [Plan en PLAN PENDIENTE y puntuación en rango 1..5]
+    <b>Sistema</b> registra Valoracion (tipo=preferencia_previa) ligada al Plan y Usuario
+    <b>Sistema</b> presenta confirmación de preferencia guardada
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [puntuación fuera de rango o Plan ya realizado]
+    <b>Sistema</b> presenta aviso de validación o plan cerrado
+    end note
+
+    IntroduciendoPreferencia -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar
+    end note
+}
+
+indicarPreferenciaPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Preferencia previa guardada para Recomendación
+end note
+
+indicarPreferenciaPlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Preferencia rechazada, sin cambios
+end note
+
+indicarPreferenciaPlan -[#blue]-> PLAN_ABIERTO_SALIDA
+note on link
+Operación cancelada
+end note
+
+@enduml

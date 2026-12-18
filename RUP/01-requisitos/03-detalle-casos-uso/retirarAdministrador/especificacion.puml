@@ -1,0 +1,60 @@
+@startuml retirarAdministrador
+
+skinparam linetype polyline
+
+state GRUPO_ABIERTO
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPO_ABIERTO -[#green]-> retirarAdministrador
+note on link
+<b>DuenoGrupo</b> solicita retirar permisos de administrador
+end note
+
+state retirarAdministrador as "retirarAdministrador()" {
+
+    state " " as SeleccionandoAdmin
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SeleccionandoAdmin
+    note on link
+    [existen miembros con rol AdminGrupo distintos del DuenoGrupo]
+    <b>Sistema</b> presenta selección de administradores actuales del Grupo
+    <b>Sistema</b> permite solicitar retirar rol o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [no hay otros administradores designados]
+    <b>Sistema</b> presenta aviso de ausencia de administradores para retirar
+    end note
+
+    SeleccionandoAdmin -[#green]-> [*]
+    note on link
+    <b>DuenoGrupo</b> selecciona administrador y confirma retirada de permisos
+    <b>Sistema</b> presenta confirmación de paso a miembro estándar Usuario
+    end note
+
+    SeleccionandoAdmin -[#blue]-> [*]
+    note on link
+    <b>DuenoGrupo</b> solicita cancelar retirada
+    end note
+}
+
+retirarAdministrador -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Rol AdminGrupo retirado en GRUPO_ABIERTO
+end note
+
+retirarAdministrador -[#red]-> GRUPO_ABIERTO_SALIDA
+note on link
+Sin administradores designados, sin cambios
+end note
+
+retirarAdministrador -[#blue]-> GRUPO_ABIERTO_SALIDA
+note on link
+Operación cancelada, sin cambios
+end note
+
+@enduml

@@ -1,0 +1,16 @@
+@startsalt valorarPlan-wireframe
+{
+    {<b>pyTPIA · Valorar plan realizado</b> · Patinar sobre hielo y churros}
+    ====
+    <b>Estado del plan:</b> REALIZADO · <b>Fecha:</b> Vie 19/12/2026
+    ====
+    {
+        <b>Valoración global del plan (1–5) (*):</b> | ^5 · Excelente^
+    }
+    <b>Comentario sobre el plan en conjunto:</b>
+    "Plan perfecto para invierno, el horario encajó para los 6 asistentes.      "
+    <i>También puedes valorar cada actividad individualmente desde [Consultar actividades] (RN-10).</i>
+    --
+    {[Guardar valoración] | [Cancelar]}
+}
+@endsalt

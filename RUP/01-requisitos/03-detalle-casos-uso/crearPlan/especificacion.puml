@@ -1,0 +1,66 @@
+@startuml crearPlan
+
+skinparam linetype polyline
+
+state GRUPO_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+GRUPO_ABIERTO -[#green]-> crearPlan
+note on link
+<b>Usuario</b> solicita crear un nuevo Plan en el Grupo
+end note
+
+state crearPlan as "crearPlan()" {
+
+    state " " as IntroduciendoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> IntroduciendoDatos
+    note on link
+    <b>Sistema</b> permite introducir nombre, descripción, ubicación, costeAproximado,
+    fecha, horaInicio, horaFin, tieneMinimoAsistentes (sí/no) y minimoAsistentes
+    <b>Sistema</b> permite solicitar crear plan o cancelar
+    end note
+
+    IntroduciendoDatos -[#green]-> c
+    note on link
+    <b>Usuario</b> introduce los datos de la propuesta
+    <b>Usuario</b> solicita guardar Plan
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos válidos, horaFin > horaInicio y mínimo coherente si aplica]
+    <b>Sistema</b> crea Plan (origen=miembro, estado=propuesto), designa al creador
+    como Promotor, registra la fecha en Calendario y presenta el Plan
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [campos obligatorios vacíos, coste < 0 o mínimo inválido]
+    <b>Sistema</b> presenta mensaje de error en los datos del plan
+    end note
+
+    IntroduciendoDatos -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar creación
+    end note
+}
+
+crearPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Plan propuesto y registrado en Calendario; disponible editarPlan()
+end note
+
+crearPlan -[#red]-> GRUPO_ABIERTO_SALIDA
+note on link
+Error de validación, sin cambios
+end note
+
+crearPlan -[#blue]-> GRUPO_ABIERTO_SALIDA
+note on link
+Creación cancelada, sin cambios
+end note
+
+@enduml

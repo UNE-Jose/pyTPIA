@@ -1,0 +1,17 @@
+@startsalt actualizarGrupo-wireframe
+{
+    {<b>pyTPIA · Actualizar grupo</b> · Amigos UNE | [Inicio] | [Volver al grupo]}
+    ====
+    {
+        <b>Nombre del grupo (*):</b> | "Amigos UNE                    "
+        <b>1º criterio IA:</b>       | ^Disponibilidad^
+        <b>2º criterio IA:</b>       | ^Distancia^
+        <b>3º criterio IA:</b>       | ^Precio^
+        <b>4º criterio IA:</b>       | ^Preferencias^
+    }
+    <b>Descripción:</b>
+    "Quedadas semanales del equipo en Santander y alrededores.                      "
+    --
+    {[Guardar cambios] | [Cancelar]}
+}
+@endsalt

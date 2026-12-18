@@ -1,0 +1,10 @@
+@startsalt desasignarActividad-wireframe
+{
+    {<b>pyTPIA · Desasignar actividad</b> · Bolos en centro}
+    ====
+    <b>Estado actual:</b> ASIGNADA · <b>Plan:</b> Cena y bolos del viernes (PROPUESTO)
+    <i>La actividad volverá a estado PROPUESTA (Opción A) sin eliminarse del catálogo del plan.</i>
+    --
+    {[Confirmar vuelta a PROPUESTA] | [Cancelar]}
+}
+@endsalt

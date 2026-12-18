@@ -1,0 +1,11 @@
+@startsalt cancelarPlan-wireframe
+{
+    {<b>pyTPIA · Cancelar convocatoria del plan</b> · Cena y bolos del viernes}
+    ====
+    <color:DarkOrange><b>El plan pasará a SIN PLANIFICAR y se retirará del Calendario.</b></color>
+    El plan y sus actividades asignadas se conservarán en el grupo por si queréis
+    reprogramarlo en otra fecha mediante [Editar plan] o [Posponer plan].
+    --
+    {[Confirmar paso a Sin planificar] | [Volver atrás]}
+}
+@endsalt

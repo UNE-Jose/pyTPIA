@@ -1,0 +1,25 @@
+@startsalt consultarPlan-wireframe
+{
+    {<b>pyTPIA · Patinar sobre hielo y churros</b> | [Inicio] | [Volver al grupo] | [Ver calendario]}
+    ====
+    <b>Grupo:</b> Amigos UNE · <b>Estado:</b> RECOMENDADO · <b>Fecha:</b> Vie 19/12 · 18:00–21:00
+    <b>Ubicación:</b> Santander · Palacio de Deportes · <b>Coste aprox.:</b> 18 € · <b>Mínimo:</b> 4 (3 confirmados)
+    <b>Promotores:</b> José Luis, Alejandro
+    ====
+    <b>Explicación IA (puntuación 8.9/10):</b> 6 de 7 miembros libres; distancia media 2.1 km; dentro del presupuesto (25 €).
+    <b>Actividades asignadas:</b> Patinaje sobre hielo (18:00) · Chocolate con churros (19:45) | [Consultar actividades]
+    --
+    {[Unirse / Salirse] | [Confirmar asistencia] | [Indicar preferencia] | [Valorar plan]}
+}
+@endsalt
+
+@startsalt consultarPlan-wireframe-promotor
+{
+    {<b>pyTPIA · Patinar sobre hielo y churros (Promotor)</b> | [Volver al grupo]}
+    ====
+    <b>Estado:</b> RECOMENDADO · <b>Confirmados:</b> 4 / 4 mínimo cumplido (RN-07)
+    <b>Actividades:</b> [Consultar actividades] | [Crear actividad] | [Recomendar actividad IA]
+    --
+    {[Editar plan] | [Designar promotor] | [Recomendar plan] | [Confirmar plan] | [Posponer] | [Cancelar] | [Eliminar]}
+}
+@endsalt

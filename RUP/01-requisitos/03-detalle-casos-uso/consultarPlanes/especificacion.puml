@@ -1,0 +1,40 @@
+@startuml consultarPlanes
+
+skinparam linetype polyline
+
+state SESION_INICIADA
+state GRUPO_ABIERTO
+state SESION_INICIADA_SALIDA as "SESION_INICIADA"
+state GRUPO_ABIERTO_SALIDA as "GRUPO_ABIERTO"
+
+SESION_INICIADA -[#green]-> consultarPlanes
+note on link
+incluido pasivamente al cargar <b>abrirInicio()</b> (RF-21)
+end note
+
+GRUPO_ABIERTO -[#green]-> consultarPlanes
+note on link
+incluido pasivamente al cargar <b>verGrupo()</b> (D-07)
+end note
+
+state consultarPlanes as "consultarPlanes()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> visualiza listado de planes (nombre, fecha, hora, origen y estado)
+    integrado en Inicio (planes unidos) o en Grupo (planes del Grupo)
+    <b>Sistema</b> permite seleccionar un Plan mediante consultarPlan()
+    end note
+}
+
+consultarPlanes -[#green]-> SESION_INICIADA_SALIDA
+note on link
+Listado visible en SESION_INICIADA
+end note
+
+consultarPlanes -[#green]-> GRUPO_ABIERTO_SALIDA
+note on link
+Listado visible en GRUPO_ABIERTO
+end note
+
+@enduml

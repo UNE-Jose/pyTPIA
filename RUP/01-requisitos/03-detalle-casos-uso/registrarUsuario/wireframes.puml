@@ -1,0 +1,38 @@
+@startsalt registrarUsuario-wireframe
+{
+    {<b>pyTPIA · Planificador inteligente de planes</b> | [Iniciar sesión]}
+    ====
+    <b>Crear cuenta de usuario</b>
+    ====
+    {
+        <b>Nombre completo (*):</b>    | "Alejandro de la Peña          "
+        <b>Correo (*):</b>             | "alejandro@uneatlantico.es     "
+        <b>Contraseña (*):</b>         | "••••••••••••                  "
+        <b>Ubicación habitual (*):</b> | "Santander · Centro            "
+        <b>Presupuesto máximo (€):</b> | "25                            "
+    }
+    <i>(*) Campos obligatorios. Al crear la cuenta se inicializa tu Calendario personal.</i>
+    --
+    {[Confirmar registro] | [Cancelar]}
+}
+@endsalt
+
+@startsalt registrarUsuario-wireframe-error
+{
+    {<b>pyTPIA · Planificador inteligente de planes</b> | [Iniciar sesión]}
+    ====
+    <b>Crear cuenta de usuario</b>
+    ====
+    <color:red><b>Error: el correo indicado ya pertenece a una cuenta registrada.</b></color>
+    ====
+    {
+        <b>Nombre completo (*):</b>    | "Alejandro de la Peña          "
+        <b>Correo (*):</b>             | "alejandro@uneatlantico.es     "
+        <b>Contraseña (*):</b>         | "••••••••••••                  "
+        <b>Ubicación habitual (*):</b> | "Santander · Centro            "
+        <b>Presupuesto máximo (€):</b> | "25                            "
+    }
+    --
+    {[Confirmar registro] | [Cancelar]}
+}
+@endsalt

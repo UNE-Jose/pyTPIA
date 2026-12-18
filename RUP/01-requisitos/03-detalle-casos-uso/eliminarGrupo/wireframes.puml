@@ -1,0 +1,11 @@
+@startsalt eliminarGrupo-wireframe
+{
+    {<b>pyTPIA · Eliminar grupo</b> · Amigos UNE}
+    ====
+    <color:DarkOrange><b>¿Seguro que deseas eliminar permanentemente el grupo "Amigos UNE"?</b></color>
+    Solo el dueño del grupo puede realizar esta acción. Se perderán sus planes
+    pendientes y se liberarán esas fechas en el calendario de los 7 miembros.
+    --
+    {[Confirmar eliminación] | [Cancelar]}
+}
+@endsalt

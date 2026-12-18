@@ -1,0 +1,61 @@
+@startuml valorarPlan
+
+skinparam linetype polyline
+
+state PLAN_ABIERTO
+state PLAN_ABIERTO_SALIDA as "PLAN_ABIERTO"
+
+PLAN_ABIERTO -[#green]-> valorarPlan
+note on link
+<b>Usuario</b> solicita valorar el Plan realizado
+end note
+
+state valorarPlan as "valorarPlan()" {
+
+    state " " as IntroduciendoValoracion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> IntroduciendoValoracion
+    note on link
+    [Plan en estado REALIZADO y Usuario asistió (RN-03)]
+    <b>Sistema</b> muestra resumen del Plan realizado y sus actividades
+    <b>Sistema</b> permite introducir puntuación global (1..5) y comentario
+    <b>Sistema</b> permite también enlazar a valorarActividad() o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Plan aún no está en estado REALIZADO o Usuario no asistió (RN-03)]
+    <b>Sistema</b> presenta mensaje de bloqueo: solo se valora tras realizarse
+    end note
+
+    IntroduciendoValoracion -[#green]-> [*]
+    note on link
+    <b>Usuario</b> introduce puntuación global y comentario, y solicita guardar
+    <b>Sistema</b> registra Valoracion (tipo=valoracion_posterior) para retroalimentar IA
+    end note
+
+    IntroduciendoValoracion -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar valoración
+    end note
+}
+
+valorarPlan -[#green]-> PLAN_ABIERTO_SALIDA
+note on link
+Valoración posterior registrada en PLAN_ABIERTO
+end note
+
+valorarPlan -[#red]-> PLAN_ABIERTO_SALIDA
+note on link
+Valoración bloqueada por RN-03, sin cambios
+end note
+
+valorarPlan -[#blue]-> PLAN_ABIERTO_SALIDA
+note on link
+Valoración cancelada
+end note
+
+@enduml

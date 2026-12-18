@@ -1,0 +1,33 @@
+@startsalt verGrupo-wireframe
+{
+    {<b>pyTPIA · Grupo: Compañeros Carrera</b> | [Ver grupos] | [Salir del grupo]}
+    ====
+    <b>Prioridad IA:</b> Disponibilidad > Precio > Distancia > Preferencias · <b>Miembros:</b> 5
+    ====
+    <b>Planes del grupo (consultarPlanes() integrado)</b>
+    {#
+    <b>Plan</b>                    | <b>Fecha y hora</b>  | <b>Estado</b>   | <b>Acción</b>
+    Escape Room 4 personas      | Dom 21/12 · 17:30  | PROPUESTO     | [Consultar plan]
+    }
+    --
+    {[Crear plan]}
+}
+@endsalt
+
+@startsalt verGrupo-wireframe-dueno
+{
+    {<b>pyTPIA · Grupo: Amigos UNE (Dueño)</b> | [Ver grupos] | [Actualizar grupo] | [Eliminar grupo]}
+    ====
+    <b>Código invitación:</b> UNE-2026-AMIGOS · [Invitar] | [Solicitudes pendientes (2)]
+    <b>Administradores:</b> [Asignar administrador] | [Retirar administrador]
+    ====
+    <b>Planes del grupo (consultarPlanes() integrado)</b>
+    {#
+    <b>Plan</b>                        | <b>Fecha y hora</b>  | <b>Estado</b>     | <b>Acción</b>
+    Patinar sobre hielo y churros   | Vie 19/12 · 18:00  | CONFIRMADO     | [Consultar plan]
+    Cena y bolos del viernes        | Sáb 20/12 · 21:00  | RECOMENDADO    | [Consultar plan]
+    }
+    --
+    {[Crear plan] | [Recomendar plan (Promotor)]}
+}
+@endsalt

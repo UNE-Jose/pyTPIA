@@ -1,0 +1,50 @@
+@startuml asignarActividad
+
+skinparam linetype polyline
+
+state ACTIVIDADES_ABIERTO
+state ACTIVIDAD_ABIERTO
+state ACTIVIDADES_ABIERTO_SALIDA as "ACTIVIDADES_ABIERTO"
+state ACTIVIDAD_ABIERTO_SALIDA as "ACTIVIDAD_ABIERTO"
+
+ACTIVIDADES_ABIERTO -[#green]-> asignarActividad
+note on link
+<b>Promotor</b> solicita asignar Actividad propuesta al Plan
+end note
+
+ACTIVIDAD_ABIERTO -[#green]-> asignarActividad
+note on link
+<b>Promotor</b> solicita asignar esta Actividad al Plan
+end note
+
+state asignarActividad as "asignarActividad()" {
+
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [Actividad en estado PROPUESTA y Plan editable (no EN_CURSO/REALIZADO)]
+    <b>Sistema</b> transiciona Actividad de PROPUESTA a ASIGNADA en el Plan
+    <b>Sistema</b> presenta confirmación de asignación
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Actividad ya ASIGNADA o Plan no editable]
+    <b>Sistema</b> presenta aviso de estado no asignable
+    end note
+}
+
+asignarActividad -[#green]-> ACTIVIDAD_ABIERTO_SALIDA
+note on link
+Actividad ASIGNADA al Plan
+end note
+
+asignarActividad -[#red]-> ACTIVIDADES_ABIERTO_SALIDA
+note on link
+No se pudo asignar, sin cambios
+end note
+
+@enduml

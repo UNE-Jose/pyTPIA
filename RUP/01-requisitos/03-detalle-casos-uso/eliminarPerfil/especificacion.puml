@@ -1,0 +1,63 @@
+@startuml eliminarPerfil
+
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state SESION_CERRADA_SALIDA as "SESION_CERRADA"
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> eliminarPerfil
+note on link
+<b>Usuario</b> solicita eliminar su perfil
+end note
+
+state eliminarPerfil as "eliminarPerfil()" {
+
+    state " " as SolicitandoConfirmacion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> SolicitandoConfirmacion
+    note on link
+    [no es DuenoGrupo exclusivo de grupos con otros miembros]
+    <b>Sistema</b> presenta advertencia irreversible sobre borrado de cuenta,
+    calendario, preferencias y bajas en grupos/planes
+    <b>Sistema</b> permite solicitar confirmar eliminación o cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [es DuenoGrupo de al menos un Grupo con otros miembros]
+    <b>Sistema</b> presenta mensaje de bloqueo: debe eliminar sus grupos
+    antes de dar de baja la cuenta
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Usuario</b> solicita confirmar eliminación
+    <b>Sistema</b> presenta confirmación de cuenta eliminada
+    end note
+
+    SolicitandoConfirmacion -[#blue]-> [*]
+    note on link
+    <b>Usuario</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarPerfil -[#green]-> SESION_CERRADA_SALIDA
+note on link
+Cuenta eliminada y sesión cerrada
+end note
+
+eliminarPerfil -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+Eliminación bloqueada, sin cambios
+end note
+
+eliminarPerfil -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+Eliminación cancelada, sin cambios
+end note
+
+@enduml

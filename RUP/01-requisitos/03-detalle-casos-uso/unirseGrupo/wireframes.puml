@@ -1,0 +1,12 @@
+@startsalt unirseGrupo-wireframe
+{
+    {<b>pyTPIA · Unirse a un grupo</b> | [Inicio] | [Volver a Grupos]}
+    ====
+    {
+        <b>Código o enlace de invitación (*):</b> | "UNE-2026-AMIGOS               "
+    }
+    <i>Introduce el código compartido por el administrador del grupo (RF-20).</i>
+    --
+    {[Unirse al grupo] | [Cancelar]}
+}
+@endsalt

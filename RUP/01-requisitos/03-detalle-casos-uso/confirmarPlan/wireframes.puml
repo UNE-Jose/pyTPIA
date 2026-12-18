@@ -1,0 +1,12 @@
+@startsalt confirmarPlan-wireframe
+{
+    {<b>pyTPIA · Confirmar plan</b> · Patinar sobre hielo y churros}
+    ====
+    <b>Estado actual:</b> RECOMENDADO · <b>Fecha:</b> Vie 19/12 · 18:00–21:00
+    <b>Asistentes confirmados:</b> 5 (mínimo requerido: 4 · <color:green>Cumplido RN-07</color>)
+    ====
+    <i>Al confirmar, las actividades PROPUESTA no asignadas quedarán cerradas automáticamente.</i>
+    --
+    {[Confirmar plan definitivamente] | [Volver al plan]}
+}
+@endsalt

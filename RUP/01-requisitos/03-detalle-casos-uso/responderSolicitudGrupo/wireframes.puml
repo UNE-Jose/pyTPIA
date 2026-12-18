@@ -1,0 +1,13 @@
+@startsalt responderSolicitudGrupo-wireframe
+{
+    {<b>pyTPIA · Solicitudes pendientes</b> · Amigos UNE | [Volver al grupo]}
+    ====
+    {#
+    <b>Usuario</b>          | <b>Amigos en común</b> | <b>Mensaje</b>                              | <b>Decisión</b>
+    Daniel Gómez           | Alejandro, José Luis  | "¡Buenas! ¿Me hacéis hueco para el finde?" | [Aceptar] | [Rechazar]
+    Laura Martínez         | Cotarelo              | "Hola, soy compañera de clase"             | [Aceptar] | [Rechazar]
+    }
+    --
+    {[Volver]}
+}
+@endsalt

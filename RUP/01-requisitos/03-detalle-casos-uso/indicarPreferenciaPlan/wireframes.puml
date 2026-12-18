@@ -1,0 +1,14 @@
+@startsalt indicarPreferenciaPlan-wireframe
+{
+    {<b>pyTPIA · Indicar preferencia previa</b> · Patinar sobre hielo y churros}
+    ====
+    {
+        <b>Interés previo en este plan (1–5) (*):</b> | ^5 · Me encanta^
+    }
+    <b>Comentario opcional:</b>
+    "Muy buena idea para diciembre y entra en presupuesto.                         "
+    <i>Se registra como Valoración (tipo = preferencia_previa) antes de celebrar el plan.</i>
+    --
+    {[Guardar preferencia] | [Cancelar]}
+}
+@endsalt

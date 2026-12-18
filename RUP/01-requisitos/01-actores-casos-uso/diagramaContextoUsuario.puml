@@ -1,9 +1,9 @@
 @startuml diagramaContextoUsuario
 
-!theme plain
 left to right direction
 skinparam linetype polyline
 
+' Estados del Diagrama de Contexto de Usuario
 state SESION_CERRADA
 state SESION_INICIADA
 state PERFIL_ABIERTO
@@ -16,52 +16,48 @@ state ACTIVIDAD_ABIERTO
 
 [*] --> SESION_CERRADA
 
-' === Sesión ===
+' === Flujo de sesion ===
 SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
 SESION_CERRADA --> SESION_INICIADA : iniciarSesion()
 SESION_INICIADA --> SESION_CERRADA : cerrarSesion()
 
-' === Perfil ===
+' === Flujo de perfil ===
 SESION_INICIADA --> PERFIL_ABIERTO : abrirPerfil()
 PERFIL_ABIERTO --> SESION_INICIADA : abrirInicio()
-PERFIL_ABIERTO --> PERFIL_ABIERTO : actualizarPerfil()\nresetearIntereses()\ncaracterizarUsuario()
+PERFIL_ABIERTO --> PERFIL_ABIERTO : actualizarPerfil()\nresetearIntereses()
 PERFIL_ABIERTO --> SESION_CERRADA : eliminarPerfil()
 
-' === Grupos ===
+' === Flujo de grupos ===
 SESION_INICIADA --> GRUPOS_ABIERTO : verGrupos()
 GRUPOS_ABIERTO --> SESION_INICIADA : abrirInicio()
-GRUPOS_ABIERTO --> GRUPOS_ABIERTO : unirseGrupo()\nsolicitarUnirseGrupo()\neliminarGrupo()
+GRUPOS_ABIERTO --> GRUPOS_ABIERTO : solicitarUnirseGrupo()
 
 GRUPOS_ABIERTO --> GRUPO_ABIERTO : crearGrupo()\nverGrupo()\nunirseGrupo()
-GRUPO_ABIERTO --> GRUPOS_ABIERTO : verGrupos()\neliminarGrupo()\nsalirGrupo()
-GRUPO_ABIERTO --> GRUPO_ABIERTO : actualizarGrupo()\ninvitarGrupo()\nresponderSolicitudGrupo()\nasignarAdministrador()\nretirarAdministrador()\nconsultarPlanes()
+GRUPO_ABIERTO --> GRUPOS_ABIERTO : verGrupos()\nsalirGrupo()
 
-' === Calendario ===
+' === Flujo de calendario ===
 SESION_INICIADA --> CALENDARIO_ABIERTO : verCalendario()
 CALENDARIO_ABIERTO --> SESION_INICIADA : abrirInicio()
 CALENDARIO_ABIERTO --> CALENDARIO_ABIERTO : actualizarCalendario()
 
-' === Planes ===
+' === Flujo de planes ===
 SESION_INICIADA --> PLAN_ABIERTO : consultarPlan()
 PLAN_ABIERTO --> SESION_INICIADA : abrirInicio()
 
-GRUPO_ABIERTO --> PLAN_ABIERTO : crearPlan()\nconsultarPlan()\nrecomendarPlan()
-PLAN_ABIERTO --> GRUPO_ABIERTO : verGrupo()\neliminarPlan()
+GRUPO_ABIERTO --> PLAN_ABIERTO : crearPlan()\nconsultarPlan()
+PLAN_ABIERTO --> GRUPO_ABIERTO : verGrupo()
 
 CALENDARIO_ABIERTO --> PLAN_ABIERTO : consultarPlan()
 PLAN_ABIERTO --> CALENDARIO_ABIERTO : verCalendario()
 
-PLAN_ABIERTO --> PLAN_ABIERTO : editarPlan()\ndesignarPromotor()\nunirsePlan()\nsalirsePlan()\nconfirmarAsistencia()\nindicarPreferenciaPlan()\nrecomendarPlan()\nconfirmarPlan()\ncancelarPlan()\nposponerPlan()\nvalorarPlan()
+PLAN_ABIERTO --> PLAN_ABIERTO : unirsePlan()\nsalirsePlan()\nconfirmarAsistencia()\nindicarPreferenciaPlan()\nvalorarPlan()
 
-' === Actividades ===
+' === Flujo de actividades ===
 PLAN_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()
 ACTIVIDADES_ABIERTO --> PLAN_ABIERTO : consultarPlan()
-PLAN_ABIERTO --> ACTIVIDAD_ABIERTO : crearActividad()\nrecomendarActividad()
 
-ACTIVIDADES_ABIERTO --> ACTIVIDADES_ABIERTO : asignarActividad()\ndesasignarActividad()\neliminarActividad()\nrecomendarActividad()
-ACTIVIDADES_ABIERTO --> ACTIVIDAD_ABIERTO : crearActividad()\nseleccionarActividad()\nrecomendarActividad()
-ACTIVIDAD_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()\neliminarActividad()
-ACTIVIDAD_ABIERTO --> PLAN_ABIERTO : consultarPlan()
-ACTIVIDAD_ABIERTO --> ACTIVIDAD_ABIERTO : editarActividad()\nasignarActividad()\ndesasignarActividad()\nvalorarActividad()
+ACTIVIDADES_ABIERTO --> ACTIVIDAD_ABIERTO : seleccionarActividad()
+ACTIVIDAD_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()
+ACTIVIDAD_ABIERTO --> ACTIVIDAD_ABIERTO : valorarActividad()
 
 @enduml
