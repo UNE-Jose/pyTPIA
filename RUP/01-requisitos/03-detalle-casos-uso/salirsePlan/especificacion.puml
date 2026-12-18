@@ -35,14 +35,14 @@ state salirsePlan as "salirsePlan()" {
 
     c -[#green]-> SolicitandoConfirmacion
     note on link
-    [Usuario adherido y Plan no está EN CURSO ni REALIZADO]
+    [Usuario con asistencia confirmada y Plan no está EN CURSO ni REALIZADO]
     <b>Sistema</b> presenta advertencia (e indica si bajaría del mínimo de asistentes)
     <b>Sistema</b> permite solicitar confirmar baja o cancelar
     end note
 
     c -[#red]-> [*]
     note on link
-    [Plan ya EN CURSO o REALIZADO, o Usuario no adherido]
+    [Plan ya EN CURSO o REALIZADO, o Usuario sin asistencia confirmada]
     <b>Sistema</b> presenta mensaje de operación no permitida
     end note
 

@@ -12,6 +12,6 @@
 
 | Botón / acción | Caso de uso |
 |-|-|
-| [**Volver al inicio**](abrirInicio.md) | <sub>`abrirInicio()`</sub> |
+| [**Aceptar / Rechazar y volver al grupo**](verGrupo.md) | <sub>`verGrupo()`</sub> |
 
 </div>

@@ -14,7 +14,6 @@ package "Planes" {
   usecase consultarPlanes as "consultarPlanes()"
   usecase crearPlan as "crearPlan()"
   usecase consultarPlan as "consultarPlan()"
-  usecase unirsePlan as "unirsePlan()"
   usecase salirsePlan as "salirsePlan()"
   usecase confirmarAsistencia as "confirmarAsistencia()"
   usecase indicarPreferenciaPlan as "indicarPreferenciaPlan()"
@@ -32,7 +31,6 @@ package "Planes" {
 U -- consultarPlanes
 U -- crearPlan
 U -- consultarPlan
-U -- unirsePlan
 U -- salirsePlan
 U -- confirmarAsistencia
 U -- indicarPreferenciaPlan

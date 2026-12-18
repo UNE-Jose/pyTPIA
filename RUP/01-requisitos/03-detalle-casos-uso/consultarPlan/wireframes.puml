@@ -7,7 +7,7 @@ skinparam FontName "Segoe UI"
     {+
         { <size:15><color:#0F172A><b><&star> Patinar sobre hielo y churros</b></color> | <back:#DBEAFE><color:#1E40AF> RECOMENDADO </color></back> | . | <back:#E2E8F0><color:#334155> Amigos UNE </color></back> }
         { <&calendar> <b>Vie 19/12 · 18:00–21:00</b> | <&map-marker> Palacio de Deportes | <b>~18 € / persona</b> | <b>Mínimo:</b> 3/4 confirmados }
-        <color:#475569><b>Promotores:</b> José Luis, Alejandro · <b>Apuntados:</b> JL, AP, CR, DG, LM</color>
+        <color:#475569><b>Promotores:</b> José Luis, Alejandro · <b>Confirmados:</b> JL, AP, CR, DG, LM</color>
         --
         {^"<b><&bolt> Por qué la IA recomienda este plan (RNF-01 · 8.9/10)</b>"
             <back:#EFF6FF><color:#1E3A8A> 6 de 7 amigos disponibles · Distancia media 2.1 km · Encaja con todos los presupuestos (20–30 €) </color></back>
@@ -17,7 +17,7 @@ skinparam FontName "Segoe UI"
             <b>1. Patinaje sobre hielo</b> (18:00 · 12 €) · <b>2. Chocolate con churros</b> (19:45 · 6 €) | [<&eye> Consultar actividades]
         }
         --
-        {[<&plus> Unirse] | [<&minus> Salirse] | [<&check> Confirmar asistencia] | [<&heart> Indicar preferencia] | [<&star> Valorar plan]}
+        {[<&check> Confirmar asistencia] | [<&minus> Salirse] | [<&heart> Indicar preferencia] | [<&star> Valorar plan]}
     }
 }
 @endsalt

@@ -12,6 +12,6 @@
 
 | Botón / acción | Caso de uso |
 |-|-|
-| [**Volver al inicio**](abrirInicio.md) | <sub>`abrirInicio()`</sub> |
+| [**Acceder de nuevo**](iniciarSesion.md) | <sub>`iniciarSesion()`</sub> |
 
 </div>

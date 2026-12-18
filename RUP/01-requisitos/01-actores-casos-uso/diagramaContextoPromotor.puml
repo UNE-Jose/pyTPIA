@@ -52,7 +52,7 @@ PLAN_ABIERTO --> GRUPO_ABIERTO : verGrupo()\neliminarPlan()
 CALENDARIO_ABIERTO --> PLAN_ABIERTO : consultarPlan()
 PLAN_ABIERTO --> CALENDARIO_ABIERTO : verCalendario()
 
-PLAN_ABIERTO --> PLAN_ABIERTO : editarPlan()\ndesignarPromotor()\nunirsePlan()\nsalirsePlan()\nconfirmarAsistencia()\nindicarPreferenciaPlan()\nrecomendarPlan()\nconfirmarPlan()\ncancelarPlan()\nposponerPlan()\nvalorarPlan()
+PLAN_ABIERTO --> PLAN_ABIERTO : editarPlan()\ndesignarPromotor()\nconfirmarAsistencia()\nsalirsePlan()\nindicarPreferenciaPlan()\nrecomendarPlan()\nconfirmarPlan()\ncancelarPlan()\nposponerPlan()\nvalorarPlan()
 
 ' === Flujo de actividades (Usuario + propio de Promotor) ===
 PLAN_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()

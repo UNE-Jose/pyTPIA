@@ -56,7 +56,7 @@
     <text x="563.4" y="186" font-size="14" font-weight="700" text-anchor="middle" fill="#F1F5F9">casos de uso</text>
     <rect x="523.4" y="200" width="80" height="22" rx="11" fill="#143328"/>
     <text x="563.4" y="215" font-size="11.5" font-weight="700" text-anchor="middle" fill="#6EE7B7">hecho</text>
-    <text x="563.4" y="244" font-size="12" text-anchor="middle" fill="#94A3B8">48 CdU · 3 roles</text>
+    <text x="563.4" y="244" font-size="12" text-anchor="middle" fill="#94A3B8">47 CdU · 3 roles</text>
 
     <!-- 5. Priorizar -->
     <circle cx="716.6" cy="126" r="19" fill="#142C24" stroke="#34D399" stroke-width="2.5"/>
@@ -72,7 +72,7 @@
     <text x="869.7" y="177" font-size="14" font-weight="700" text-anchor="middle" fill="#F1F5F9">Detallar</text>
     <rect x="829.7" y="200" width="80" height="22" rx="11" fill="#331E20"/>
     <text x="869.7" y="215" font-size="11.5" font-weight="700" text-anchor="middle" fill="#FFA08A">hecho</text>
-    <text x="869.7" y="244" font-size="12" text-anchor="middle" fill="#94A3B8">48 / 48 CdU</text>
+    <text x="869.7" y="244" font-size="12" text-anchor="middle" fill="#94A3B8">47 / 47 CdU</text>
 
     <!-- 7. Prototipar -->
     <circle cx="1022.9" cy="126" r="19" fill="#331E20" stroke="#FF785A" stroke-width="2.5"/>
@@ -80,7 +80,7 @@
     <text x="1022.9" y="177" font-size="14" font-weight="700" text-anchor="middle" fill="#F1F5F9">Prototipar</text>
     <rect x="982.9" y="200" width="80" height="22" rx="11" fill="#331E20"/>
     <text x="1022.9" y="215" font-size="11.5" font-weight="700" text-anchor="middle" fill="#FFA08A">hecho</text>
-    <text x="1022.9" y="244" font-size="12" text-anchor="middle" fill="#94A3B8">54 Salt UI</text>
+    <text x="1022.9" y="244" font-size="12" text-anchor="middle" fill="#94A3B8">53 Salt UI</text>
 
     <!-- 8. Estructurar -->
     <circle cx="1176.0" cy="126" r="16" fill="#131622" stroke="#475569" stroke-width="2.5" stroke-dasharray="4 4"/>

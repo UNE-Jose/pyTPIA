@@ -27,11 +27,11 @@
 | Si quieres... | Empieza por |
 |-|-|
 | Entender cómo funciona la organización de carpetas, nombres y flujo | [Guía completa de estructura (`ESTRUCTURA.md`)](ESTRUCTURA.md) |
-| Ver el índice de ingeniería RUP y la matriz de los 48 casos de uso | [Página concentradora de RUP](RUP/README.md) |
+| Ver el índice de ingeniería RUP y la matriz de los 47 casos de uso | [Página concentradora de RUP](RUP/README.md) |
 | Estudiar el modelo del dominio vigente (v3) y los ciclos de vida | [Modelo del dominio](RUP/00-modelo-del-dominio/README.md) |
 | Explorar actores, los 5 bloques de casos de uso y los 3 contextos de rol | [Actores y casos de uso](RUP/01-requisitos/01-actores-casos-uso/README.md) |
-| Consultar la priorización por lotes (`L0`–`L3`) de los 48 casos de uso | [Priorización de casos de uso](RUP/01-requisitos/02-priorizar-casos-uso/README.md) |
-| Explorar especificaciones y wireframes de los 48 casos de uso | [Detalle de casos de uso](RUP/01-requisitos/03-detalle-casos-uso/README.md) |
+| Consultar la priorización por lotes (`L0`–`L3`) de los 47 casos de uso | [Priorización de casos de uso](RUP/01-requisitos/02-priorizar-casos-uso/README.md) |
+| Explorar especificaciones y wireframes de los 47 casos de uso | [Detalle de casos de uso](RUP/01-requisitos/03-detalle-casos-uso/README.md) |
 | Recorrer las pantallas de la app clicando rol a rol (`Usuario`, `DuenoGrupo`, `Promotor`) | [Prototipo navegable](RUP/01-requisitos/04-prototipo-navegable/README.md) · [`Usuario`](RUP/01-requisitos/04-prototipo-navegable/usuario/iniciarSesion.md) · [`DuenoGrupo`](RUP/01-requisitos/04-prototipo-navegable/duenoGrupo/iniciarSesion.md) · [`Promotor`](RUP/01-requisitos/04-prototipo-navegable/promotor/iniciarSesion.md) |
 | Leer la propuesta inicial del correo, la revisión 01 y las plantillas | [Documentación](docs/README.md) · [Propuesta inicial](docs/propuesta/README.md) |
 | Revisar el boceto original de dominio y casos de uso | [Galería de pizarras](images/pizarras/) |
@@ -40,7 +40,7 @@
 
 | [📁 Documentación (`docs/`)](docs/README.md) | [📐 Dominio (`RUP/00-`)](RUP/00-modelo-del-dominio/README.md) | [🧩 Requisitos (`RUP/01-`)](RUP/01-requisitos/01-actores-casos-uso/README.md) | [🗺️ Guía (`ESTRUCTURA.md`)](ESTRUCTURA.md) |
 |:-:|:-:|:-:|:-:|
-| Propuesta inicial (`email.txt`), `Revision01` (acta y transcript) y plantillas | Modelo conceptual **v3** (sin `Día`) y máquinas de estados de `Plan` y `Actividad` | 5 bloques de casos de uso (**48 CdU**), contextos (`Usuario`, `DuenoGrupo`, `Promotor`), priorización (`L0`–`L3`) y **48** casos detallados y prototipados | Reglas de nombrado, espejo `.puml` ↔ `.svg` y trazabilidad entre carpetas |
+| Propuesta inicial (`email.txt`), `Revision01` (acta y transcript) y plantillas | Modelo conceptual **v3** (sin `Día`) y máquinas de estados de `Plan` y `Actividad` | 5 bloques de casos de uso (**47 CdU**), contextos (`Usuario`, `DuenoGrupo`, `Promotor`), priorización (`L0`–`L3`) y **47** casos detallados y prototipados | Reglas de nombrado, espejo `.puml` ↔ `.svg` y trazabilidad entre carpetas |
 
 </div>
 
@@ -89,10 +89,10 @@ Las reuniones de seguimiento y revisión utilizan la [plantilla de acta](docs/se
 | Modelo del dominio | ✅ v3 actualizado tras `Revision01` (sin `Día`, `promotor`, `estacionalidad`, `minimoAsistentes`, `Valoración` contextualizada) | [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) |
 | Diagramas de estados del dominio | ✅ `Plan` (`SIN PLANIFICAR`, cancelar/posponer, mínimos) y `Actividad` | [`estados-entidades/`](RUP/00-modelo-del-dominio/README.md#diagramas-de-estados-de-entidades) |
 | Glosario | 🟡 Glosario inicial de `email.txt` ampliado con los términos de `Revision01` | [`docs/propuesta/`](docs/propuesta/README.md#5-glosario-inicial) · [`Revision01`](docs/sesiones/revision01.md#8-glosario-términos-nuevos-o-corregidos) |
-| Encontrar actores y casos de uso | ✅ 5 diagramas por bloque (48 CdU) y 3 diagramas de contexto (`Usuario`, `DuenoGrupo`, `Promotor`) | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) |
-| Priorizar casos de uso | ✅ Lotes `L0`–`L3` actualizados para los 48 CdU | [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) |
-| Detallar casos de uso | ✅ 48 especificaciones `especificacion.puml` + fichas `README.md` | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) |
-| Prototipar casos de uso | ✅ 54 wireframes Salt (`pyTPIA · Planificador de amigos`) y prototipo navegable (98 pantallas) | [`03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) · [`04-prototipo-navegable/`](RUP/01-requisitos/04-prototipo-navegable/README.md) |
+| Encontrar actores y casos de uso | ✅ 5 diagramas por bloque (47 CdU) y 3 diagramas de contexto (`Usuario`, `DuenoGrupo`, `Promotor`) | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) |
+| Priorizar casos de uso | ✅ Lotes `L0`–`L3` actualizados para los 47 CdU | [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) |
+| Detallar casos de uso | ✅ 47 especificaciones `especificacion.puml` + fichas `README.md` | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) |
+| Prototipar casos de uso | ✅ 53 wireframes Salt (`pyTPIA · Planificador de amigos`) y prototipo navegable (95 pantallas) | [`03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) · [`04-prototipo-navegable/`](RUP/01-requisitos/04-prototipo-navegable/README.md) |
 | Estructurar el modelo de casos de uso | ⏳ Pendiente (`include` / `extend` tras el detalle) | [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) |
 
 </details>

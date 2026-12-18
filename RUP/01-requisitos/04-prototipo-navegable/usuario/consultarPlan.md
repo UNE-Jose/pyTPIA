@@ -15,9 +15,8 @@
 | [**Inicio**](abrirInicio.md) | <sub>`abrirInicio()`</sub> |
 | [**Volver al grupo**](verGrupo.md) | <sub>`verGrupo()`</sub> |
 | [**Calendario**](verCalendario.md) | <sub>`verCalendario()`</sub> |
-| [**Unirse**](unirsePlan.md) | <sub>`unirsePlan()`</sub> |
-| [**Salirse**](salirsePlan.md) | <sub>`salirsePlan()`</sub> |
 | [**Confirmar asistencia**](confirmarAsistencia.md) | <sub>`confirmarAsistencia()`</sub> |
+| [**Salirse**](salirsePlan.md) | <sub>`salirsePlan()`</sub> |
 | [**Indicar preferencia**](indicarPreferenciaPlan.md) | <sub>`indicarPreferenciaPlan()`</sub> |
 | [**Valorar plan**](valorarPlan.md) | <sub>`valorarPlan()`</sub> |
 | [**Consultar actividades**](consultarActividades.md) | <sub>`consultarActividades()`</sub> |

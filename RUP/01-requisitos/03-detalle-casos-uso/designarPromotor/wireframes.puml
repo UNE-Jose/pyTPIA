@@ -12,7 +12,7 @@ skinparam FontName "Segoe UI"
             {#
                 <b>Amigo</b>                | <b>Estado actual</b>                                           | <b>Acción</b>
                 <b>Alejandro de la Peña</b> | <back:#DCFCE7><color:#166534> Confirmado </color></back>    | [<&check> Designar promotor]
-                <b>Cotarelo</b>             | <back:#DBEAFE><color:#1E40AF> Adherido </color></back>      | [<&check> Designar promotor]
+                <b>Cotarelo</b>             | <back:#E2E8F0><color:#334155> Miembro </color></back>       | [<&check> Designar promotor]
             }
         }
         --

@@ -12,7 +12,7 @@
 
 </div>
 
-Clasificación vigente de los **48 casos de uso** del planificador inteligente de planes (estado: `✅` actualizada con el [modelo del dominio v3](../../00-modelo-del-dominio/README.md), [`Revision01`](../../../docs/sesiones/revision01.md) y el catálogo de [Actores y casos de uso](../01-actores-casos-uso/README.md)). Los casos se organizan en cuatro lotes (`L0`–`L3`) para guiar el trabajo posterior de especificación y prototipado según su relevancia y dependencias.
+Clasificación vigente de los **47 casos de uso** del planificador inteligente de planes (estado: `✅` actualizada con el [modelo del dominio v3](../../00-modelo-del-dominio/README.md), [`Revision01`](../../../docs/sesiones/revision01.md) y el catálogo de [Actores y casos de uso](../01-actores-casos-uso/README.md)). Los casos se organizan en cuatro lotes (`L0`–`L3`) para guiar el trabajo posterior de especificación y prototipado según su relevancia y dependencias.
 
 ## Criterios de priorización
 
@@ -29,7 +29,7 @@ El lote `L0` actúa como muestra piloto, no como requisito previo de `L1`. Por e
 
 ## Priorización por lotes
 
-La siguiente tabla recoge la clasificación de los **48 casos de uso** alineada con el catálogo actualizado de [`01-actores-casos-uso/`](../01-actores-casos-uso/README.md).
+La siguiente tabla recoge la clasificación de los **47 casos de uso** alineada con el catálogo actualizado de [`01-actores-casos-uso/`](../01-actores-casos-uso/README.md).
 
 | **`L0`** · Lote piloto | **`L1`** · Casos raíz | **`L2`** · Dependen de `L1` | **`L3`** · Dependen de `L2` |
 |-|-|-|-|
@@ -51,7 +51,6 @@ La siguiente tabla recoge la clasificación de los **48 casos de uso** alineada 
 | | | `editarPlan()` | |
 | | | `designarPromotor()` | |
 | | | `eliminarPlan()` | |
-| | | `unirsePlan()` | |
 | | | `salirsePlan()` | |
 | | | `confirmarAsistencia()` | |
 | | | `indicarPreferenciaPlan()` | |
@@ -66,9 +65,9 @@ La siguiente tabla recoge la clasificación de los **48 casos de uso** alineada 
 |:-:|-:|
 | `L0` | 4 |
 | `L1` | 8 |
-| `L2` | 28 |
+| `L2` | 27 |
 | `L3` | 8 |
-| **Total** | **48** |
+| **Total** | **47** |
 
 ---
 

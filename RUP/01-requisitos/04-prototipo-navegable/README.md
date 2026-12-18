@@ -16,9 +16,9 @@ Mockup navegable por actor dentro de la disciplina de Requisitos en el que cada 
 
 | Actor | Punto de entrada | Páginas generadas | Qué puedes recorrer |
 |-|-|:-:|-|
-| **`Usuario`** | [Iniciar recorrido · `Usuario`](usuario/iniciarSesion.md) | **27** | Registro, calibración *cold start* (`caracterizarUsuario()`), inicio con grupos propios y planes unidos, perfil, calendario, grupos básicos, consulta/adhesión/asistencia/preferencia y valoración de planes y actividades (`25` CUs de contexto + `registrarUsuario` + `caracterizarUsuario`). |
-| **`Dueño de grupo`** | [Iniciar recorrido · `DuenoGrupo`](duenoGrupo/iniciarSesion.md) | **32** | Todo el flujo de `Usuario` + gobierno de grupo heredado de `AdminGrupo` (`actualizarGrupo()`, `invitarGrupo()`, `responderSolicitudGrupo()`) y exclusivo de `DuenoGrupo` (`asignarAdministrador()`, `retirarAdministrador()`, `eliminarGrupo()`). |
-| **`Promotor`** | [Iniciar recorrido · `Promotor`](promotor/iniciarSesion.md) | **39** | Todo el flujo de `Usuario` + ciclo completo de planificación (`editarPlan()`, `designarPromotor()`, `recomendarPlan()`, `confirmarPlan()`, `cancelarPlan()`, `posponerPlan()`, `eliminarPlan()`) y gestión de actividades (`crearActividad()`, `editarActividad()`, `asignarActividad()`, `desasignarActividad()`, `eliminarActividad()`, `recomendarActividad()`). |
+| **`Usuario`** | [Iniciar recorrido · `Usuario`](usuario/iniciarSesion.md) | **26** | Registro, calibración *cold start* (`caracterizarUsuario()`), inicio con grupos propios y planes confirmados, perfil, calendario, grupos básicos, consulta/confirmación de asistencia/preferencia y valoración de planes y actividades (`24` CUs de contexto + `registrarUsuario` + `caracterizarUsuario`). |
+| **`Dueño de grupo`** | [Iniciar recorrido · `DuenoGrupo`](duenoGrupo/iniciarSesion.md) | **31** | Todo el flujo de `Usuario` + gobierno de grupo heredado de `AdminGrupo` (`actualizarGrupo()`, `invitarGrupo()`, `responderSolicitudGrupo()`) y exclusivo de `DuenoGrupo` (`asignarAdministrador()`, `retirarAdministrador()`, `eliminarGrupo()`). |
+| **`Promotor`** | [Iniciar recorrido · `Promotor`](promotor/iniciarSesion.md) | **38** | Todo el flujo de `Usuario` + ciclo completo de planificación (`editarPlan()`, `designarPromotor()`, `recomendarPlan()`, `confirmarPlan()`, `cancelarPlan()`, `posponerPlan()`, `eliminarPlan()`) y gestión de actividades (`crearActividad()`, `editarActividad()`, `asignarActividad()`, `desasignarActividad()`, `eliminarActividad()`, `recomendarActividad()`). |
 
 </div>
 

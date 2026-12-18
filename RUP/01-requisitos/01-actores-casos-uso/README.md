@@ -12,14 +12,14 @@
 
 </div>
 
-Catálogo de actores, jerarquía de roles, casos de uso agrupados por bloque funcional (**48 casos de uso**) y diagramas de contexto de `Usuario`, `DuenoGrupo` y `Promotor` actualizados tras el [modelo del dominio v3](../../00-modelo-del-dominio/README.md) y [`Revision01`](../../../docs/sesiones/revision01.md).
+Catálogo de actores, jerarquía de roles, casos de uso agrupados por bloque funcional (**47 casos de uso**) y diagramas de contexto de `Usuario`, `DuenoGrupo` y `Promotor` actualizados tras el [modelo del dominio v3](../../00-modelo-del-dominio/README.md) y [`Revision01`](../../../docs/sesiones/revision01.md).
 
 ## Actores
 
 | Actor | Herencia | Quién es y qué hace |
 |-|:-:|-|
 | **`UsuarioNoRegistrado`** | — | Persona antes de autenticarse: se registra (`registrarUsuario()`, extensible con `caracterizarUsuario()`) e inicia sesión (`iniciarSesion()`). |
-| **`Usuario`** | — | Miembro autenticado del sistema: gestiona perfil e intereses, calendario personal (`Calendario`), descubrimiento y pertenencia a grupos (longitud `0` y `1`), adhesión a planes, confirmación de asistencia (`confirmarAsistencia()`), preferencias previas (`indicarPreferenciaPlan()`) y valoraciones posteriores (`valorarPlan()`, `valorarActividad()`). |
+| **`Usuario`** | — | Miembro autenticado del sistema: gestiona perfil e intereses, calendario personal (`Calendario`), descubrimiento y pertenencia a grupos (longitud `0` y `1`), confirmación y baja de asistencia a planes (`confirmarAsistencia()`, `salirsePlan()`), preferencias previas (`indicarPreferenciaPlan()`) y valoraciones posteriores (`valorarPlan()`, `valorarActividad()`). |
 | **`AdminGrupo`** | `Usuario` | Administrador designado de un `Grupo`: actualiza configuración del grupo (`actualizarGrupo()`), invita miembros (`invitarGrupo()`) y responde solicitudes de acceso (`responderSolicitudGrupo()`). |
 | **`DuenoGrupo`** | `AdminGrupo` | Creador y dueño (`1`) del `Grupo`: conserva las capacidades de administración y gestiona en exclusiva la designación/retirada de administradores (`asignarAdministrador()`, `retirarAdministrador()`) y la eliminación del grupo (`eliminarGrupo()`). |
 | **`Promotor`** | `Usuario` | Miembro que promueve un `Plan` (y copromotores designados mediante `designarPromotor()`): edita o elimina el plan, lanza recomendaciones IA o manuales (`recomendarPlan()`, `recomendarActividad()`), crea/edita/asigna o desasigna actividades (`asignarActividad()`, `desasignarActividad()`), confirma, pospone o cancela el plan. |
@@ -67,7 +67,7 @@ Organizados en cinco bloques funcionales (`Perfil`, `Grupos`, `Tiempo`, `Planes`
 
 ### Bloque Planes
 
-16 casos de uso: consulta, propuesta (`crearPlan()`), edición (incluido mínimo de asistentes y `designarPromotor()`), adhesión, confirmación de asistencia (`confirmarAsistencia()`), preferencia previa (`indicarPreferenciaPlan()`), recomendación IA/manual, confirmación, cancelación (`cancelarPlan()`), posposición (`posponerPlan()`), finalización y valoración posterior.
+15 casos de uso: consulta, propuesta (`crearPlan()`), edición (incluido mínimo de asistentes y `designarPromotor()`), confirmación o baja de asistencia (`confirmarAsistencia()`, `salirsePlan()`), preferencia previa (`indicarPreferenciaPlan()`), recomendación IA/manual, confirmación, cancelación (`cancelarPlan()`), posposición (`posponerPlan()`), finalización y valoración posterior.
 
 <div align="center">
 
@@ -97,7 +97,7 @@ Estados comunes: `SESION_CERRADA` · `SESION_INICIADA` · `PERFIL_ABIERTO` · `G
 
 ### Usuario
 
-Incluye exclusivamente los `24` casos de uso propios de `Usuario` (más `iniciarSesion()` desde `SESION_CERRADA`), sin acciones de gobierno de grupo ni de edición o cierre de planes y actividades.
+Incluye exclusivamente los `23` casos de uso propios de `Usuario` (más `iniciarSesion()` desde `SESION_CERRADA`), sin acciones de gobierno de grupo ni de edición o cierre de planes y actividades.
 
 <div align="center">
 
@@ -134,12 +134,12 @@ Hereda todo lo de `Usuario` y añade los `13` casos de uso propios de gestión d
 ## Nomenclatura y criterios
 
 - **Convención `verboEntidad()` y estilo `pyCelda`/`SDR`**: cada caso de uso se nombra en camelCase con paréntesis tomando el sustantivo del [modelo del dominio v3](../../00-modelo-del-dominio/diagramaDeClasesFormal.puml) y los acuerdos de [`Revision01`](../../../docs/sesiones/revision01.md); los diagramas de casos de uso emplean `!theme plain` y `linetype polyline`, y los tres diagramas de contexto usan `left to right direction` y `skinparam linetype polyline` con transiciones estrictamente en sentido directo (`-->`).
-- **Evolución hasta 48 casos de uso (`D-03`–`D-11`)**: frente a los 38 casos iniciales se suprimieron 3 (`crearCalendario()`, `seleccionarDia()`, `editarDia()` al desaparecer `Día`), se sumaron 6 en `Revision01` (`caracterizarUsuario()`, `resetearIntereses()`, `solicitarUnirseGrupo()`, `confirmarAsistencia()`, `cancelarPlan()`, `posponerPlan()`) y se añadieron 7 para cubrir sin huecos los roles `AdminGrupo`/`DuenoGrupo`/`Promotor`, la preferencia previa y la Opción A de `Actividad` (`responderSolicitudGrupo()`, `asignarAdministrador()`, `retirarAdministrador()`, `indicarPreferenciaPlan()`, `designarPromotor()`, `asignarActividad()`, `desasignarActividad()`).
-- **Simplificación de estados del contexto (`D-07`, `D-08`)**: se eliminan `DIA_ABIERTO` y `PLANES_ABIERTO`, se retira `seleccionarActividad()` de las acciones internas de `ACTIVIDAD_ABIERTO` (dejándola solo como entrada desde `ACTIVIDADES_ABIERTO`) y se conserva `ACTIVIDADES_ABIERTO` + `ACTIVIDAD_ABIERTO` conforme a la indicación docente de Masías. Asimismo, `SESION_INICIADA` integra directamente tus grupos (longitud `0`) y planes unidos, habilitando el acceso directo `SESION_INICIADA --> GRUPO_ABIERTO : verGrupo()` y su retorno `GRUPO_ABIERTO --> SESION_INICIADA : abrirInicio()`.
+- **Evolución hasta 47 casos de uso (`D-03`–`D-11`)**: frente a los 38 casos iniciales se suprimieron 4 (`crearCalendario()`, `seleccionarDia()`, `editarDia()` al desaparecer `Día`, y `unirsePlan()` consolidado en `confirmarAsistencia()`), se sumaron 6 en `Revision01` (`caracterizarUsuario()`, `resetearIntereses()`, `solicitarUnirseGrupo()`, `confirmarAsistencia()`, `cancelarPlan()`, `posponerPlan()`) y se añadieron 7 para cubrir sin huecos los roles `AdminGrupo`/`DuenoGrupo`/`Promotor`, la preferencia previa y la Opción A de `Actividad` (`responderSolicitudGrupo()`, `asignarAdministrador()`, `retirarAdministrador()`, `indicarPreferenciaPlan()`, `designarPromotor()`, `asignarActividad()`, `desasignarActividad()`).
+- **Simplificación de estados del contexto (`D-07`, `D-08`)**: se eliminan `DIA_ABIERTO` y `PLANES_ABIERTO`, se retira `seleccionarActividad()` de las acciones internas de `ACTIVIDAD_ABIERTO` (dejándola solo como entrada desde `ACTIVIDADES_ABIERTO`) y se conserva `ACTIVIDADES_ABIERTO` + `ACTIVIDAD_ABIERTO` conforme a la indicación docente de Masías. Asimismo, `SESION_INICIADA` integra directamente tus grupos (longitud `0`) y planes confirmados, habilitando el acceso directo `SESION_INICIADA --> GRUPO_ABIERTO : verGrupo()` y su retorno `GRUPO_ABIERTO --> SESION_INICIADA : abrirInicio()`.
 - **El motor de IA no es un actor (`D-05`)**: la IA forma parte del sistema y ejecuta su lógica dentro de `caracterizarUsuario()`, `recomendarPlan()` y `recomendarActividad()`.
 
 > [!NOTE]
-> **Coherencia entre diagramas:** la unión de [`diagramaContextoUsuario.puml`](diagramaContextoUsuario.puml), [`diagramaContextoDuenoGrupo.puml`](diagramaContextoDuenoGrupo.puml) y [`diagramaContextoPromotor.puml`](diagramaContextoPromotor.puml) cubre los `43` casos de uso interactivos directos de `Usuario`, `AdminGrupo`, `DuenoGrupo` y `Promotor` (más `iniciarSesion()` desde `SESION_CERRADA`, `44` en total en contexto). Quedan fuera de los diagramas de contexto el registro inicial (`registrarUsuario()` de `UsuarioNoRegistrado`), el subcaso incluido/extendido `caracterizarUsuario()` (invocado desde `registrarUsuario()` y `resetearIntereses()`), la transición automática puramente temporal (`finalizarPlan()` de `Tiempo`) y la vista pasiva `consultarPlanes()`, que el sistema presenta automáticamente al mostrar el inicio (`SESION_INICIADA`, junto al bloque de tus grupos de longitud `0` con acceso directo a `verGrupo()`) o un grupo (`GRUPO_ABIERTO`) sin requerir un bucle interactivo específico (`RF-21`, `D-07`). La clasificación de estos `48` casos de uso en lotes `L0`–`L3` se mantiene sincronizada en [Priorización](../02-priorizar-casos-uso/README.md).
+> **Coherencia entre diagramas:** la unión de [`diagramaContextoUsuario.puml`](diagramaContextoUsuario.puml), [`diagramaContextoDuenoGrupo.puml`](diagramaContextoDuenoGrupo.puml) y [`diagramaContextoPromotor.puml`](diagramaContextoPromotor.puml) cubre los `42` casos de uso interactivos directos de `Usuario`, `AdminGrupo`, `DuenoGrupo` y `Promotor` (más `iniciarSesion()` desde `SESION_CERRADA`, `43` en total en contexto). Quedan fuera de los diagramas de contexto el registro inicial (`registrarUsuario()` de `UsuarioNoRegistrado`), el subcaso incluido/extendido `caracterizarUsuario()` (invocado desde `registrarUsuario()` y `resetearIntereses()`), la transición automática puramente temporal (`finalizarPlan()` de `Tiempo`) y la vista pasiva `consultarPlanes()`, que el sistema presenta automáticamente al mostrar el inicio (`SESION_INICIADA`, junto al bloque de tus grupos de longitud `0` con acceso directo a `verGrupo()`) o un grupo (`GRUPO_ABIERTO`) sin requerir un bucle interactivo específico (`RF-21`, `D-07`). La clasificación de estos `47` casos de uso en lotes `L0`–`L3` se mantiene sincronizada en [Priorización](../02-priorizar-casos-uso/README.md).
 
 <details>
 <summary><b>Boceto original previo a PlantUML</b></summary>

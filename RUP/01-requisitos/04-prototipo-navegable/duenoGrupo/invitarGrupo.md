@@ -12,6 +12,6 @@
 
 | Botón / acción | Caso de uso |
 |-|-|
-| [**Volver al inicio**](abrirInicio.md) | <sub>`abrirInicio()`</sub> |
+| [**Enviar invitación / Cerrar**](verGrupo.md) | <sub>`verGrupo()`</sub> |
 
 </div>

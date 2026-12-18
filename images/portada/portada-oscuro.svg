@@ -51,7 +51,7 @@
     <text x="105" y="317" font-size="12.5" font-weight="700" text-anchor="middle" fill="#93C5FD">Modelo v3</text>
 
     <rect x="166" y="298" width="144" height="28" rx="14" fill="#331E20" stroke="#FF785A" stroke-opacity="0.4"/>
-    <text x="238" y="317" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFA08A">48 casos de uso</text>
+    <text x="238" y="317" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFA08A">47 casos de uso</text>
 
     <rect x="320" y="298" width="122" height="28" rx="14" fill="#332815" stroke="#FBBF24" stroke-opacity="0.4"/>
     <text x="381" y="317" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FCD34D">5 bloques CdU</text>

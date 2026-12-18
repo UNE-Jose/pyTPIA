@@ -40,7 +40,7 @@ pyTPIA/
 ├── .gitattributes                                # Configuración de GitHub Linguist (*.md y *.puml)
 │
 ├── RUP/                                          # Artefactos de ingeniería organizados por disciplina RUP
-│   ├── README.md                                 # Concentrador de fases y matriz de trazabilidad (48 CdU)
+│   ├── README.md                                 # Concentrador de fases y matriz de trazabilidad (47 CdU)
 │   ├── 00-modelo-del-dominio/                    # Modelado del dominio
 │   │   ├── README.md                             # Explicación del modelo v3, estados, objetos y decisiones
 │   │   ├── diagramaDeClases.puml                 # Diagrama de clases (sin atributos)
@@ -61,16 +61,16 @@ pyTPIA/
 │       │   ├── diagramaContextoDuenoGrupo.puml   # Diagrama de contexto del actor DuenoGrupo
 │       │   └── diagramaContextoPromotor.puml     # Diagrama de contexto del actor Promotor
 │       ├── 02-priorizar-casos-uso/               # Priorización por lotes (L0–L3)
-│       │   └── README.md                         # Criterios y clasificación de los 48 CdU
-│       ├── 03-detalle-casos-uso/                 # Detalle y prototipado (48/48 completados)
-│       │   ├── README.md                         # Convenciones y catálogo de los 48 CdU
+│       │   └── README.md                         # Criterios y clasificación de los 47 CdU
+│       ├── 03-detalle-casos-uso/                 # Detalle y prototipado (47/47 completados)
+│       │   ├── README.md                         # Convenciones y catálogo de los 47 CdU
 │       │   ├── plantillaFolder/                  # Plantilla base (README.md, especificacion.puml, wireframes.puml)
-│       │   └── <casoUso>/                        # 48 carpetas con especificación y wireframes Salt
+│       │   └── <casoUso>/                        # 47 carpetas con especificación y wireframes Salt
 │       └── 04-prototipo-navegable/               # Prototipo interactivo por rol y estado de contexto
 │           ├── README.md                         # Índice de recorridos por actor (`Usuario`, `DuenoGrupo`, `Promotor`)
-│           ├── usuario/                          # 27 pantallas enlazadas del rol Usuario
-│           ├── duenoGrupo/                       # 32 pantallas enlazadas del rol DuenoGrupo
-│           └── promotor/                         # 39 pantallas enlazadas del rol Promotor
+│           ├── usuario/                          # 26 pantallas enlazadas del rol Usuario
+│           ├── duenoGrupo/                       # 31 pantallas enlazadas del rol DuenoGrupo
+│           └── promotor/                         # 38 pantallas enlazadas del rol Promotor
 │
 ├── docs/                                         # Documentación de apoyo fuera de RUP
 │   ├── README.md                                 # Índice de documentación, propuesta y sesiones
@@ -118,7 +118,7 @@ pyTPIA/
             │   ├── diagramaContextoDuenoGrupo.svg
             │   └── diagramaContextoPromotor.svg
             └── 03-detalle-casos-uso/
-                └── <casoUso>/                    # 48 carpetas con especificacion.svg y wireframe*.svg
+                └── <casoUso>/                    # 47 carpetas con especificacion.svg y wireframe*.svg
 ```
 
 ## Cómo funciona cada carpeta
@@ -137,11 +137,11 @@ Sigue directamente la numeración y jerarquía adoptada en `SDR` y `pyCelda`:
 
 | Carpeta | Contenido y reglas |
 |-|-|
-| [`RUP/README.md`](RUP/README.md) | **Índice concentrador**: reúne el estado de cada fase RUP y la matriz completa de trazabilidad de los **48 casos de uso** identificados. |
+| [`RUP/README.md`](RUP/README.md) | **Índice concentrador**: reúne el estado de cada fase RUP y la matriz completa de trazabilidad de los **47 casos de uso** identificados. |
 | [`RUP/00-modelo-del-dominio/`](RUP/00-modelo-del-dominio/README.md) | Contiene el modelo del dominio vigente en dos diagramas con las mismas clases y relaciones: `diagramaDeClases.puml` (sin atributos) y `diagramaDeClasesFormal.puml` (con atributos), sin sufijos de versión en el nombre del archivo para no romper enlaces al iterar, un ejemplo de instancias concretas en `diagramaDeObjetos.puml` y `estados-entidades/` con las máquinas de estados (`plan.puml`, `actividad.puml`) expresadas en términos del dominio e independientes de los casos de uso. |
 | [`RUP/01-requisitos/01-actores-casos-uso/`](RUP/01-requisitos/01-actores-casos-uso/README.md) | Contiene los diagramas de actores y casos de uso (`actoresCasosUso<Bloque>.puml`) y los diagramas de contexto por rol (`diagramaContextoUsuario.puml`, `diagramaContextoDuenoGrupo.puml`, `diagramaContextoPromotor.puml`). Cada diagrama de contexto fija en qué estado está disponible cada transición y con qué nombre exacto de caso de uso. |
-| [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Contiene la priorización de los 48 casos de uso por lotes (`L0`–`L3`) atendiendo a relevancia funcional y dependencias estructurales. |
-| [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) | Aloja una carpeta por cada caso de uso detallado (`<nombreCasoUso>/`), con tres ficheros por caso (`especificacion.puml`, `wireframes.puml`, `README.md`) — 48/48 completados. Incluye `plantillaFolder/`. |
+| [`RUP/01-requisitos/02-priorizar-casos-uso/`](RUP/01-requisitos/02-priorizar-casos-uso/README.md) | Contiene la priorización de los 47 casos de uso por lotes (`L0`–`L3`) atendiendo a relevancia funcional y dependencias estructurales. |
+| [`RUP/01-requisitos/03-detalle-casos-uso/`](RUP/01-requisitos/03-detalle-casos-uso/README.md) | Aloja una carpeta por cada caso de uso detallado (`<nombreCasoUso>/`), con tres ficheros por caso (`especificacion.puml`, `wireframes.puml`, `README.md`) — 47/47 completados. Incluye `plantillaFolder/`. |
 | [`RUP/01-requisitos/04-prototipo-navegable/`](RUP/01-requisitos/04-prototipo-navegable/README.md) | Prototipo navegable interactivo generado desde los diagramas de contexto y wireframes Salt, organizado por actor (`usuario/`, `duenoGrupo/`, `promotor/`). Conserva en todas sus pantallas la barra superior estándar de `RUP/`. |
 
 <details>

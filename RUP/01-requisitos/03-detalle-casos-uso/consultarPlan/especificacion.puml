@@ -56,7 +56,7 @@ state consultarPlan as "consultarPlan()" {
     note on link
     <b>Sistema</b> muestra atributos del Plan (estado, ubicación, coste, fecha, horario, mínimo),
     promotores, asistentes, explicación de Recomendación (si existe), preferencias/valoraciones y actividades
-    <b>Sistema</b> permite solicitar unirsePlan(), salirsePlan(), confirmarAsistencia(),
+    <b>Sistema</b> permite solicitar confirmarAsistencia(), salirsePlan(),
     indicarPreferenciaPlan(), valorarPlan(), consultarActividades(), volver (Inicio/Grupo/Calendario)
     y acciones de Promotor según rol y estado del Plan
     end note

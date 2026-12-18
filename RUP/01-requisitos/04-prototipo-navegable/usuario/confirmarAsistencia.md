@@ -12,6 +12,7 @@
 
 | Botón / acción | Caso de uso |
 |-|-|
-| [**Volver al inicio**](abrirInicio.md) | <sub>`abrirInicio()`</sub> |
+| [**Confirmar mi asistencia**](consultarPlan.md) | <sub>`consultarPlan()`</sub> |
+| [**Volver al plan**](consultarPlan.md) | <sub>`consultarPlan()`</sub> |
 
 </div>

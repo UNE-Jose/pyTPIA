@@ -52,7 +52,7 @@ PLAN_ABIERTO --> GRUPO_ABIERTO : verGrupo()
 CALENDARIO_ABIERTO --> PLAN_ABIERTO : consultarPlan()
 PLAN_ABIERTO --> CALENDARIO_ABIERTO : verCalendario()
 
-PLAN_ABIERTO --> PLAN_ABIERTO : unirsePlan()\nsalirsePlan()\nconfirmarAsistencia()\nindicarPreferenciaPlan()\nvalorarPlan()
+PLAN_ABIERTO --> PLAN_ABIERTO : confirmarAsistencia()\nsalirsePlan()\nindicarPreferenciaPlan()\nvalorarPlan()
 
 ' === Flujo de actividades ===
 PLAN_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()

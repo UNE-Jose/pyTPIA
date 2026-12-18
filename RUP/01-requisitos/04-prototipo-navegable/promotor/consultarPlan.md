@@ -20,9 +20,8 @@
 | [**Calendario**](verCalendario.md) | <sub>`verCalendario()`</sub> |
 | [**Editar plan**](editarPlan.md) | <sub>`editarPlan()`</sub> |
 | [**Designar promotor**](designarPromotor.md) | <sub>`designarPromotor()`</sub> |
-| [**Unirse**](unirsePlan.md) | <sub>`unirsePlan()`</sub> |
-| [**Salirse**](salirsePlan.md) | <sub>`salirsePlan()`</sub> |
 | [**Confirmar asistencia**](confirmarAsistencia.md) | <sub>`confirmarAsistencia()`</sub> |
+| [**Salirse**](salirsePlan.md) | <sub>`salirsePlan()`</sub> |
 | [**Indicar preferencia**](indicarPreferenciaPlan.md) | <sub>`indicarPreferenciaPlan()`</sub> |
 | [**Recomendar plan IA**](recomendarPlan.md) | <sub>`recomendarPlan()`</sub> |
 | [**Confirmar plan**](confirmarPlan.md) | <sub>`confirmarPlan()`</sub> |

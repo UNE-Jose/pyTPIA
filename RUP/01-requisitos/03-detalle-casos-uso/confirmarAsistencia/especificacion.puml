@@ -34,21 +34,21 @@ state confirmarAsistencia as "confirmarAsistencia()" {
 
     c -[#green]-> [*]
     note on link
-    [Plan en PLAN PENDIENTE y fecha no ocupada en Calendario]
-    <b>Sistema</b> registra asistencia confirmada del Usuario (actualiza Calendario)
+    [Plan en PLAN PENDIENTE, Usuario aún no confirmado y fecha libre en Calendario (RN-11)]
+    <b>Sistema</b> registra al Usuario como asistente confirmado en el Plan y en su Calendario
     <b>Sistema</b> evalúa si se alcanza minimoAsistentes (RN-07) y presenta confirmación
     end note
 
     c -[#red]-> [*]
     note on link
-    [Plan en SIN_PLANIFICAR/EN_CURSO/REALIZADO o fecha bloqueada en Calendario]
-    <b>Sistema</b> presenta mensaje de bloqueo de confirmación
+    [fecha ocupada en Calendario (RN-11), Plan ya realizado/sin planificar o ya confirmado]
+    <b>Sistema</b> presenta mensaje de bloqueo de disponibilidad, estado o duplicidad
     end note
 }
 
 confirmarAsistencia -[#green]-> PLAN_ABIERTO_SALIDA
 note on link
-Asistencia individual confirmada en PLAN_ABIERTO
+Asistencia confirmada en PLAN_ABIERTO y Calendario
 end note
 
 confirmarAsistencia -[#red]-> PLAN_ABIERTO_SALIDA

@@ -45,15 +45,15 @@
 
     <rect x="558" y="138" width="148" height="96" rx="10" fill="#FFFBF7" stroke="#EFE1D4"/>
     <text x="632" y="160" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2B3A55">01-actores-casos-uso</text>
-    <text x="632" y="184" font-size="11.5" text-anchor="middle" fill="#1E293B">5 bloques (48 CdU)</text>
+    <text x="632" y="184" font-size="11.5" text-anchor="middle" fill="#1E293B">5 bloques (47 CdU)</text>
     <text x="632" y="204" font-size="10.5" text-anchor="middle" fill="#64748B">3 contextos por rol</text>
     <text x="632" y="223" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">hecho</text>
 
     <rect x="714" y="138" width="138" height="96" rx="10" fill="#FFF4ED" stroke="#FF6B4A" stroke-opacity="0.45"/>
     <text x="783" y="160" font-size="10.5" font-weight="700" text-anchor="middle" fill="#D94E34">03-detalle · 04-proto</text>
-    <text x="783" y="184" font-size="11.5" text-anchor="middle" fill="#1E293B">48 especificacion.puml</text>
-    <text x="783" y="204" font-size="11" text-anchor="middle" fill="#1E293B">54 Salt · 98 pantallas</text>
-    <text x="783" y="223" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">48 / 48 hecho</text>
+    <text x="783" y="184" font-size="11.5" text-anchor="middle" fill="#1E293B">47 especificacion.puml</text>
+    <text x="783" y="204" font-size="11" text-anchor="middle" fill="#1E293B">53 Salt · 95 pantallas</text>
+    <text x="783" y="223" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">47 / 47 hecho</text>
 
     <!-- Arrow 2 -->
     <line x1="876" y1="168" x2="918" y2="168" stroke="#10B981" stroke-width="2.2"/>
@@ -66,13 +66,13 @@
     <rect x="946" y="100" width="84" height="24" rx="12" fill="#DCFCE7"/>
     <text x="988" y="116" font-size="12.5" font-weight="700" text-anchor="middle" fill="#047857">images/</text>
     <text x="1042" y="116" font-size="13" font-weight="700" fill="#1E293B">Recursos visuales</text>
-    <text x="946" y="152" font-size="12.5" fill="#334155">• RUP/ → 115 SVG (espejo 1:1)</text>
+    <text x="946" y="152" font-size="12.5" fill="#334155">• RUP/ → 113 SVG (espejo 1:1)</text>
     <text x="946" y="178" font-size="12.5" fill="#334155">• pizarras/ → bocetoInicial.jpeg</text>
     <text x="946" y="204" font-size="12.5" fill="#334155">• portada/ → claro y oscuro</text>
     <text x="946" y="230" font-size="12.5" fill="#64748B">• Sin binarios dentro de RUP/</text>
 
     <!-- Bottom bar -->
     <rect x="48" y="268" width="1184" height="40" rx="12" fill="#FFFFFF" stroke="#EFE1D4"/>
-    <text x="640" y="293" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1E293B">Puntos de entrada:   README.md (portada)   ·   RUP/README.md (trazabilidad de 48 CdU)   ·   ESTRUCTURA.md (guía completa)</text>
+    <text x="640" y="293" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1E293B">Puntos de entrada:   README.md (portada)   ·   RUP/README.md (trazabilidad de 47 CdU)   ·   ESTRUCTURA.md (guía completa)</text>
   </g>
 </svg>

@@ -12,7 +12,7 @@
 
 </div>
 
-Especificación detallada y prototipado Salt de los **48 casos de uso** del planificador inteligente de planes siguiendo la referencia de `26-27-IdSw1-SDR` y `pyCelda`, alineados con los [tres diagramas de contexto](../01-actores-casos-uso/README.md#diagramas-de-contexto) (`Usuario`, `DuenoGrupo`, `Promotor`), el [modelo del dominio v3](../../00-modelo-del-dominio/README.md) y [`Revision01`](../../../docs/sesiones/revision01.md).
+Especificación detallada y prototipado Salt de los **47 casos de uso** del planificador inteligente de planes siguiendo la referencia de `26-27-IdSw1-SDR` y `pyCelda`, alineados con los [tres diagramas de contexto](../01-actores-casos-uso/README.md#diagramas-de-contexto) (`Usuario`, `DuenoGrupo`, `Promotor`), el [modelo del dominio v3](../../00-modelo-del-dominio/README.md) y [`Revision01`](../../../docs/sesiones/revision01.md).
 
 > [!TIP]
 > **Prototipo navegable interactivo:** puedes recorrer las pantallas conectadas según los permisos de cada rol en [`04-prototipo-navegable/`](../04-prototipo-navegable/README.md) ([`Usuario`](../04-prototipo-navegable/usuario/iniciarSesion.md) · [`DuenoGrupo`](../04-prototipo-navegable/duenoGrupo/iniciarSesion.md) · [`Promotor`](../04-prototipo-navegable/promotor/iniciarSesion.md)).
@@ -53,7 +53,6 @@ Especificación detallada y prototipado Salt de los **48 casos de uso** del plan
 | `L2` | `editarPlan()` | Planes | `Promotor` | ✅ | [Ver detalle](editarPlan/README.md) |
 | `L2` | `designarPromotor()` | Planes | `Promotor` | ✅ | [Ver detalle](designarPromotor/README.md) |
 | `L2` | `eliminarPlan()` | Planes | `Promotor` | ✅ | [Ver detalle](eliminarPlan/README.md) |
-| `L2` | `unirsePlan()` | Planes | `Usuario` | ✅ | [Ver detalle](unirsePlan/README.md) |
 | `L2` | `salirsePlan()` | Planes | `Usuario` | ✅ | [Ver detalle](salirsePlan/README.md) |
 | `L2` | `confirmarAsistencia()` | Planes | `Usuario` | ✅ | [Ver detalle](confirmarAsistencia/README.md) |
 | `L2` | `indicarPreferenciaPlan()` | Planes | `Usuario` | ✅ | [Ver detalle](indicarPreferenciaPlan/README.md) |
@@ -74,7 +73,7 @@ Especificación detallada y prototipado Salt de los **48 casos de uso** del plan
 
 </div>
 
-**Leyenda:** ✅ completado (especificación y wireframes) · 🟡 en curso (falta el wireframe o la ficha) · ⏳ pendiente (sin empezar). Estado actual: **48 completados**, **0 en curso** y **0 pendientes**.
+**Leyenda:** ✅ completado (especificación y wireframes) · 🟡 en curso (falta el wireframe o la ficha) · ⏳ pendiente (sin empezar). Estado actual: **47 completados**, **0 en curso** y **0 pendientes**.
 
 ## Estructura por caso de uso
 

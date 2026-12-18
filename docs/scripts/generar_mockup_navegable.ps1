@@ -52,7 +52,6 @@ $Labels = @{
     "actualizarCalendario"    = "Actualizar disponibilidad"
     "crearPlan"               = "Crear plan"
     "consultarPlan"           = "Consultar plan"
-    "unirsePlan"              = "Unirse al plan"
     "salirsePlan"             = "Salirse del plan"
     "confirmarAsistencia"     = "Confirmar asistencia"
     "indicarPreferenciaPlan"  = "Indicar preferencia"
@@ -120,7 +119,6 @@ $ContextualLabels = @{
     "consultarPlan|verGrupo"                   = "Volver al grupo"
     "consultarPlan|verCalendario"              = "Calendario"
     "consultarPlan|consultarActividades"       = "Consultar actividades"
-    "consultarPlan|unirsePlan"                 = "Unirse"
     "consultarPlan|salirsePlan"                = "Salirse"
     "consultarActividades|consultarPlan"       = "Volver al plan"
     "consultarActividades|seleccionarActividad"= "Seleccionar"
@@ -153,7 +151,7 @@ $ActionButtons = @{
         @("Cancelar / Volver al perfil", "abrirPerfil")
     )
     "cerrarSesion" = @(
-        @("Acceder de nuevo", "iniciarSesion")
+        ,@("Acceder de nuevo", "iniciarSesion")
     )
     "crearGrupo" = @(
         @("Crear grupo", "verGrupo"),
@@ -176,10 +174,10 @@ $ActionButtons = @{
         @("Cancelar", "verGrupo")
     )
     "invitarGrupo" = @(
-        @("Enviar invitación / Cerrar", "verGrupo")
+        ,@("Enviar invitación / Cerrar", "verGrupo")
     )
     "responderSolicitudGrupo" = @(
-        @("Aceptar / Rechazar y volver al grupo", "verGrupo")
+        ,@("Aceptar / Rechazar y volver al grupo", "verGrupo")
     )
     "asignarAdministrador" = @(
         @("Designar administrador y volver", "verGrupo"),
@@ -201,17 +199,13 @@ $ActionButtons = @{
         @("Publicar plan", "consultarPlan"),
         @("Cancelar", "verGrupo")
     )
-    "unirsePlan" = @(
-        @("Unirme a esta quedada", "consultarPlan"),
-        @("Ver calendario", "verCalendario"),
-        @("Volver al grupo", "verGrupo")
-    )
     "salirsePlan" = @(
         @("Confirmar baja", "consultarPlan"),
         @("Cancelar", "consultarPlan")
     )
     "confirmarAsistencia" = @(
-        @("Confirmar mi asistencia definitiva", "consultarPlan")
+        @("Confirmar mi asistencia", "consultarPlan"),
+        @("Volver al plan", "consultarPlan")
     )
     "indicarPreferenciaPlan" = @(
         @("Guardar preferencia", "consultarPlan"),
