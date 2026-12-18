@@ -17,8 +17,5 @@
 | [**Crear grupo**](crearGrupo.md) | <sub>`crearGrupo()`</sub> |
 | [**Ver grupo**](verGrupo.md) | <sub>`verGrupo()`</sub> |
 | [**Unirse por código**](unirseGrupo.md) | <sub>`unirseGrupo()`</sub> |
-| **E** | <sub>`l()` (i — sin permiso)</sub> |
-| **e** | <sub>`l()` (i — sin permiso)</sub> |
-| **s** | <sub>`o()` (l — sin permiso)</sub> |
 
 </div>
